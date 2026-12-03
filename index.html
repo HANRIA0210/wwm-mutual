@@ -229,6 +229,10 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .por .d-plus{left:368px;top:104px}.lan .d-plus{left:340px;top:90px}
 .d-vr{transform-origin:0 0;transform:rotate(90deg);font-size:13px;letter-spacing:.14em;white-space:nowrap}
 .por .d-vr{left:1068px;top:330px}.lan .d-vr{left:1588px;top:250px}
+.mfy{position:relative}.mfy small{position:absolute;right:0;top:100%;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.12em;white-space:nowrap;opacity:.7}
+#cVl{display:none}
+.card.lan .d-vr,.card.lan .d-vl{color:#fff!important;text-shadow:0 0 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.65),0 0 16px rgba(0,0,0,.45)}
+#card.lan:not(.dark) .d-vr,#card.lan:not(.dark) .d-vl{color:#fff;text-shadow:0 0 3px rgba(0,0,0,.7),0 0 8px rgba(0,0,0,.5),0 0 16px rgba(0,0,0,.35)}
 .d-vl{transform-origin:0 0;transform:rotate(-90deg);font-size:13px;letter-spacing:.14em;white-space:nowrap}
 .por .d-vl{left:14px;top:820px}.lan .d-vl{left:14px;top:620px}
 .por .d-chk{left:14px;top:990px}.lan .d-chk{display:none}
@@ -463,7 +467,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
         <div><div id="cBar"></div><div class="bcode M"><span id="cBcode"></span><b id="cSer"></b></div></div>
       </section>
       <div class="nm" id="nm"><div class="tt"><em></em><span id="cTitle"></span><span id="cSub" class="M"></span></div><h1 id="cName"></h1></div>
-      <footer class="foot D"><b id="cHandle"></b><svg class="ch" width="62" height="22" viewBox="0 0 62 22" fill="currentColor"><path d="M0 0h8l11 11-11 11H0l11-11zM21 0h8l11 11-11 11h-8l11-11zM42 0h8l11 11-11 11h-8l11-11z"/></svg><svg viewBox="0 0 400 26" preserveAspectRatio="none"><polyline points="0,3 150,3 172,23 400,23" fill="none" stroke="currentColor" stroke-width="3"/></svg><svg class="ch" width="70" height="22" viewBox="0 0 70 22" fill="currentColor"><path d="M8 0h8L8 22H0zM26 0h8l-8 22h-8zM44 0h8l-8 22h-8zM62 0h8l-8 22h-8z"/></svg><b>© 2026 ↘</b></footer>
+      <footer class="foot D"><b id="cHandle"></b><svg class="ch" width="62" height="22" viewBox="0 0 62 22" fill="currentColor"><path d="M0 0h8l11 11-11 11H0l11-11zM21 0h8l11 11-11 11h-8l11-11zM42 0h8l11 11-11 11h-8l11-11z"/></svg><svg viewBox="0 0 400 26" preserveAspectRatio="none"><polyline points="0,3 150,3 172,23 400,23" fill="none" stroke="currentColor" stroke-width="3"/></svg><svg class="ch" width="70" height="22" viewBox="0 0 70 22" fill="currentColor"><path d="M8 0h8L8 22H0zM26 0h8l-8 22h-8zM44 0h8l-8 22h-8zM62 0h8l-8 22h-8z"/></svg><b class="mfy">© <span class="yr">2026</span> ↘<small>Made by SEHWA</small></b></footer>
     </div>
     <div class="card por c2" id="card2" style="display:none">
       <img class="pz" id="z_bg" alt="">
@@ -483,7 +487,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
       <img class="pz" id="z_ns" alt="">
       <div class="pz c2nm" id="z_nm"><div class="c2tt"><span id="c2Title"></span><span id="c2SubN" class="M"></span></div><h1 id="c2Name"></h1></div>
       <div class="c2top"><b class="D">燕雲十六聲</b><span class="M">WHERE WINDS MEET</span><span class="M c2by">Made by SEHWA</span><span class="M c2no" id="c2No"></span></div>
-      <div class="c2ft"><b id="c2Hd" class="D"></b><span class="M" id="c2Code"></span><b class="D">燕雲 ∞ 2026</b></div>
+      <div class="c2ft"><b id="c2Hd" class="D"></b><span class="M" id="c2Code"></span><b class="D">燕雲 ∞ <span class="yr">2026</span></b></div>
     </div>
     <div class="card por c3" id="card3" style="display:none">
       <img class="g3f" id="g_bg" alt="">
@@ -690,7 +694,7 @@ function update(){card3.style.display=S.design==='profile'?'':'none';if(S.design
  const no=S.accent.replace(/[^0-9a-z]/gi,'').toUpperCase();$('#cSer').textContent='Made by SEHWA';
  $('#cBcode').textContent=nm+'  '+S.accent.toUpperCase();
  $('#cVr').textContent='WHERE WINDS MEET — 燕雲十六聲';
- $('#cVl').textContent='Made by SEHWA // VER.01';
+ $('#cVl').textContent='';
  const ca=+S.caT||0;card.style.setProperty('--caN',ca?`${-ca}px 0 rgba(255,0,72,.8), ${ca}px 0 rgba(0,224,255,.8)`:'none');card.style.setProperty('--caX',ca?`, ${-ca/3}px 0 rgba(255,0,72,.75), ${ca/3}px 0 rgba(0,224,255,.75)`:' ');card.style.setProperty('--caS',ca?`${-ca/3}px 0 rgba(255,0,72,.75), ${ca/3}px 0 rgba(0,224,255,.75)`:'none');
  $('#cBio').textContent=V('bio');
  const wp=$('#cWeap');wp.innerHTML='';(S.weap.length?S.weap:['—']).forEach(v=>wp.append(el('span','',v)));
@@ -831,6 +835,7 @@ $('#spAcc').onclick=()=>{S.spCol=S.accent;sync();proc();save()};
 function showTab(){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));document.querySelectorAll('.tp').forEach(t=>t.hidden=t.dataset.tp!==S.tab)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.tab;showTab();save()});
 showTab();
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 /* sample backdrop when no image */
 let SPH=null;const RS={img:null,on:false,saved:null,loading:0},RPRE={mode:'color',br:9,ct:20,sat:17,hueR:0,bloom:34,caI:1,grn:22,op:.91,bkOn:'off',bZoom:1.43,bRot:1,bX:-109,bY:248};
 {const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d');x.fillStyle='#eee';x.fillRect(0,0,1080,1440);
