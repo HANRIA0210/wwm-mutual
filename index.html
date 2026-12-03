@@ -123,11 +123,11 @@ input[type=color]{width:46px;height:38px;border:1.5px solid var(--lnS);border-ra
 .card .M{font-family:'Space Mono','Noto Sans KR','Noto Sans CJK KR',monospace}
 #bg{position:absolute;max-width:none;display:block;transform-origin:50% 50%}
 .grain{position:absolute;inset:0;opacity:.16}
-.fade{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(to top,var(--pa) 34%,rgba(0,0,0,0))}
-.card.dark .fade{background:linear-gradient(to top,#0f0f0f 34%,rgba(15,15,15,0))}
+.fade{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(to top,rgba(231,230,226,1) 0%,rgba(231,230,226,1) 30%,rgba(231,230,226,0.86) 45%,rgba(231,230,226,0.64) 57%,rgba(231,230,226,0.42) 70%,rgba(231,230,226,0.24) 80%,rgba(231,230,226,0.1) 89%,rgba(231,230,226,0.03) 96%,rgba(231,230,226,0) 100%)}
+.card.dark .fade{background:linear-gradient(to top,rgba(15,15,15,1) 0%,rgba(15,15,15,1) 30%,rgba(15,15,15,0.86) 45%,rgba(15,15,15,0.64) 57%,rgba(15,15,15,0.42) 70%,rgba(15,15,15,0.24) 80%,rgba(15,15,15,0.1) 89%,rgba(15,15,15,0.03) 96%,rgba(15,15,15,0) 100%)}
 .card.lan .fade{height:360px}
-.fadeT{position:absolute;left:0;right:0;top:0;height:270px;background:linear-gradient(to bottom,rgba(231,230,226,.96) 32%,rgba(231,230,226,0))}
-.card.dark .fadeT{background:linear-gradient(to bottom,rgba(15,15,15,.94) 32%,rgba(15,15,15,0))}
+.fadeT{position:absolute;left:0;right:0;top:0;height:270px;background:linear-gradient(to bottom,rgba(231,230,226,0.96) 0%,rgba(231,230,226,0.96) 30%,rgba(231,230,226,0.826) 45%,rgba(231,230,226,0.614) 57%,rgba(231,230,226,0.403) 70%,rgba(231,230,226,0.23) 80%,rgba(231,230,226,0.096) 89%,rgba(231,230,226,0.029) 96%,rgba(231,230,226,0.0) 100%)}
+.card.dark .fadeT{background:linear-gradient(to bottom,rgba(15,15,15,0.94) 0%,rgba(15,15,15,0.94) 30%,rgba(15,15,15,0.808) 45%,rgba(15,15,15,0.602) 57%,rgba(15,15,15,0.395) 70%,rgba(15,15,15,0.226) 80%,rgba(15,15,15,0.094) 89%,rgba(15,15,15,0.028) 96%,rgba(15,15,15,0.0) 100%)}
 .card.lan .fadeT{height:210px}
 .ctop{position:absolute;left:56px;right:56px;top:44px;display:flex;justify-content:space-between;font-weight:800;font-size:34px;line-height:1;letter-spacing:-.035em}
 .lan .ctop{left:48px;right:48px;top:38px;font-size:30px}
@@ -146,7 +146,7 @@ input[type=color]{width:46px;height:38px;border:1.5px solid var(--lnS);border-ra
 .gls>.gl{position:absolute;max-width:none;display:block;transform-origin:50% 50%}
 .gls>.gt{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,.14)),rgba(var(--pn),calc(var(--po)*.62))}
 .card.dark .gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,.06)),rgba(var(--pn),calc(var(--po)*.62))}
-.gls>*:not(.gl):not(.gt):not(.hex){position:relative}
+.gls>*:not(.gl):not(.gt):not(.hex):not(.dsh){position:relative}
 .wd.gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%),rgba(var(--dk),calc(var(--po)*.78))}
 .card.dark .wd.gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,0) 50%),rgba(var(--dk),calc(var(--po)*.72))}
 /* id */
