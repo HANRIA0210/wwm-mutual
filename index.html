@@ -301,9 +301,10 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .c2kv span{font-size:11px;color:#a8a297}
 .c2stk{padding:16px 20px;color:var(--nt);display:grid;gap:8px;align-content:start}
 .c2g{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:start;gap:6px}
-.c2g span{display:flex!important;flex-wrap:wrap;gap:5px}
+.c2g span{display:flex!important;flex-wrap:wrap;gap:0;row-gap:2px}
 .c2g i{font-style:normal;font-size:11px;letter-spacing:.12em;background:var(--nt);color:var(--np);padding:3px 8px 2px;justify-self:start;margin-top:4px}
-.c2g b{display:inline-block;border:1.6px solid var(--nt);padding:2px 9px 3px;font-size:15px;font-weight:700;border-radius:4px;background:rgba(255,255,255,.55)}
+.c2g b{display:inline-block;font-size:16px;font-weight:700;padding:1px 0;line-height:1.5}
+.c2g b+b::before{content:"/";font-weight:400;color:#9a9388;margin:0 10px}
 
 .c2tk{background:var(--ink);color:var(--pa);border-radius:8px;padding:12px 18px 10px;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
 .c2tk::after{content:"";position:absolute;inset:5px;border:1.5px dashed currentColor;opacity:.4;border-radius:5px}
