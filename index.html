@@ -171,7 +171,7 @@ input[type=color]{width:46px;height:38px;border:1.5px solid var(--lnS);border-ra
 .idl b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
 .idl b .hx{color:var(--acc)}
 .idl i{flex:1;height:4px;background:var(--ink)}
-.idl em{width:20px;height:20px;border-radius:50%;background:var(--acc);flex:none}
+.idl .istar{flex:none;display:block;margin:0 2px;filter:drop-shadow(0 0 6px var(--glw))}
 #cBioBox{margin:12px 0 0;padding:10px 14px;font-size:16px;line-height:1.45;max-width:340px;border-radius:14px}
 /* dark window */
 .wd{color:var(--dki);padding:18px 20px 20px}
@@ -349,7 +349,6 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
       <img id="bg" alt="">
       <div class="grain" id="grain"></div>
       <div class="fade"></div><div class="fadeT"></div>
-      <div class="dc d-star"><svg width="60" height="128" viewBox="0 0 80 170"><path d="M40 0C43 27 50 35 80 39C50 43 43 52 40 170C37 52 30 43 0 39C30 35 37 27 40 0Z" fill="var(--acc)"/></svg></div>
       <div class="dc d-glb"><svg width="96" height="96" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="50" cy="50" r="46"/><ellipse cx="50" cy="50" rx="18" ry="46"/><ellipse cx="50" cy="50" rx="34" ry="46"/><path d="M4 50h92M10 28h80M10 72h80M50 4v92"/></svg></div>
       <div class="dc d-plus"><svg width="66" height="44" viewBox="0 0 66 44" fill="currentColor"><g id="pl"><rect x="5" y="0" width="2" height="12"/><rect x="0" y="5" width="12" height="2"/></g><use href="#pl" x="27"/><use href="#pl" x="54"/><use href="#pl" y="16"/><use href="#pl" x="27" y="16"/><use href="#pl" x="54" y="16"/><use href="#pl" y="32"/><use href="#pl" x="27" y="32"/><use href="#pl" x="54" y="32"/></svg></div>
       <div class="dc d-vr M" id="cVr"></div><div class="dc d-vl M" id="cVl"></div>
@@ -361,7 +360,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
       <div class="dm" id="dm"></div>
             <div class="xx D"><span>✕</span><span>✕</span><span>✕</span></div>
       <section class="col" id="cL">
-        <div id="bId"><div class="idl D"><b id="cIdB"><span id="cIdN"></span> <span class="hx" id="cNo"></span></b><i></i><em></em></div><p id="cBioBox" class="M gls"><span id="cBio"></span></p></div>
+        <div id="bId"><div class="idl D"><b id="cIdB"><span id="cIdN"></span> <span class="hx" id="cNo"></span></b><i></i><svg class="istar" width="24" height="50" viewBox="0 0 80 170"><path d="M40 0C43 27 50 35 80 39C50 43 43 52 40 170C37 52 30 43 0 39C30 35 37 27 40 0Z" fill="var(--acc)"/></svg></div><p id="cBioBox" class="M gls"><span id="cBio"></span></p></div>
         <div class="wd gls" id="bDk"><div class="wdh M"><span id="cDkT"></span><i><span></span><span></span><span></span></i></div>
           <div id="cWeap"></div><div class="kv"><span class="M">MAIN</span><b id="cMain"></b><span class="M">SUB</span><b id="cSubA"></b></div></div>
         <div class="wp gls" id="bPf"><div class="dsh"></div><div class="wpt"><div class="ph" id="phBox"><img id="cPhoto" alt=""></div><div><h4 class="M">PROFILE</h4><p id="cNick"></p><span id="cSame" class="M"></span></div></div>
