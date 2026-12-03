@@ -161,11 +161,11 @@ input[type=color]{width:46px;height:38px;border:1.5px solid var(--lnS);border-ra
 .gls{position:relative;overflow:hidden;border-radius:18px;background:var(--pa);border:1.5px solid rgba(255,255,255,.62);box-shadow:0 14px 34px -14px rgba(0,0,0,.35)}
 .card.dark .gls{border-color:rgba(255,255,255,.18)}
 .gls>.gl{position:absolute;max-width:none;display:block;transform-origin:50% 50%}
-.gls>.gt{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,.14)),rgba(var(--pn),calc(var(--po)*.425))}
-.card.dark .gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,.06)),rgba(var(--pn),calc(var(--po)*.425))}
+.gls>.gt{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,.14)),rgba(var(--pn),calc(var(--po)*.2))}
+.card.dark .gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,.06)),rgba(var(--pn),calc(var(--po)*.2))}
 .gls>*:not(.gl):not(.gt):not(.hex):not(.dsh){position:relative}
-.wd.gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,.14)),rgba(var(--dk),calc(var(--po)*.425))}
-.card.dark .wd.gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),rgba(var(--dk),calc(var(--po)*.587))}
+.wd.gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,.14)),rgba(var(--dk),calc(var(--po)*.2))}
+.card.dark .wd.gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),rgba(var(--dk),calc(var(--po)*.34))}
 /* id */
 .idl{display:flex;align-items:center;gap:12px}
 .idl b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
@@ -775,7 +775,7 @@ function fxRun(src,useKey,mxs){
  return {o,K,w,h}}
 function proc(){const src=P.src;if(!src)return;const {o,K,w,h}=fxRun(src,true);P.w=w;P.h=h;P.cv=o;
  bg.src=K?o.toDataURL('image/png'):o.toDataURL('image/jpeg',.9);
- {const md=document.createElement('canvas'),f=4;md.width=Math.round(w/f);md.height=Math.round(h/f);const mx=md.getContext('2d');mx.imageSmoothingQuality='high';mx.drawImage(o,0,0,md.width,md.height);gblur(md,Math.max(6,Math.round(md.width/40)));P.blur=md.toDataURL(K?'image/png':'image/jpeg',.92)}
+ {const md=document.createElement('canvas'),f=4;md.width=Math.round(w/f);md.height=Math.round(h/f);const mx=md.getContext('2d');mx.imageSmoothingQuality='high';mx.drawImage(o,0,0,md.width,md.height);gblur(md,Math.max(3,Math.round(md.width/80)));P.blur=md.toDataURL(K?'image/png':'image/jpeg',.92)}
  place();procX();if(typeof procZ3==="function"&&Z3.src)procZ3()}
 function hue(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,mx?d/mx:0]}
 function blurC(src,f){const w=src.width,h=src.height,sc=Math.max(1,f/5),a=document.createElement('canvas');a.width=Math.max(2,Math.round(w/sc));a.height=Math.max(2,Math.round(h/sc));const ax=a.getContext('2d');ax.imageSmoothingQuality='high';ax.drawImage(src,0,0,a.width,a.height);
