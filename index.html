@@ -522,7 +522,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
     <div class="f" data-show="mono dot dither film splash"><span>먹색</span><div class="chips" data-k="tint"></div></div>
     <div data-show="splash"><div class="f"><span>남길 색 (이 색만 컬러로, 나머지는 흑백)</span><div class="sw"><input type="color" data-f="spCol" aria-label="남길 색"><button type="button" class="ghost" id="spAcc" >포인트 컬러로 맞추기</button></div></div>
     <label class="rng"><span>색 범위</span><input type="range" data-f="spRng" min="5" max="90" step="1"><output></output></label></div>
-    <label class="rng"><span>밝기</span><input type="range" data-f="br" min="-80" max="80" step="1"><output></output></label><label class="rng"><span>대비</span><input type="range" data-f="ct" min="-60" max="80" step="1"><output></output></label><label class="rng" data-show="dot dither"><span>도트 크기</span><input type="range" data-f="dot" min="5" max="22" step="1"><output></output></label>
+    <label class="rng"><span>밝기</span><input type="range" data-f="br" min="-80" max="80" step="1"><output></output></label><label class="rng"><span>대비</span><input type="range" data-f="ct" min="-60" max="80" step="1"><output></output></label><label class="rng"><span>채도</span><input type="range" data-f="sat" min="-100" max="100" step="1"><output></output></label><label class="rng"><span>색상</span><input type="range" data-f="hueR" min="-180" max="180" step="1"><output></output></label><label class="rng" data-show="dot dither"><span>도트 크기</span><input type="range" data-f="dot" min="5" max="22" step="1"><output></output></label>
     <label class="rng"><span>발광 (블룸)</span><input type="range" data-f="bloom" min="0" max="100" step="1"><output></output></label>
     <label class="rng"><span>색수차</span><input type="range" data-f="caI" min="0" max="24" step="1"><output></output></label>
     <label class="rng"><span>그레인</span><input type="range" data-f="grn" min="0" max="100" step="1"><output></output></label><label class="rng"><span>진하기</span><input type="range" data-f="op" min="0.2" max="1" step="0.01"><output></output></label>
@@ -620,7 +620,7 @@ const SINGLE=new Set(['ori','theme','fontN','fontT','fontA','bkOn','pkOn','same'
 const HRS={새벽:[2,3,4,5,6],오전:[7,8,9,10,11],오후:[12,13,14,15,16,17],저녁:[18,19,20,21],심야:[22,23,0,1]};
 const SW=['#E5487F','#D7263D','#F26B1D','#E8B100','#1E9E6A','#2F5DFF','#7B4DFF','#8A8A85'];
 const DEF={design:'mono',g3Dim:.45,g3Blur:6,power:'',x0Zoom:1,x0X:0,x0Y:0,x1Zoom:1,x1X:0,x1Y:0,ori:'por',theme:'light',fontA:'sans',fontN:'sans',fontT:'sans',bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bZoom:1,bRot:0,bX:0,bY:0,pkOn:'off',pkCol:'#ffffff',pkTol:40,pkSoft:25,pZoom:1,pRot:0,pX:0,pY:0,tab:'card',same:'y',mode:'mono',tint:'ink',name:'',title:'',sub:'',handle:'',bio:'',spCol:'#E5487F',spRng:28,bloom:0,caI:0,grn:0,caT:0,
- br:6,ct:18,dot:9,op:1,po:.88,accent:'#E5487F',faction:'취화음',age:'성인',gender:'비공개',pos:['힐러'],plat:['PC'],rel:['동맹','협연'],
+ br:6,ct:18,sat:0,hueR:0,dot:9,op:1,po:.88,accent:'#E5487F',faction:'취화음',age:'성인',gender:'비공개',pos:['힐러'],plat:['PC'],rel:['동맹','협연'],
  weap:['우산','부채'],main:'봄의 선율',subA:'소생의 향',tweet:['RT','마음','일상'],make:['스샷','글'],content:['스토리','스크린샷','탐험','협경','연무','룩덕'],time:['저녁','심야'],days:['평일','주말'],
  memo:'무언 팔로우 환영해요. 스샷 위주 계정이라 타임라인이 조금 하얘질 수 있어요. 탐라 대화 언제든지 좋아요.'};
 let S; try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('wwm-m1')||'{}'))}catch(e){S={...DEF}}
@@ -646,7 +646,7 @@ const sw=$('#sw');SW.forEach(c=>{const b=el('button');b.type='button';b.style.ba
 sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.accent=b.dataset.c;sync();if(S.tint==='acc')proc();update()});
 $('#acc').addEventListener('input',e=>{S.accent=e.target.value;sync();if(S.tint==='acc')procD();update()});
 document.querySelectorAll('[data-f]').forEach(i=>i.addEventListener('input',()=>{const f=i.dataset.f;S[f]=i.type==='range'?+i.value:i.value;
- if(['br','ct','dot','bkCol','bkTol','bkSoft','spCol','spRng','bloom','caI','grn'].includes(f))procD();if(['pkCol','pkTol','pkSoft'].includes(f))procPhD();if(/^b(Zoom|Rot|X|Y)$|^op$/.test(f))place();if(/^p(Zoom|Rot|X|Y)$/.test(f))placePh();if(/^(x[01]|b)(Zoom|Rot|X|Y)$|^p(Zoom|Rot|X|Y)$|^g3|^op$/.test(f))render2();sync();if(!/^[bp](Zoom|Rot|X|Y|kCol|kTol|kSoft)$|^(op|spCol|spRng|bloom|caI|grn)$/.test(f))update();else save()}));
+ if(['br','ct','sat','hueR','dot','bkCol','bkTol','bkSoft','spCol','spRng','bloom','caI','grn'].includes(f))procD();if(['pkCol','pkTol','pkSoft'].includes(f))procPhD();if(/^b(Zoom|Rot|X|Y)$|^op$/.test(f))place();if(/^p(Zoom|Rot|X|Y)$/.test(f))placePh();if(/^(x[01]|b)(Zoom|Rot|X|Y)$|^p(Zoom|Rot|X|Y)$|^g3|^op$/.test(f))render2();sync();if(!/^[bp](Zoom|Rot|X|Y|kCol|kTol|kSoft)$|^(op|spCol|spRng|bloom|caI|grn)$/.test(f))update();else save()}));
 function sync(){
  document.querySelectorAll('.chips[data-k]').forEach(box=>{const k=box.dataset.k,v=S[k];box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Array.isArray(v)?v.includes(b.dataset.v):v===b.dataset.v))});
  document.querySelectorAll('[data-f]').forEach(i=>{if(document.activeElement!==i)i.value=S[i.dataset.f]??'';const o=i.parentElement.querySelector('output');if(o)o.textContent=i.value});
@@ -722,6 +722,10 @@ function fxRun(src,useKey,mxs){
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(src,0,0,w,h);
  let K=useKey&&S.bkOn==='on';
  const d=x.getImageData(0,0,w,h),p=d.data;if(K)key(d,S.bkCol,S.bkTol,S.bkSoft);
+ if(+S.sat||+S.hueR){const sv=1+(+S.sat||0)/100,a=(+S.hueR||0)*Math.PI/180,C=Math.cos(a),Sn=Math.sin(a),lr=.213,lg=.715,lb=.072;
+  const H=[lr+C*(1-lr)-Sn*lr,lg-C*lg-Sn*lg,lb-C*lb+Sn*(1-lb),lr-C*lr+Sn*.143,lg+C*(1-lg)+Sn*.14,lb-C*lb-Sn*.283,lr-C*lr-Sn*(1-lr),lg-C*lg+Sn*lg,lb+C*(1-lb)+Sn*lb];
+  for(let i=0;i<N*4;i+=4){const r=p[i],gg=p[i+1],b=p[i+2];let R2=H[0]*r+H[1]*gg+H[2]*b,G2=H[3]*r+H[4]*gg+H[5]*b,B2=H[6]*r+H[7]*gg+H[8]*b;const L=lr*R2+lg*G2+lb*B2;
+   p[i]=L+(R2-L)*sv;p[i+1]=L+(G2-L)*sv;p[i+2]=L+(B2-L)*sv}}
  const cf=259*(S.ct+255)/(255*(259-S.ct)),adj=v=>{v=cf*(v-128)+128+S.br;return v<0?0:v>255?255:v};
  const g=new Float32Array(N),al=new Float32Array(N);
  for(let i=0;i<N;i++){g[i]=adj(.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2]);al[i]=p[i*4+3]/255}
@@ -753,7 +757,7 @@ function fxRun(src,useKey,mxs){
 function proc(){const src=P.src;if(!src)return;const {o,K,w,h}=fxRun(src,true);P.w=w;P.h=h;P.cv=o;
  bg.src=K?o.toDataURL('image/png'):o.toDataURL('image/jpeg',.9);
  {const md=document.createElement('canvas'),f=4;md.width=Math.round(w/f);md.height=Math.round(h/f);const mx=md.getContext('2d');mx.imageSmoothingQuality='high';mx.drawImage(o,0,0,md.width,md.height);gblur(md,Math.max(6,Math.round(md.width/40)));P.blur=md.toDataURL(K?'image/png':'image/jpeg',.92)}
- place();procX()}
+ place();procX();if(typeof procZ3==="function"&&Z3.src)procZ3()}
 function hue(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,mx?d/mx:0]}
 function blurC(src,f){const w=src.width,h=src.height,sc=Math.max(1,f/5),a=document.createElement('canvas');a.width=Math.max(2,Math.round(w/sc));a.height=Math.max(2,Math.round(h/sc));const ax=a.getContext('2d');ax.imageSmoothingQuality='high';ax.drawImage(src,0,0,a.width,a.height);
  gblur(a,Math.max(1,Math.round(f/sc)));const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(a,0,0,w,h);return o}
