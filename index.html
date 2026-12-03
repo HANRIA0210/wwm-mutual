@@ -134,7 +134,7 @@ input[type=color]{width:46px;height:38px;border:1.5px solid var(--lnS);border-ra
 /* ===== card ===== */
 .card{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--pa);color:var(--ink);font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif;
   --pa:#E7E6E2;--ink:#121212;--pn:231,230,226;--sub:#57564f;--dk:20,20,20;--dki:#EDECE8;--off:#c6c5bf;--acc:#E5487F;--po:.9}
-.card.dark{--pa:#0f0f0f;--ink:#ECEBE7;--pn:24,24,24;--sub:#bdbcb6;--dk:236,235,231;--dki:#111;--off:#3b3b39}
+.card.dark{--pa:#0f0f0f;--ink:#ECEBE7;--pn:24,24,24;--sub:#bdbcb6;--dk:10,10,10;--dki:#EDECE8;--off:#3b3b39}
 .card.por{width:1080px;height:1440px}.card.lan{width:1600px;height:900px}
 .card .D{font-family:'Inter Tight','Noto Sans KR','Noto Sans CJK KR',sans-serif}
 .card .M{font-family:'Space Mono','Noto Sans KR','Noto Sans CJK KR',monospace}
@@ -165,7 +165,7 @@ input[type=color]{width:46px;height:38px;border:1.5px solid var(--lnS);border-ra
 .card.dark .gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,.06)),rgba(var(--pn),calc(var(--po)*.62))}
 .gls>*:not(.gl):not(.gt):not(.hex):not(.dsh){position:relative}
 .wd.gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%),rgba(var(--dk),calc(var(--po)*.78))}
-.card.dark .wd.gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,0) 50%),rgba(var(--dk),calc(var(--po)*.72))}
+.card.dark .wd.gls>.gt{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),rgba(var(--dk),calc(var(--po)*.86))}
 /* id */
 .idl{display:flex;align-items:center;gap:12px}
 .idl b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
@@ -203,7 +203,8 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .hex{position:absolute;right:16px;bottom:12px;font-size:17px;font-weight:700}
 /* data */
 .wa{padding:16px 18px 18px}
-.wah{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em;background:var(--acc);color:#fff;border-radius:999px;padding:6px 16px 7px 12px;max-width:100%}
+.wah{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em;background:var(--acc);color:var(--accInk,#fff);border-radius:999px;padding:6px 16px 7px 12px;max-width:100%}
+.wah svg path{fill:currentColor}
 .wah svg{flex:none;display:block}
 .grp{margin-top:10px}
 .grp h5{margin:0 0 5px;font-size:12px;letter-spacing:.06em;color:var(--sub);font-weight:400;display:flex;gap:8px;align-items:center}
@@ -313,7 +314,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 #c2Vt{display:flex;flex-direction:column;align-items:center;color:#F4EFE6;font-weight:900;line-height:1.08}
 .c2nm{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .c2tt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#c2Title{background:var(--acc);color:#fff;font-size:26px;font-weight:800;padding:3px 14px 5px;transform:rotate(-1.5deg);box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+#c2Title{background:var(--acc);color:var(--accInk,#fff);font-size:26px;font-weight:800;padding:3px 14px 5px;transform:rotate(-1.5deg);box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
 #c2SubN{font-size:15px;letter-spacing:.12em;opacity:.8}
 #c2Name{margin:0;width:max-content;line-height:1;white-space:nowrap;padding-bottom:.05em;text-shadow:var(--caN,none)}
 .fn-sans #c2Name,.ft-sans #c2Title{font-family:'Inter Tight','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans CJK KR',sans-serif;font-weight:900;letter-spacing:-.03em}
@@ -365,7 +366,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
         <div class="wp gls" id="bPf"><div class="dsh"></div><div class="wpt"><div class="ph" id="phBox"><img id="cPhoto" alt=""></div><div><h4 class="M">PROFILE</h4><p id="cNick"></p><span id="cSame" class="M"></span></div></div>
           <dl id="cRows"></dl>
           <div class="tm"><div class="tmh M"><span>PLAY TIME</span><span id="cDays"></span></div><div class="bar" id="cBarT"></div><div class="tk M"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
-          <div class="hex M" id="cHex"></div></div>
+          </div>
       </section>
       <section class="col" id="cR">
         <div class="wa gls" id="bDa"><div class="wah M"><svg width="18" height="18" viewBox="0 0 20 20" fill="#fff"><path d="M9 0h2v7.6l6.6-3.8 1 1.7L12 9.3V10l6.6 3.8-1 1.7L11 11.7V20H9v-8.3l-6.6 3.8-1-1.7L8 10v-.7L1.4 5.5l1-1.7L9 7.6z"/></svg><span id="cLog"></span></div>
@@ -514,7 +515,7 @@ const O={
  rel:['동맹','협연','스승','사제','결의'],
  weap:['맥도','검','창','우산','부채','쌍도','승표','권갑','횡도','비단 북'],
  tweet:['RT','마음','일상','탐라대화','인용','구독','욕트'], make:['글','그림','스샷','영상','공략'],
- content:['스토리','싱글 모드','멀티 모드','스크린샷','탐험','논검','연무','협경','각장림','동맹전','미니게임','자놀','드림','RP','룩덕','진수전','검무장','유희','훈련','지과','태평무묘','시련','현상 수배','가업'],
+ content:['ALL','스토리','싱글 모드','멀티 모드','스크린샷','탐험','논검','연무','협경','각장림','동맹전','미니게임','자놀','드림','RP','룩덕','진수전','검무장','유희','훈련','지과','태평무묘','시련','현상 수배','가업'],
  time:['새벽','오전','오후','저녁','심야'], days:['평일','주말']
 };
 const FAC=['무소속','청천문','청계관','삼경천','광란문','구류문','취화음','이원','고운문','무심곡','문진관','묵산도'];
@@ -540,7 +541,7 @@ const W=()=>S.ori==='lan'?1600:1080, H=()=>S.ori==='lan'?900:1440;
 document.querySelectorAll('.chips[data-k]').forEach(box=>{const k=box.dataset.k;
  box.innerHTML='';for(const o of O[k]){const [v,l]=Array.isArray(o)?o:[o,o];const b=el('button','',l);b.type='button';b.dataset.v=v;box.append(b)}
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
-  if(SINGLE.has(k)){S[k]=(S[k]===v&&!FIX.includes(k))?'':v}else{const a=new Set(S[k]||[]);a.has(v)?a.delete(v):a.add(v);S[k]=O[k].map(o=>Array.isArray(o)?o[0]:o).filter(x=>a.has(x))}
+  if(SINGLE.has(k)){S[k]=(S[k]===v&&!FIX.includes(k))?'':v}else{const a=new Set(S[k]||[]);a.has(v)?a.delete(v):a.add(v);if(k==='content'){if(v==='ALL'&&a.has('ALL')){a.clear();a.add('ALL')}else if(v!=='ALL')a.delete('ALL')}S[k]=O[k].map(o=>Array.isArray(o)?o[0]:o).filter(x=>a.has(x))}
   sync();if(['mode','tint','theme','bkOn'].includes(k))proc();if(k==='pkOn')procPh();if(k==='ori'){place();fit()}update();if(/^font/.test(k))refit()})});
 const opt=(sel,list,first)=>{sel.innerHTML='';sel.append(new Option(first,''));list.forEach(v=>sel.append(new Option(v,v)))};
 opt($('#selF'),FAC,'선택');opt($('#selM'),ARTS,'선택');opt($('#selS'),ARTS,'선택');
@@ -563,9 +564,10 @@ const tick=(box,arr,max)=>{box.innerHTML='';const a=arr||[];if(!a.length){box.ap
 const ICON=`<svg width="58" height="44" viewBox="0 0 58 44" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 12V2h10M46 2h10v10M56 32v10H46M12 42H2V32"/><path d="M14 14h30v16H14z"/></svg><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3"><circle cx="22" cy="22" r="19"/><path d="M22 12v20M12 22h20"/></svg><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 2h40v40H2zM2 2l40 40M42 2 2 42"/></svg><svg width="70" height="40" viewBox="0 0 70 40" fill="currentColor"><rect y="2" width="70" height="4"/><rect y="12" width="70" height="4"/><rect y="22" width="70" height="4"/><rect y="32" width="70" height="4"/></svg>`;
 const DIA=`<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 3l6 6-6 6-6-6zM9 14l6 6-6 6-6-6zM31 14l6 6-6 6-6-6zM20 25l6 6-6 6-6-6z"/></svg>`;
 $('#icons').innerHTML=ICON;$('#dm').innerHTML=DIA;
+function accInk(){const [r,g,b]=rgb(S.accent).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.45?'#111':'#fff'}
 function update(){if(S.design==='collage'){card.style.display='none';card2.style.display='';update2();scale();save();return}card2.style.display='none';card.style.display='';
  card.className='card '+S.ori+(S.theme==='dark'?' dark':'')+' fa-'+S.fontA+' fn-'+S.fontN+' ft-'+S.fontT;
- card.style.setProperty('--acc',S.accent);card.style.setProperty('--po',S.po);
+ card.style.setProperty('--acc',S.accent);card.style.setProperty('--po',S.po);card.style.setProperty('--accInk',accInk());
  const L=$('#cL'),R=$('#cR');
  const BW=$('#cBar').parentElement;if(S.ori==='lan'){L.append($('#bId'),$('#bDk'),$('#cMemoBox'));R.append($('#bPf'),$('#bDa'),BW)}
  else{L.append($('#bId'),$('#bDk'),$('#bPf'));R.append($('#bDa'),$('#cMemoBox'),BW)}
@@ -586,7 +588,6 @@ function update(){if(S.design==='collage'){card.style.display='none';card2.style
  const dl=$('#cRows');dl.innerHTML='';rows.forEach(([a,b])=>{dl.append(el('dt','M',a),el('dd','',b))});
  const on=new Set(S.time.flatMap(t=>HRS[t]));const tb=$('#cBarT');tb.innerHTML='';for(let i=0;i<24;i++)tb.append(el('i',on.has(i)?'on':''));
  $('#cDays').textContent=['평일','주말'].map(d=>(S.days.includes(d)?'☒ ':'☐ ')+d).join('  ');
- $('#cHex').textContent=S.accent.toUpperCase();
  $('#cLog').textContent=V('handle');
  tick($('#cTw'),S.tweet,8);tick($('#cMk'),S.make,6);tick($('#cCt'),S.content,S.ori==='lan'?9:10);
  $('#cMemo').textContent=S.memo||'';$('#cMemoBox').style.display=S.memo?'':'none';
@@ -822,7 +823,7 @@ function render2now(){const L=LY[S.ori],dark=S.theme==='dark',sd=hash((S.name||'
  const pi=$('#cPhoto');if(Q.src&&pi.complete&&pi.naturalWidth){const r=L.pol,c=piece(r[2],r[3],{seed:sd+77,fill:'#fff',photo:pi,po:{z:S.pZoom,r:S.pRot,dx:S.pX,dy:S.pY},border:8,bottom:16,rough:0,sides:'',sh:.35,under:'#ddd'});$('#z_pol').src=c.toDataURL();setPz('z_pol',r,1);$('#z_pol').style.display=''}else $('#z_pol').style.display='none'}
 function mix(a,b,t){const A=rgb(a),B=rgb(b);return'rgb('+A.map((v,i)=>Math.round(v*(1-t)+B[i]*t)).join(',')+')'}
 function update2(){const L=LY[S.ori];card2.className='card c2 '+S.ori+(S.theme==='dark'?' dark':'')+' fa-'+S.fontA+' fn-'+S.fontN+' ft-'+S.fontT;
- card2.style.setProperty('--acc',S.accent);const ca=+S.caT||0;card2.style.setProperty('--caN',ca?`${-ca}px 0 rgba(255,0,72,.8), ${ca}px 0 rgba(0,224,255,.8)`:'none');
+ card2.style.setProperty('--acc',S.accent);card2.style.setProperty('--accInk',accInk());const ca=+S.caT||0;card2.style.setProperty('--caN',ca?`${-ca}px 0 rgba(255,0,72,.8), ${ca}px 0 rgba(0,224,255,.8)`:'none');
  const nm=V('name'),hh=hash(nm+(S.handle||''));
  $('#c2No').textContent='MUTUAL No.'+String(hh%10000).padStart(4,'0')+' · '+S.accent.toUpperCase();
  $('#c2Bio').textContent=V('bio');$('#c2Memo').textContent=S.memo||'';$('#z_memo').style.display=S.memo?'':'none';
