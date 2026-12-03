@@ -685,10 +685,10 @@ function update(){card3.style.display=S.design==='profile'?'':'none';if(S.design
  const nm=V('name');const hh=hash(nm+(S.handle||''));
  $('#cIdN').textContent=nm;$('#cNo').textContent=S.accent.toUpperCase();
  $('#cDkT').textContent=V('title')+' · '+nm;
- const no=S.accent.replace(/[^0-9a-z]/gi,'').toUpperCase();$('#cSer').textContent='serial no. '+no+' ∞';
+ const no=S.accent.replace(/[^0-9a-z]/gi,'').toUpperCase();$('#cSer').textContent='Made by SEHWA';
  $('#cBcode').textContent=nm+'  '+S.accent.toUpperCase();
  $('#cVr').textContent='WHERE WINDS MEET — 燕雲十六聲 — '+(S.faction||'無所屬');
- $('#cVl').textContent='SERIAL NO. '+no+' // VER.01';
+ $('#cVl').textContent='Made by SEHWA // VER.01';
  const ca=+S.caT||0;card.style.setProperty('--caN',ca?`${-ca}px 0 rgba(255,0,72,.8), ${ca}px 0 rgba(0,224,255,.8)`:'none');card.style.setProperty('--caX',ca?`, ${-ca/3}px 0 rgba(255,0,72,.75), ${ca/3}px 0 rgba(0,224,255,.75)`:' ');card.style.setProperty('--caS',ca?`${-ca/3}px 0 rgba(255,0,72,.75), ${ca/3}px 0 rgba(0,224,255,.75)`:'none');
  $('#cBio').textContent=V('bio');
  const wp=$('#cWeap');wp.innerHTML='';(S.weap.length?S.weap:['—']).forEach(v=>wp.append(el('span','',v)));
