@@ -575,7 +575,7 @@ function update(){if(S.design==='collage'){card.style.display='none';card2.style
  $('#cIdN').textContent=nm;$('#cNo').textContent=S.accent.toUpperCase();
  $('#cDkT').textContent=V('title')+' · '+nm;
  const no=String(hh%10000).padStart(4,'0');$('#cSer').textContent='serial no. '+no+' ∞';
- let bc='';{let r=hh;const A='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';for(let i=0;i<18;i++){r=Math.imul(r^r>>>13,1597334677)>>>0;bc+=A[r%A.length]}}$('#cBcode').textContent=bc;
+ $('#cBcode').textContent=nm+'  '+S.accent.toUpperCase();
  $('#cVr').textContent='WHERE WINDS MEET — MUTUAL FOLLOW PROTOCOL — 燕雲十六聲 — '+(S.faction||'無所屬');
  $('#cVl').textContent='SERIAL NO. '+no+' // VER.01';
  const ca=+S.caT||0;card.style.setProperty('--caN',ca?`${-ca}px 0 rgba(255,0,72,.8), ${ca}px 0 rgba(0,224,255,.8)`:'none');card.style.setProperty('--caX',ca?`, ${-ca/3}px 0 rgba(255,0,72,.75), ${ca/3}px 0 rgba(0,224,255,.75)`:' ');card.style.setProperty('--caS',ca?`${-ca/3}px 0 rgba(255,0,72,.75), ${ca/3}px 0 rgba(0,224,255,.75)`:'none');
@@ -595,8 +595,16 @@ function update(){if(S.design==='collage'){card.style.display='none';card2.style
  $('#cTitle').textContent=V('title');$('#cSub').textContent=V('sub');
  $('#cName').textContent=nm;$('#cHandle').textContent=V('handle');
  fit();scale();glass();save()}
+/* hide the barcode block when long lists push it into the name or footer */
+function barFit(){const bw=$('#cBar').parentElement;bw.style.visibility='';if(card.style.display==='none')return;
+ const cr=card.getBoundingClientRect(),k=cr.width/W()||1,rel=r=>({l:(r.left-cr.left)/k,t:(r.top-cr.top)/k,r:(r.right-cr.left)/k,b:(r.bottom-cr.top)/k});
+ const B=rel(bw.getBoundingClientRect()),hit=R=>R.r>R.l&&!(R.r<=B.l||R.l>=B.r||R.b<=B.t||R.t>=B.b);
+ const rs=[];const h=$('#cName');if(h.firstChild){const rg=document.createRange();rg.selectNodeContents(h);rs.push(rel(rg.getBoundingClientRect()))}
+ ['#nm .tt em','#cTitle','#cSub'].forEach(q=>{const e=document.querySelector(q);if(e&&e.offsetParent)rs.push(rel(e.getBoundingClientRect()))});
+ const f=rel(card.querySelector('.foot').getBoundingClientRect());
+ if(rs.some(hit)||B.b>f.t+8)bw.style.visibility='hidden'}
 function fitId(){const b=$('#cIdB'),mx=(S.ori==='lan'?410:380)-56;let s=40;b.style.fontSize=s+'px';while(b.scrollWidth>mx&&s>16){s-=2;b.style.fontSize=s+'px'}}
-function fit(){fitId();const h=$('#cName'),max=S.ori==='lan'?1010:968;let s=S.ori==='lan'?190:230;h.style.fontSize=s+'px';while(h.scrollWidth>max&&s>40){s-=4;h.style.fontSize=s+'px'}}
+function fit(){fitId();const h=$('#cName'),max=S.ori==='lan'?1010:968;let s=S.ori==='lan'?190:230;h.style.fontSize=s+'px';while(h.scrollWidth>max&&s>40){s-=4;h.style.fontSize=s+'px'};barFit()}
 document.fonts&&document.fonts.addEventListener('loadingdone',fit);
 const refit=()=>{const h=$('#cName');document.fonts&&document.fonts.load(getComputedStyle(h).fontWeight+' 100px '+getComputedStyle(h).fontFamily,h.textContent).then(fit,fit);setTimeout(fit,600)};
 function scale(){const dm=document.getElementById('dim');if(dm)dm.textContent=W()+' × '+H();const k=stage.clientWidth/W();card.style.transform=`scale(${k})`;card2.style.transform=`scale(${k})`;stage.style.height=H()*k+'px'}
@@ -836,7 +844,7 @@ function update2(){const L=LY[S.ori];card2.className='card c2 '+S.ori+(S.theme==
  $('#c2Days').textContent=['평일','주말'].map(d=>(S.days.includes(d)?'■ ':'□ ')+d).join('  ');
  const t=V('title');const vt=$('#c2Vt');vt.innerHTML='';const tc=[...t.replace(/\s+/g,'')].slice(0,14);const fs=Math.min(40,Math.floor((L.vt[3]-56)/Math.max(1,tc.length)/1.1));vt.style.fontSize=fs+'px';tc.forEach(ch=>vt.append(el('span','',ch)));
  $('#c2Title').textContent=t;$('#c2SubN').textContent=V('sub');$('#c2Name').textContent=nm;
-  $('#c2Hd').textContent=V('handle');let bc='';{let r=hh;const A='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';for(let i=0;i<14;i++){r=Math.imul(r^r>>>13,1597334677)>>>0;bc+=A[r%A.length]}}$('#c2Code').textContent='No.'+bc;
+  $('#c2Hd').textContent=V('handle');$('#c2Code').textContent=nm+'  '+S.accent.toUpperCase();
  {const h=$('#c2Name'),mx=S.ori==='lan'?560:480;let s=S.ori==='lan'?150:116;h.style.fontSize=s+'px';while(h.scrollWidth>mx&&s>36){s-=4;h.style.fontSize=s+'px'}
 }
  render2()}
