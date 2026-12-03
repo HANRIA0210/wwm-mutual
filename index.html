@@ -197,6 +197,8 @@ dt{font-size:13px;color:var(--sub);white-space:nowrap}
 dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .tm{margin-top:14px}
 .tmh{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:6px}
+#cDays{font-size:11px;white-space:nowrap;letter-spacing:0;margin-left:auto}#c2Days{white-space:nowrap;letter-spacing:.02em;margin-left:auto}
+.tmh,.c2tkh{flex-wrap:wrap;row-gap:3px;column-gap:10px}.tmh>span:first-child,.c2tkh>span:first-child{white-space:nowrap}
 .bar{display:flex;gap:2px;height:20px}
 .bar i{flex:1;background:var(--off)}.bar i.on{background:var(--acc)}
 .tk{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:4px}
@@ -230,7 +232,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .d-vr{transform-origin:0 0;transform:rotate(90deg);font-size:13px;letter-spacing:.14em;white-space:nowrap}
 .por .d-vr{left:1068px;top:330px}.lan .d-vr{left:1588px;top:250px}
 .mfy{position:relative}.mfy small{position:absolute;right:0;top:100%;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.12em;white-space:nowrap;opacity:.7}
-#cVl{display:none}
+#cVl{display:none}#cSer:empty{display:none}
 .card.lan .d-vr,.card.lan .d-vl{color:#fff!important;text-shadow:0 0 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.65),0 0 16px rgba(0,0,0,.45)}
 #card.lan:not(.dark) .d-vr,#card.lan:not(.dark) .d-vl{color:#fff;text-shadow:0 0 3px rgba(0,0,0,.7),0 0 8px rgba(0,0,0,.5),0 0 16px rgba(0,0,0,.35)}
 .d-vl{transform-origin:0 0;transform:rotate(-90deg);font-size:13px;letter-spacing:.14em;white-space:nowrap}
@@ -245,6 +247,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 /* name */
 .nm{position:absolute;left:56px;right:56px;bottom:102px}
 .lan .nm{left:48px;right:auto;width:1010px;bottom:90px}
+#card.lan #cTitle{font-size:24px!important;padding:3px 12px 4px}#card.lan #cSub{font-size:11px!important}
 .tt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
 .tt em{width:18px;height:18px;border-radius:50%;background:var(--acc);flex:none}
 #cTitle{background:var(--ink);color:var(--pa);font-size:32px;font-weight:800;padding:4px 14px 6px;line-height:1.2;letter-spacing:-.01em}
@@ -630,12 +633,13 @@ const O={
  weap:['맥도','검','창','우산','부채','쌍도','승표','권갑','횡도','비단 북'],
  tweet:['RT','마음','일상','탐라대화','인용','구독','욕트'], make:['글','그림','스샷','영상','공략'],
  content:['ALL','스토리','싱글 모드','멀티 모드','스크린샷','탐험','논검','연무','협경','각장림','동맹전','미니게임','자놀','드림','RP','룩덕','진수전','검무장','유희','훈련','지과','태평무묘','시련','현상 수배','가업'],
- time:['새벽','오전','오후','저녁','심야'], days:['평일','주말']
+ time:['새벽','오전','오후','저녁','심야'], days:['평일','주말','시간 날 때']
 };
 const FAC=['무소속','청천문','청계관','삼경천','광란문','구류문','취화음','이원','고운문','무심곡','문진관','묵산도'];
 const ARTS=['격류의 파동','구현의 검무','낭창권법','단수쌍결','단죄현봉창','만설의 참격','무명 검법','무명 창법','벽산취월창','봄의 선율','선녀의 춤','소생의 향','속세의 지혜','십방파진','운진의 궤적','윤회의 가르침','일장춘몽','천계의 수호','천기의 사슬','천지의 주먹','청산의 정수','초야유영','탄식의 검기','풍뢰의 징표'];
 const FIX=['ori','theme','fontN','fontT','fontA','same','mode','tint','bkOn','pkOn'];
 const SINGLE=new Set(['ori','theme','fontN','fontT','fontA','bkOn','pkOn','same','mode','tint','age','gender']);
+const DAYS=['평일','주말','시간 날 때'],DAYL=d=>d.replace(/ /g,'\u00a0');
 const HRS={새벽:[2,3,4,5,6],오전:[7,8,9,10,11],오후:[12,13,14,15,16,17],저녁:[18,19,20,21],심야:[22,23,0,1]};
 const SW=['#E5487F','#D7263D','#F26B1D','#E8B100','#1E9E6A','#2F5DFF','#7B4DFF','#8A8A85'];
 const DEF={design:'mono',foldCol:'',g3Dim:.45,g3Blur:6,power:'',x0Zoom:1,x0X:0,x0Y:0,x1Zoom:1,x1X:0,x1Y:0,ori:'por',theme:'light',fontA:'sans',fontN:'sans',fontT:'sans',bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bZoom:1,bRot:0,bX:0,bY:0,pkOn:'off',pkCol:'#ffffff',pkTol:40,pkSoft:25,pZoom:1,pRot:0,pX:0,pY:0,tab:'card',same:'y',mode:'mono',tint:'ink',name:'',title:'',sub:'',handle:'',bio:'',spCol:'#E5487F',spRng:28,bloom:0,caI:0,grn:0,caT:0,
@@ -691,7 +695,7 @@ function update(){card3.style.display=S.design==='profile'?'':'none';if(S.design
  const nm=V('name');const hh=hash(nm+(S.handle||''));
  $('#cIdN').textContent=nm;$('#cNo').textContent=S.accent.toUpperCase();
  $('#cDkT').textContent=V('title')+' · '+nm;
- const no=S.accent.replace(/[^0-9a-z]/gi,'').toUpperCase();$('#cSer').textContent='Made by SEHWA';
+ const no=S.accent.replace(/[^0-9a-z]/gi,'').toUpperCase();$('#cSer').textContent='';
  $('#cBcode').textContent=nm+'  '+S.accent.toUpperCase();
  $('#cVr').textContent='WHERE WINDS MEET — 燕雲十六聲';
  $('#cVl').textContent='';
@@ -704,7 +708,7 @@ function update(){card3.style.display=S.design==='profile'?'':'none';if(S.design
  const rows=[['문파',S.faction||'—'],['나이 · 성별',[S.age,S.gender].filter(Boolean).join(' · ')||'—'],['포지션',S.pos.join(' · ')||'—'],['플랫폼',S.plat.join(' · ')||'—'],['관계 구해요',S.rel.join(' · ')||'—']];
  const dl=$('#cRows');dl.innerHTML='';rows.forEach(([a,b])=>{dl.append(el('dt','M',a),el('dd','',b))});
  const on=new Set(S.time.flatMap(t=>HRS[t]));const tb=$('#cBarT');tb.innerHTML='';for(let i=0;i<24;i++)tb.append(el('i',on.has(i)?'on':''));
- {const e=$('#cDays'),c=getComputedStyle(e).color;e.innerHTML=['평일','주말'].map(d=>spk(S.days.includes(d),c)+d).join('&nbsp;&nbsp;')}
+ {const e=$('#cDays'),c=getComputedStyle($('#cName')).color;e.innerHTML=DAYS.map(d=>S.days.includes(d)?`<span style="color:${S.accent};font-weight:700">${spk(true,S.accent)}${DAYL(d)}</span>`:`<span style="color:${c};opacity:.8">${spk(false,c)}${DAYL(d)}</span>`).join('&nbsp;')}
  $('#cLog').textContent=V('handle');
  tick($('#cTw'),S.tweet,8);tick($('#cMk'),S.make,6);tick($('#cCt'),S.content,S.ori==='lan'?9:10);
  $('#cMemo').textContent=S.memo||'';$('#cMemoBox').style.display=S.memo?'':'none';
@@ -721,7 +725,9 @@ function barFit(){const bw=$('#cBar').parentElement;bw.style.visibility='';if(ca
  const f=rel(card.querySelector('.foot').getBoundingClientRect());
  if(rs.some(hit)||B.b>f.t+8)bw.style.visibility='hidden'}
 function fitId(){const b=$('#cIdB'),mx=(S.ori==='lan'?410:380)-56;let s=40;b.style.fontSize=s+'px';while(b.scrollWidth>mx&&s>16){s-=2;b.style.fontSize=s+'px'}}
-function fit(){fitId();const h=$('#cName'),max=S.ori==='lan'?1010:600,pw=h.style.width;h.style.width='max-content';let s=S.ori==='lan'?190:230;h.style.fontSize=s+'px';while(h.scrollWidth>max&&s>40){s-=4;h.style.fontSize=s+'px'};h.style.width=pw;barFit()}
+function fit(){fitId();const h=$('#cName'),max=S.ori==='lan'?1010:600,pw=h.style.width;h.style.width='max-content';let s=S.ori==='lan'?190:230;h.style.fontSize=s+'px';while(h.scrollWidth>max&&s>40){s-=4;h.style.fontSize=s+'px'};h.style.width=pw;
+ if(S.ori==='lan'){const mb=$('#cMemoBox'),tt=$('#card .tt');if(mb&&tt&&mb.offsetParent){const k=card.getBoundingClientRect().height/H()||1;let g=0;while(g++<40&&s>90&&mb.getBoundingClientRect().bottom>tt.getBoundingClientRect().top-10*k){s-=4;h.style.fontSize=s+'px'}}}
+ barFit()}
 document.fonts&&document.fonts.addEventListener('loadingdone',fit);
 const refit=()=>{const h=$('#cName');document.fonts&&document.fonts.load(getComputedStyle(h).fontWeight+' 100px '+getComputedStyle(h).fontFamily,h.textContent).then(fit,fit);setTimeout(fit,600)};
 function scale(){const dm=document.getElementById('dim');if(dm)dm.textContent=W()+' × '+H();const k=stage.clientWidth/W();card.style.transform=`scale(${k})`;card2.style.transform=`scale(${k})`;card3.style.transform=`scale(${k})`;stage.style.height=H()*k+'px'}
@@ -969,7 +975,7 @@ function update2(){const L=LY[S.ori];card2.className='card c2 '+S.ori+(S.theme==
  const chips=(id,a,mx)=>{const b=$('#'+id);b.innerHTML='';(a.length?a.slice(0,mx):['—']).forEach(v=>b.append(el('b','',v)));if(a.length>mx)b.append(el('b','','+'+(a.length-mx)))};
  chips('c2Tw',S.tweet,S.ori==='lan'?7:4);chips('c2Mk',S.make,S.ori==='lan'?5:4);chips('c2Ct',S.content,S.ori==='lan'?9:4);
  const on=new Set(S.time.flatMap(t=>HRS[t]));const tb=$('#c2Bar');tb.innerHTML='';for(let i=0;i<24;i++)tb.append(el('i',on.has(i)?'on':''));
- $('#c2Days').textContent=['평일','주말'].map(d=>(S.days.includes(d)?'■ ':'□ ')+d).join('  ');
+ $('#c2Days').innerHTML=DAYS.map(d=>S.days.includes(d)?`<span style="color:${S.accent}">■ ${DAYL(d)}</span>`:'□ '+DAYL(d)).join('&nbsp;');
  const t=V('title');const vt=$('#c2Vt');vt.innerHTML='';const tc=[...t.replace(/\s+/g,'')].slice(0,14);const fs=Math.min(40,Math.floor((L.vt[3]-56)/Math.max(1,tc.length)/1.1));vt.style.fontSize=fs+'px';tc.forEach(ch=>vt.append(el('span','',ch)));
  $('#c2Title').textContent=t;$('#c2SubN').textContent=V('sub');$('#c2Name').textContent=nm;
   $('#c2Hd').textContent=V('handle');$('#c2Code').textContent=nm+'  '+S.accent.toUpperCase();
@@ -1170,7 +1176,7 @@ function update3(){const lan=S.ori==='lan';card3.className='card c3 '+S.ori+(S.t
   const it=el('div','cr-it'),io=el('span','cr-ico');io.innerHTML=icSvg(k);const t=el('div');t.append(el('b','',lab),el('span','',val));it.append(io,t);inf.append(it)});
  [['무기',S.weap.join(' / ')||'—'],['무학',[S.main,S.subA].filter(Boolean).join(' / ')||'—'],['트윗',j(S.tweet)],['창작',j(S.make)],['선호 컨텐츠',j(S.content),'w'],['접속 시간','@time','w']].forEach(([lab,val,cl],n)=>{
   const sc=el('div','cr-sec'+(cl?' '+cl:'')),hd=el('div','cr-h');hd.append(el('i'),lab,el('em','','0'+(n+1)));const sl=el('u');sl.append(el('b'),el('b'),el('b'));hd.append(sl);const v=el('div','cr-sv');
-  if(val==='@time'){v.append(el('span','',(S.time.length>=5?'ALL':rg?pad2(rg[0])+':00 – '+pad2(rg[1])+':00':'—')+'   '+(['평일','주말'].filter(d=>S.days.includes(d)).join(' · ')||'')));const bar=el('span','cr-bar');for(let i=0;i<24;i++)bar.append(el('i',hrs.has(i)?'on':''));v.append(bar)}else v.textContent=val;
+  if(val==='@time'){{const t=el('span','',(S.time.length>=5?'ALL':rg?pad2(rg[0])+':00 – '+pad2(rg[1])+':00':'—')+'   ');DAYS.forEach((d,i)=>{const on=S.days.includes(d),sp=el('b','',(i?' · ':'')+DAYL(d));sp.style.cssText=on?'color:'+S.accent+';font-weight:800':'opacity:.35;font-weight:600';t.append(sp)});v.append(t)}const bar=el('span','cr-bar');for(let i=0;i<24;i++)bar.append(el('i',hrs.has(i)?'on':''));v.append(bar)}else v.textContent=val;
   sc.append(hd,v);inf.append(sc)});
  $('#crBubT').textContent=V('bio');
  $('#crVt').textContent=V('handle');
