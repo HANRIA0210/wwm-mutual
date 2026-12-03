@@ -701,7 +701,7 @@ function update(){card3.style.display=S.design==='profile'?'':'none';if(S.design
  $('#cMain').textContent=S.main||'—';$('#cSubA').textContent=S.subA||'—';
  $('#cNick').textContent=nm;{const e=$('#cSame'),c=getComputedStyle(e).color;e.innerHTML=spk(S.same==='y',c)+(S.same==='y'?'인게임 닉네임과 동일':'인게임 닉네임과 다름')}
  $('#phBox').style.display=$('#cPhoto').getAttribute('src')?'':'none';
- const rows=[['문파',S.faction||'—'],['나이 · 성별',[S.age,S.gender].filter(Boolean).join(' · ')||'—'],['포지션',S.pos.join(' · ')||'—'],['플랫폼',S.plat.join(' · ')||'—'],['관계',S.rel.join(' · ')||'—']];
+ const rows=[['문파',S.faction||'—'],['나이 · 성별',[S.age,S.gender].filter(Boolean).join(' · ')||'—'],['포지션',S.pos.join(' · ')||'—'],['플랫폼',S.plat.join(' · ')||'—'],['관계 구해요',S.rel.join(' · ')||'—']];
  const dl=$('#cRows');dl.innerHTML='';rows.forEach(([a,b])=>{dl.append(el('dt','M',a),el('dd','',b))});
  const on=new Set(S.time.flatMap(t=>HRS[t]));const tb=$('#cBarT');tb.innerHTML='';for(let i=0;i<24;i++)tb.append(el('i',on.has(i)?'on':''));
  {const e=$('#cDays'),c=getComputedStyle(e).color;e.innerHTML=['평일','주말'].map(d=>spk(S.days.includes(d),c)+d).join('&nbsp;&nbsp;')}
@@ -964,7 +964,7 @@ function update2(){const L=LY[S.ori];card2.className='card c2 '+S.ori+(S.theme==
  $('#c2No').textContent='WWM';
  $('#c2Bio').textContent=V('bio');$('#c2Memo').textContent=S.memo||'';$('#z_memo').style.display=S.memo?'':'none';
  $('#c2Nick').textContent=nm;{const e=$('#c2Same'),c=getComputedStyle(e).color;e.innerHTML=spk(S.same==='y',c)+(S.same==='y'?'인게임 동일':'인게임과 다름')}
- const dl=$('#c2Rows');dl.innerHTML='';[['문파',S.faction||'—'],['나이 · 성별',[S.age,S.gender].filter(Boolean).join(' · ')||'—'],['포지션',S.pos.join(' · ')||'—'],['플랫폼',S.plat.join(' · ')||'—'],['관계',S.rel.join(' · ')||'—']].forEach(([a,b])=>dl.append(el('dt','M',a),el('dd','',b)));
+ const dl=$('#c2Rows');dl.innerHTML='';[['문파',S.faction||'—'],['나이 · 성별',[S.age,S.gender].filter(Boolean).join(' · ')||'—'],['포지션',S.pos.join(' · ')||'—'],['플랫폼',S.plat.join(' · ')||'—'],['관계 구해요',S.rel.join(' · ')||'—']].forEach(([a,b])=>dl.append(el('dt','M',a),el('dd','',b)));
  const wp=$('#c2Weap');wp.innerHTML='';(S.weap.length?S.weap:['—']).forEach(v=>wp.append(el('span','',v)));$('#c2Main').textContent=S.main||'—';$('#c2SubA').textContent=S.subA||'—';
  const chips=(id,a,mx)=>{const b=$('#'+id);b.innerHTML='';(a.length?a.slice(0,mx):['—']).forEach(v=>b.append(el('b','',v)));if(a.length>mx)b.append(el('b','','+'+(a.length-mx)))};
  chips('c2Tw',S.tweet,S.ori==='lan'?7:4);chips('c2Mk',S.make,S.ori==='lan'?5:4);chips('c2Ct',S.content,S.ori==='lan'?9:4);
@@ -1166,7 +1166,7 @@ function update3(){const lan=S.ori==='lan';card3.className='card c3 '+S.ori+(S.t
   tag:'<path d="M9 10v16M11.5 10v16M15 10v16M17 10v16M20.5 10v16M24 10v16M26 10v16" stroke="@" stroke-width="1.6"/><path d="M8 28h20" stroke="#A" stroke-width="2"/>'};
  const icSvg=k=>`<svg width="36" height="36" viewBox="0 0 36 36"><path d="M7 1h28v27l-7 7H1V8z" fill="${ib}"/>${IC[k].replace(/@/g,ic).replace(/#A/g,S.accent)}</svg>`;
  const inf=$('#crInfo');inf.innerHTML='';
- [['fac','문파',S.faction||'무소속'],['per','나이 · 성별',[S.age,S.gender].filter(Boolean).join(' · ')||'—'],['pos','포지션',S.pos.join(' · ')||'—'],['plat','플랫폼',S.plat.join(' · ')||'—'],['rel','관계',S.rel.join(' · ')||'—'],['tag','닉네임 동일',S.same==='y'?'예':'아니오']].forEach(([k,lab,val])=>{
+ [['fac','문파',S.faction||'무소속'],['per','나이 · 성별',[S.age,S.gender].filter(Boolean).join(' · ')||'—'],['pos','포지션',S.pos.join(' · ')||'—'],['plat','플랫폼',S.plat.join(' · ')||'—'],['rel','관계 구해요',S.rel.join(' · ')||'—'],['tag','닉네임 동일',S.same==='y'?'예':'아니오']].forEach(([k,lab,val])=>{
   const it=el('div','cr-it'),io=el('span','cr-ico');io.innerHTML=icSvg(k);const t=el('div');t.append(el('b','',lab),el('span','',val));it.append(io,t);inf.append(it)});
  [['무기',S.weap.join(' / ')||'—'],['무학',[S.main,S.subA].filter(Boolean).join(' / ')||'—'],['트윗',j(S.tweet)],['창작',j(S.make)],['선호 컨텐츠',j(S.content),'w'],['접속 시간','@time','w']].forEach(([lab,val,cl],n)=>{
   const sc=el('div','cr-sec'+(cl?' '+cl:'')),hd=el('div','cr-h');hd.append(el('i'),lab,el('em','','0'+(n+1)));const sl=el('u');sl.append(el('b'),el('b'),el('b'));hd.append(sl);const v=el('div','cr-sv');
@@ -1190,7 +1190,7 @@ $('#rmG3').onclick=()=>{Z3.src=null;Z3.cv=null;$('#fG3').value='';render3()};
  {sel:'#designs',t:'디자인 변경',b:'<p>오른쪽 위에서 카드 <b>디자인(테마)</b>을 바꿀 수 있어요.</p><ul><li><b>01 // MONO</b> 모노톤 에디토리얼</li><li><b>02 // COLLAGE</b> 동양풍 콜라주</li><li><b>03 // RACER</b> 레이싱 · 사이버 캐릭터 시트</li></ul><p>입력한 내용은 디자인을 바꿔도 그대로 유지돼요.</p>'},
  {sel:'[data-tab="card"]',tab:'card',t:'01 카드 설정',b:'<ul><li>방향 <b>세로 / 가로</b>, 카드 톤 <b>라이트 / 다크</b></li><li>시트 전체·이름·칭호 <b>글꼴</b> (고딕 · 볼드 · 명조)</li><li><b>글자 색수차</b>, <b>포인트 컬러</b>, 창 불투명도</li></ul>'},
  {sel:'[data-tab="img"]',tab:'img',t:'02 이미지 설정',b:'<ul><li>캐릭터 이미지 · 프로필 사진 업로드 (콜라주는 사진 2장 추가)</li><li>효과: 흑백 · 필름 글로우 · 포인트 컬러 · 하프톤 · 디더 · 원본</li><li>발광(블룸) · 색수차 · 그레인, 밝기 · 대비</li><li><b>크로마키</b>: 사진에서 배경을 눌러 그 색 지우기</li><li><b>사진 편집</b>: 확대 · 축소 · 회전 · 위치</li></ul>'},
- {sel:'[data-tab="info"]',tab:'info',t:'03 기본 정보',b:'<ul><li>이름 · 칭호 · 보조 표기 (한글 · 영문 · 한자 · 일본어)</li><li>트위터 아이디 · 한 줄 소개 · 인게임 닉네임 여부</li><li>문파 · 나이 · 성별 · 포지션 · 플랫폼 · 관계</li><li>무기와 메인 / 서브 무학</li></ul>'},
+ {sel:'[data-tab="info"]',tab:'info',t:'03 기본 정보',b:'<ul><li>이름 · 칭호 · 보조 표기 (한글 · 영문 · 한자 · 일본어)</li><li>트위터 아이디 · 한 줄 소개 · 인게임 닉네임 여부</li><li>문파 · 나이 · 성별 · 포지션 · 플랫폼 · 관계 구해요</li><li>무기와 메인 / 서브 무학</li></ul>'},
  {sel:'[data-tab="pref"]',tab:'pref',t:'04 성향',b:'<ul><li>트윗 성향 · 창작</li><li>선호 컨텐츠</li><li>플레이 시간대 · 평일 / 주말</li><li>기타 (자유롭게 120자)</li></ul>'},
  {sel:'#save',t:'미리보기와 저장',b:'<p>오른쪽 미리보기에서 결과를 바로 확인할 수 있어요. 사진 위치는 <b>이미지 설정 → 사진 편집</b>에서 조절하고, 다 만들었다면 <b>이미지로 저장하기</b>를 눌러 PNG로 받으세요.</p><p>이 안내는 위쪽 <b>? 사용 가이드</b> 버튼으로 다시 볼 수 있어요.</p>'}];
  const gd=$('#gd'),hole=$('#gdHole'),box=$('#gdBox');let gi=0;
