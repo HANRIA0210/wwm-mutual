@@ -743,7 +743,7 @@ function update(){card3.style.display=S.design==='profile'?'':'none';if(S.design
  const nm=V('name');const hh=hash(nm+(S.handle||''));
  $('#cIdN').textContent=nm;$('#cNo').textContent=S.accent.toUpperCase();
  $('#cDkT').textContent=V('title')+' · '+nm;
- const no=String(hh%10000).padStart(4,'0');$('#cSer').textContent='serial no. '+no+' ∞';
+ const no=S.accent.replace(/[^0-9a-z]/gi,'').toUpperCase();$('#cSer').textContent='serial no. '+no+' ∞';
  $('#cBcode').textContent=nm+'  '+S.accent.toUpperCase();
  $('#cVr').textContent='WHERE WINDS MEET — MUTUAL FOLLOW PROTOCOL — 燕雲十六聲 — '+(S.faction||'無所屬');
  $('#cVl').textContent='SERIAL NO. '+no+' // VER.01';
