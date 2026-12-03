@@ -325,6 +325,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 #c2Seal.one{grid-template-rows:auto}
 .c2seal .wear{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
 [data-dz][hidden]{display:none}
+#cBio,#cMemo,#c2Bio,#c2Memo{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -464,8 +465,8 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
     <label class="f"><span>칭호</span><input type="text" data-f="title" maxlength="24" placeholder="칭호입력"></label>
     <label class="f"><span>보조 표기 (읽는 법, 영문 등 · 선택)</span><input type="text" data-f="sub" maxlength="28" placeholder="보조표기 입력"></label>
     <div class="f"><span>인게임 닉네임과</span><div class="chips" data-k="same"></div></div>
-    <div class="row2"><label class="f"><span>트위터 아이디</span><input type="text" data-f="handle" maxlength="20" placeholder="@twitter_iD"></label>
-    <label class="f"><span>한 줄 소개</span><input type="text" data-f="bio" maxlength="60" placeholder="한줄소개를 적어주세요"></label></div>
+    <label class="f"><span>트위터 아이디</span><input type="text" data-f="handle" maxlength="20" placeholder="@twitter_iD"></label>
+    <label class="f"><span>한 줄 소개 (엔터로 줄바꿈)</span><textarea data-f="bio" maxlength="60" rows="2" style="min-height:64px" placeholder="한줄소개를 적어주세요"></textarea></label>
   </fieldset>
   <fieldset><legend>기본 정보</legend>
     <label class="f"><span>문파</span><select data-f="faction" id="selF"></select></label>
