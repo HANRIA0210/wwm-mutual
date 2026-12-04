@@ -53,7 +53,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(prefers-reduced-motion:reduce){.gd-hole,.gd-box{transition:none}}
 .note b{color:var(--ink);font-weight:400}
 .wrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:8px}
-.prev{position:sticky;top:12px;align-self:start;order:2;padding:12px}
+.rcol{position:sticky;top:12px;align-self:start;order:2;display:grid;gap:8px}.prev{padding:12px}
 .form{order:1;padding:0 12px 14px}
 .ph-head{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 10px;letter-spacing:.06em;font-size:13px}
 .ph-head b{font-weight:700;text-shadow:var(--tglow)}
@@ -127,7 +127,7 @@ input[type=color]{width:46px;height:38px;border:1.5px solid var(--lnS);border-ra
 .modal img{max-width:100%;max-height:70vh;display:block;margin:0 auto 10px;border-radius:6px}
 .foot2{margin-top:8px;padding:12px 18px!important;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;letter-spacing:.04em}
 .foot2 span{color:var(--mut)}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.prev{position:static;order:0}.form{order:1}.top{grid-template-columns:minmax(0,1fr)}.wave{display:none}.designs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.designs button{padding:6px 4px;font-size:12px}.top h1{font-size:16px}.stat{flex-direction:column;gap:2px}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.rcol{position:static;order:0}.form{order:1}.top{grid-template-columns:minmax(0,1fr)}.wave{display:none}.designs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.designs button{padding:6px 4px;font-size:12px}.top h1{font-size:16px}.stat{flex-direction:column;gap:2px}}
 .designs button{white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){.blink{animation:bl 1.1s steps(2) infinite}@keyframes bl{50%{opacity:0}}}
 
@@ -505,52 +505,91 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .g4g-b em{font-style:normal;color:var(--a)}
 .g4g-a{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .g4g-a label{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
+
+/* ===== glass theme ===== */
+:root{--pn:rgba(18,21,30,.42);--ln:rgba(255,255,255,.2);--lnS:rgba(255,255,255,.13);--gsh:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.02),0 20px 50px -24px rgba(0,0,0,.8);--gbg:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 60%);--blur:blur(22px) saturate(160%)}
+body{background:#07080c;background-image:none}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(38% 34% at 12% 8%,rgba(229,72,127,.30),transparent 70%),radial-gradient(34% 40% at 92% 22%,rgba(110,170,255,.26),transparent 70%),radial-gradient(40% 36% at 70% 96%,rgba(150,110,255,.22),transparent 70%),radial-gradient(30% 30% at 6% 80%,rgba(80,200,220,.14),transparent 70%);filter:blur(10px)}
+body::after{display:none}
+.bx{background:var(--gbg),var(--pn);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.16);border-radius:22px;box-shadow:var(--gsh)}
+.top h1,legend,.ph-head b,#msg{text-shadow:none}
+.designs button,.ghost,.chips button,.tabs button,.opt2,.file label{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:12px;transition:background .15s,border-color .15s}
+.designs button:not(:disabled):hover,.ghost:hover,.chips button:hover,.tabs button:hover,.file label:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.designs button[aria-pressed=true],.chips button[aria-pressed=true],.tabs button[aria-selected=true],.btn{background:rgba(255,255,255,.92);color:#0a0b10;border-color:rgba(255,255,255,.95);box-shadow:0 6px 22px -6px rgba(170,200,255,.45),inset 0 1px 0 #fff}
+.btn{border-radius:14px}.btn:hover{background:#fff}
+.file label{border-style:dashed;border-color:rgba(255,255,255,.28)}
+fieldset{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.025)}
+.tabs{background:rgba(16,19,27,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:0 0 16px 16px;margin:0 -12px 4px;padding:12px 12px 10px}
+input[type=text],select,textarea{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:12px}
+input[type=text]:focus,select:focus,textarea:focus{border-color:rgba(255,255,255,.45);box-shadow:0 0 0 3px rgba(159,211,255,.15)}
+select option{background:#12151c}
+.frame{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(0,0,0,.18)}.frame .k{display:none}
+.stage{border-radius:10px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,.15))}
+input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.15)}input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:rgba(255,255,255,.85)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.gd-box,.g4g-b{background:var(--gbg),rgba(16,19,27,.72);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.18);border-radius:20px;box-shadow:var(--gsh)}
+.g4g-b li{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.1);border-radius:14px}
+.gd-hole{border-color:rgba(255,255,255,.7);border-radius:18px}
+.modal{background:rgba(4,5,8,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.g4lib button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px}
 /* ===== BGM player ===== */
-.bgm{margin-top:8px;padding:0!important;background:#e4e4e6!important;color:#111;border-color:#e4e4e6!important;overflow:hidden;--pk:'Silkscreen','DotGothic16','Space Mono',monospace}
-.bgm-in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,360px);gap:28px;padding:24px 28px;align-items:center}
-.bgm-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px 0;font:700 15px/1 var(--pk);letter-spacing:.04em}
-.bgm-hd b{font-weight:700}.bgm-hd small{font:400 11px/1.3 'Space Mono',monospace;color:#555;letter-spacing:0}
-.bgm-src{color:#111;font:700 11px/1 var(--pk);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.bgm-deck{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 18px 30px -14px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.12)}
-.bgm-deck img{display:block;width:100%;height:auto}
+.bgm{padding:14px!important;color:#eef1f6}
+.bgm-hd{display:flex;justify-content:space-between;align-items:center;padding:0 4px 10px;font-size:13px;letter-spacing:.06em}
+.bgm-src{color:var(--mut);font-size:12px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}.bgm-src:hover{color:#fff}
+.bgm-in{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:14px;align-items:start}
+.bgm-deck{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 36px -16px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12)}
+.bgm-deck img{display:block;width:100%;height:auto;filter:brightness(.92) contrast(1.04)}
 .bgm-lb{position:absolute;left:38.67%;top:50.9%;width:17.9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
 .bgm-lb svg{width:100%;height:100%;display:block;animation:bgmSpin 1.8s linear infinite;animation-play-state:paused}
 .bgm.on .bgm-lb svg,.bgm-mini.on .bgm-md{animation-play-state:running}
 @keyframes bgmSpin{to{transform:rotate(360deg)}}
-.bgm-arm{position:absolute;inset:0;pointer-events:none}
-.bgm-k{font:700 11px/1 var(--pk);color:#666;letter-spacing:.08em;margin:0 0 8px}
-.bgm-t{font:700 clamp(22px,2.6vw,34px)/1.1 var(--pk);margin:0 0 10px;letter-spacing:.01em;color:#111;min-height:1.1em}
-.bgm-tag{display:inline-block;background:#111;color:#e4e4e6;border-radius:99px;padding:3px 12px;font:700 11px/1.4 var(--pk);margin:0 0 16px}
-.bgm-row{display:flex;align-items:center;gap:12px}
-.bgm-tm{font:700 14px/1 var(--pk);min-width:46px;color:#111}.bgm-tm.r{text-align:right}
-.bgm-wv{flex:1;height:44px;display:flex;align-items:center;gap:2px;cursor:pointer;touch-action:none}
-.bgm-wv i{flex:1;background:#b4b4b8;border-radius:2px;min-height:3px}.bgm-wv i.p{background:#111}
-.bgm-ct{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:16px}
-.bgm button{font:inherit;color:#111;background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center}
+.bgm-side{display:grid;gap:10px}
+.bgm-now{border-radius:18px;padding:14px 16px 12px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 30px -16px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);text-align:center}
+.bgm-t{font:700 17px/1.3 'Inter Tight','Noto Sans KR',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgm-a{font:500 13px/1.4 'Inter Tight','Noto Sans KR',sans-serif;color:rgba(238,241,246,.62);margin-top:2px}
+.bgm-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.bgm-tm{font:600 11.5px/1 'Inter Tight',sans-serif;color:rgba(238,241,246,.65);min-width:34px;font-variant-numeric:tabular-nums;text-align:left}.bgm-tm.r{text-align:right}
+.bgm-bar{flex:1;height:18px;display:flex;align-items:center;cursor:pointer;touch-action:none;position:relative}
+.bgm-bar::before{content:'';position:absolute;left:0;right:0;height:4px;border-radius:4px;background:rgba(255,255,255,.2)}
+.bgm-bar i{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.92);width:0}
+.bgm-bar:hover i::after{content:'';position:absolute;right:-6px;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translateY(-50%)}
+.bgm button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.bgm-ct{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
 .bgm-ct button{width:40px;height:40px}.bgm-ct svg{width:24px;height:24px}
-.bgm-ct .bgm-pp{width:64px;height:64px;border-radius:50%;background:#111;color:#e4e4e6}.bgm-ct .bgm-pp svg{width:26px;height:26px}
-.bgm-ct button[aria-pressed=true]{color:#111;position:relative}.bgm-ct button[aria-pressed=true]::after{content:'';position:absolute;bottom:2px;left:50%;width:4px;height:4px;border-radius:50%;background:#111;transform:translateX(-50%)}
-.bgm-ct button[aria-pressed=false]{color:#8a8a90}
-.bgm button:focus-visible{outline:2px solid #111;outline-offset:3px;border-radius:8px}
-.bgm-vol{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:12px;font:700 10px/1 var(--pk);color:#555}
-.bgm-vol input{width:140px;height:20px}.bgm-vol input::-webkit-slider-runnable-track{background:#b4b4b8;height:3px}.bgm-vol input::-webkit-slider-thumb{background:#111;box-shadow:none;border-radius:50%;margin-top:-5.5px}.bgm-vol input::-moz-range-track{background:#b4b4b8}.bgm-vol input::-moz-range-progress{background:#111}.bgm-vol input::-moz-range-thumb{background:#111;border:0;box-shadow:none;border-radius:50%}
-.bgm-pl{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto;scrollbar-width:thin}
-.bgm-pl li button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto 34px;align-items:center;gap:10px;padding:7px 6px;border-radius:10px;text-align:left}
-.bgm-pl li button{justify-items:start}.bgm-pl li button .ic{justify-self:end}.bgm-pl li button:hover{background:rgba(0,0,0,.06)}
-.bgm-pl .pno{font:700 11px/1 var(--pk);color:#777}.bgm-pl .pnm{font:700 14px/1.2 var(--pk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bgm-pl .pts{font:400 11px/1 'Space Mono',monospace;color:#666}
-.bgm-pl .ic{width:30px;height:30px;border-radius:50%;border:2px solid #333;display:grid;place-items:center}.bgm-pl .ic svg{width:12px;height:12px}
-.bgm-pl li.cur button{background:#111;color:#e4e4e6}.bgm-pl li.cur .pno,.bgm-pl li.cur .pts{color:#aaa}.bgm-pl li.cur .ic{border-color:#e4e4e6}
-.bgm-plh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font:700 18px/1.1 var(--pk)}
-.bgm-plh small{font:400 11px/1.3 'Space Mono',monospace;color:#555}
-.bgm-mini{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;background:#e4e4e6;color:#111;border-radius:99px;padding:6px 8px 6px 6px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:min(360px,calc(100vw - 32px));transform:translateY(140%);transition:transform .3s;font:700 12px/1.2 'Silkscreen','DotGothic16',monospace}
+.bgm-ct .bgm-pp{width:52px;height:52px}.bgm-ct .bgm-pp svg{width:30px;height:30px}
+.bgm-ct button:hover{background:rgba(255,255,255,.1)}
+.bgm-ct .s svg{width:18px;height:18px}.bgm-ct .s[aria-pressed=false]{color:rgba(238,241,246,.4)}.bgm-ct .s[aria-pressed=true]{color:#fff}
+.bgm-vol{display:flex;align-items:center;gap:8px;margin-top:8px;color:rgba(238,241,246,.6)}.bgm-vol>svg{width:16px;height:16px;flex:none}.bgm-vol input{flex:1;height:22px}
+.bgm .bgm-lt{display:flex;gap:5px;align-items:center;border-radius:99px;padding:5px 10px;font-size:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eef1f6}
+.bgm .bgm-lt svg{width:14px;height:14px}.bgm .bgm-lt[aria-expanded=true]{background:rgba(255,255,255,.9);color:#0a0b10}
+.bgm-pl{list-style:none;margin:0;padding:6px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);max-height:228px;overflow:auto;scrollbar-width:thin}
+.bgm-pl[hidden]{display:none}
+.bgm-pl li button{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;justify-items:start;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;text-align:left;font:500 13px/1.3 'Inter Tight','Noto Sans KR',sans-serif}
+.bgm-pl li button:hover{background:rgba(255,255,255,.08)}
+.bgm-pl .pno{font-size:11px;color:rgba(238,241,246,.45)}.bgm-pl .pnm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.bgm-pl .pts{font-size:11px;color:rgba(238,241,246,.45);justify-self:end;font-variant-numeric:tabular-nums}
+.bgm-pl li.cur button{background:rgba(255,255,255,.14);color:#fff;font-weight:700}.bgm-pl li.cur .pno{color:var(--a)}
+.bgm-mini{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;color:#eef1f6;border-radius:99px;padding:6px 8px 6px 6px;max-width:min(340px,calc(100vw - 32px));transform:translateY(160%);transition:transform .3s;font:600 12.5px/1.2 'Inter Tight','Noto Sans KR',sans-serif;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05)),rgba(18,21,30,.55);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:0 14px 36px -12px rgba(0,0,0,.8)}
 .bgm-mini:not(.show){visibility:hidden;transition:transform .3s,visibility 0s .3s}.bgm-mini.show{transform:none}
-.bgm-mini .bgm-md{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#ddd 0 18%,#111 19% 30%,#222 31% 40%,#111 41% 52%,#262626 53% 62%,#111 63%);animation:bgmSpin 1.8s linear infinite;animation-play-state:paused;flex:none;position:relative}
+.bgm-mini .bgm-md{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#ddd 0 18%,#111 19% 30%,#222 31% 40%,#111 41% 52%,#262626 53% 62%,#111 63%);animation:bgmSpin 1.8s linear infinite;animation-play-state:paused;flex:none;position:relative}
 .bgm-mini .bgm-md::after{content:'';position:absolute;left:46%;top:24%;width:8%;height:8%;background:#e4e4e6;border-radius:50%}
 .bgm-mini span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;flex:1}
-.bgm-mini button{width:34px;height:34px;border-radius:50%;border:0;background:#111;color:#e4e4e6;display:grid;place-items:center;cursor:pointer;flex:none}.bgm-mini button.g{background:none;color:#111}
+.bgm-mini button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0a0b10;display:grid;place-items:center;cursor:pointer;flex:none}.bgm-mini button.g{background:none;color:#fff}
 .bgm-mini svg{width:14px;height:14px}
-@media(max-width:1000px){.bgm-in{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.bgm-r{grid-column:1/-1}}
-@media(max-width:620px){.bgm-in{grid-template-columns:minmax(0,1fr);padding:18px}.bgm-l{max-width:280px;margin:0 auto;width:100%}.bgm-hd{padding:14px 18px 0}}
+/* donate float */
+.dn{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:55;width:152px;border-radius:22px;padding:10px;color:#eef1f6;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),rgba(18,21,30,.5);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px -14px rgba(0,0,0,.8);transition:width .25s}
+.dn-t{all:unset;display:grid;gap:6px;cursor:pointer;text-align:center;width:100%;border-radius:14px}
+.dn-t:focus-visible{outline:2px solid var(--gl);outline-offset:3px}
+.dn-k{white-space:pre;font:400 14px/1.35 'Noto Sans KR','Noto Sans JP',sans-serif;display:block;text-align:center}
+.dn-m{white-space:pre;font:700 13px/1.4 'Noto Sans KR',sans-serif;display:block}
+.dn-q{overflow:hidden;max-height:0;opacity:0;transition:max-height .3s,opacity .3s,margin .3s;text-align:center}
+.dn.open .dn-q{max-height:220px;opacity:1;margin-top:8px}
+.dn-q img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;padding:6px;box-sizing:border-box}
+.dn-q small{display:block;margin-top:5px;font-size:10.5px;color:rgba(238,241,246,.6);font-family:'Noto Sans KR',sans-serif}
+.dn:not(.open){width:118px}
+@media(max-width:1000px){.bgm-in{grid-template-columns:minmax(0,1fr)}.bgm-deck{max-width:420px;margin:0 auto;width:100%}}
+@media(max-width:900px){.dn{top:auto;bottom:76px;transform:none;right:10px}.dn:not(.open){width:104px;padding:8px}.dn-k{font-size:11px}.dn-m{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.bgm-lb svg,.bgm-mini .bgm-md{animation:none}}
 </style>
 </head>
@@ -569,6 +608,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
   <p>// 카톡·트위터 등 앱 안에서 열면 저장이 안 돼요. <b>링크를 복사해 사파리·크롬에서 열어 주세요.</b></p></div>
   <button type="button" class="ghost" id="guideBtn">? 사용 가이드</button></div>
 <main class="wrap">
+<div class="rcol" id="rcol">
 <section class="prev bx" aria-label="미리보기">
   <div class="ph-head"><b>// PREVIEW</b><span id="dim">1080 × 1440</span></div>
   <div class="frame"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
@@ -663,6 +703,30 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
     <label class="opt2"><input type="checkbox" id="hi" checked> 2배 크기</label></div>
   <div class="stat"><span></span><span id="msg" role="status">READY<span class="blink">_</span></span></div>
 </section>
+<section class="bx bgm" id="bgm" aria-label="BGM 플레이어">
+ <div class="bgm-hd"><b>// MUSIC</b><a class="bgm-src" href="https://youtu.be/B-nttpswXrk?si=Q_qKbLWdC8wVAjJg" target="_blank" rel="noopener">출처 · YouTube ↗</a></div>
+ <div class="bgm-in">
+  <div class="bgm-deck"><img src="assets/bgm/deck.jpg" alt="턴테이블" width="900" height="677" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><circle cx="50" cy="50" r="49" fill="#ececee"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#111" letter-spacing="1"><textPath href="#bgmRing">WWM.MUTUAL · BGM · 燕雲十六聲 ·</textPath></text><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div>
+  <div class="bgm-side">
+   <div class="bgm-now">
+    <div class="bgm-t" id="bgmT">Crimson Promise</div>
+    <div class="bgm-a" id="bgmK">몰락의 왈츠 · 01 / 10</div>
+    <div class="bgm-row"><span class="bgm-tm" id="bgmC">0:00</span><div class="bgm-bar" id="bgmW" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bgmF"></i></div><span class="bgm-tm r" id="bgmD">-2:33</span></div>
+    <div class="bgm-ct">
+     <button type="button" class="s" id="bgmSh" aria-pressed="false" aria-label="랜덤 재생" title="랜덤 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4 0 7 10 11 10H21M3 17h3.5c1.6 0 3-1.6 4.3-3.6M14 9.5c1-1.5 2.2-2.5 3.5-2.5H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+     <button type="button" id="bgmPv" aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 6v12L3 12zM21 6v12l-8.5-6z" fill="currentColor"/></svg></button>
+     <button type="button" class="bgm-pp" id="bgmPp" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+     <button type="button" id="bgmNx" aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 6v12L21 12zM3 6v12l8.5-6z" fill="currentColor"/></svg></button>
+     <button type="button" class="s" id="bgmLp" aria-pressed="true" aria-label="전체 반복" title="전체 반복"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12M16.5 3.5 19 6l-2.5 2.5M20 13v2a3 3 0 0 1-3 3H5M7.5 20.5 5 18l2.5-2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="bgm-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><input type="range" id="bgmV" min="0" max="1" step="0.01" value="0.5" aria-label="볼륨"><button type="button" class="bgm-lt" id="bgmLt" aria-expanded="false" aria-controls="bgmL" title="재생 목록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>목록</span></button></div>
+   </div>
+   <ol class="bgm-pl" id="bgmL" hidden></ol>
+  </div>
+ </div>
+ <audio id="bgmA" preload="none"></audio>
+</section>
+</div>
 
 <form class="form bx" id="form" autocomplete="off">
   <div class="tabs" role="tablist">
@@ -814,32 +878,10 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
   <button type="button" class="ghost" id="reset" style="margin-top:12px">처음 상태로</button>
 </form>
 </main>
-<section class="bx bgm" id="bgm" aria-label="BGM 플레이어">
-<div class="bgm-hd"><b>MUSIC // BGM</b><small>재생 버튼을 누르면 BGM이 나와요</small></div>
-<div class="bgm-in">
- <div class="bgm-l"><div class="bgm-deck"><img src="assets/bgm/deck.jpg" alt="턴테이블" width="900" height="677" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-34 0a34 34 0 1 1 68 0a34 34 0 1 1-68 0"/></defs><circle cx="50" cy="50" r="49" fill="#efeff1"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Silkscreen,monospace" font-size="9.4" font-weight="700" fill="#111" letter-spacing=".6"><textPath href="#bgmRing">WWM.MUTUAL · BGM · 燕雲十六聲 ·</textPath></text><path d="M50 22l3 6h-6z" fill="#111"/><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div></div>
- <div class="bgm-m">
-  <p class="bgm-k" id="bgmK">TRACK 01 / 10</p>
-  <h3 class="bgm-t" id="bgmT">Crimson Promise</h3>
-  <span class="bgm-tag">몰락의 왈츠</span>
-  <div class="bgm-row"><span class="bgm-tm" id="bgmC">0:00</span><div class="bgm-wv" id="bgmW" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div><span class="bgm-tm r" id="bgmD">2:33</span></div>
-  <div class="bgm-ct">
-   <button type="button" id="bgmSh" aria-pressed="false" aria-label="랜덤 재생" title="랜덤 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4 0 7 10 11 10H21M3 17h3.5c1.6 0 3-1.6 4.3-3.6M14 9.5c1-1.5 2.2-2.5 3.5-2.5H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-   <button type="button" id="bgmPv" aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5L8.5 12 19 19z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg></button>
-   <button type="button" class="bgm-pp" id="bgmPp" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
-   <button type="button" id="bgmNx" aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10.5 7L5 19z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg></button>
-   <button type="button" id="bgmLp" aria-pressed="true" aria-label="전체 반복" title="전체 반복"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12M16.5 3.5 19 6l-2.5 2.5M20 13v2a3 3 0 0 1-3 3H5M7.5 20.5 5 18l2.5-2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-  <label class="bgm-vol">VOL<input type="range" id="bgmV" min="0" max="1" step="0.01" value="0.5" aria-label="볼륨"></label>
- </div>
- <div class="bgm-r">
-  <div class="bgm-plh">Playlist (10)<a class="bgm-src" href="https://youtu.be/B-nttpswXrk?si=Q_qKbLWdC8wVAjJg" target="_blank" rel="noopener">출처 · YouTube ↗</a></div>
-  <ol class="bgm-pl" id="bgmL"></ol>
- </div>
-</div>
-<audio id="bgmA" preload="none"></audio>
-</section>
-<div class="bgm-mini" id="bgmMini" aria-hidden="true"><i class="bgm-md"></i><span id="bgmMT"></span><button type="button" id="bgmMP" aria-label="재생/일시정지" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg></button><button type="button" class="g" id="bgmMN" aria-label="다음 곡" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10.5 7L5 19z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg></button></div>
+<div class="bgm-mini" id="bgmMini" aria-hidden="true"><i class="bgm-md"></i><span id="bgmMT"></span><button type="button" id="bgmMP" aria-label="재생/일시정지" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg></button><button type="button" class="g" id="bgmMN" aria-label="다음 곡" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 6v12L21 12zM3 6v12l8.5-6z" fill="currentColor"/></svg></button></div>
+<aside class="dn" id="dn" aria-label="후원"><button type="button" class="dn-t" id="dnT" aria-expanded="false" aria-controls="dnQ"><span class="dn-k">.   ⪩ ⪨
+૮ • ﻌ •  ྀིა  )࿔</span><span class="dn-m">개발자에게
+커피사주기</span></button><div class="dn-q" id="dnQ"><img src="assets/donate_qr.png" alt="카카오페이 후원 QR" width="360" height="360"><small>카카오페이로 스캔</small></div></aside>
 <footer class="bx foot2"><span>// WHERE WINDS MEET — MUTUAL FOLLOW GENERATOR</span><span>燕雲十六聲 ∞</span></footer>
 </div>
 <div class="g4g" id="g4g" hidden role="dialog" aria-modal="true" aria-labelledby="g4gT"><div class="g4g-b">
@@ -858,7 +900,7 @@ const $=s=>document.querySelector(s), card=$('#card'), stage=$('#stage'), bg=$('
 const O={
  ori:[['por','세로'],['lan','가로']], theme:[['light','라이트'],['dark','다크']], fontN:[['sans','고딕'],['black','볼드'],['serif','명조']],fontT:[['sans','고딕'],['black','볼드'],['serif','명조']],fontA:[['sans','고딕'],['black','볼드'],['serif','명조']],bkOn:[['off','끄기'],['on','켜기']],pkOn:[['off','끄기'],['on','켜기']],
  same:[['y','동일'],['n','다름']], mode:[['mono','흑백'],['film','필름 글로우'],['splash','포인트 컬러'],['dot','하프톤'],['dither','디더'],['color','원본']], tint:[['ink','모노'],['acc','포인트 컬러']],
- age:['성인','미자','비공개'], gender:['남성','여성','비공개'], pos:['탱커','딜러','힐러'], plat:['PC','태블릿','모바일'],
+ age:['성인','미자','비공개'], gender:['남성','여성','비공개'], pos:['탱커','딜러','힐러'], plat:['PC','콘솔','태블릿','모바일'],
  rel:['동맹','협연','스승','사제','결의'],
  weap:['맥도','검','창','우산','부채','쌍도','승표','권갑','횡도','비단 북'],
  tweet:['RT','마음','일상','탐라대화','인용','구독','욕트'], make:['글','그림','스샷','영상','공략'],
@@ -1763,19 +1805,19 @@ sync();update();
  $('#g4gOk').onclick=close;g.addEventListener('click',e=>{if(e.target===g)close()});addEventListener('keydown',e=>{if(!g.hidden&&e.key==='Escape')close()});
  $('#g4gOpen').onclick=()=>window.g4Guide(true)}
 /* ===== BGM ===== */
-(()=>{const $=s=>document.querySelector(s),T=[{"n": "Crimson Promise", "s": 0, "d": 153.1, "w": "8;@DGJJPWPTVVVXVSQNSSTGONPORTOQPTOHPRPTTULHTTTURRRRUQPNF"}, {"n": "Oblivion", "s": 153, "d": 182.0, "w": "7AJNVTPSSRROQPTTRPOQSQQNJJMQKKONRNRWTXIEBIRRTSRTOHMNSONP"}, {"n": "The Last Thorn", "s": 335, "d": 159.0, "w": ":CDMMQUTTNLJJNRVUROOOMVRTSUPQNQQURQSRLDHDOSSSQXVSTVNQI<9"}, {"n": "Collide", "s": 494, "d": 201.0, "w": ">DGKNPSUNQPVVTVSWXTUUSTSSUWWUTVTUTTSOOOLRUVVWTWWUUQMNQRK"}, {"n": "Seraph’s Gate", "s": 695, "d": 138.0, "w": "JSSRNNRNOQSSSSTSQMOKMQWTRTTSQWSVWWOLKRRTRUWQTRXURPSFNRMF"}, {"n": "Knight’s Lament", "s": 833, "d": 159.0, "w": ";AEINJKHHJIJIHKJLJLLGLJMRNMLLIIJKMRNRPNPNLNNQXSQRJJOONQM"}, {"n": "The Chamber", "s": 992, "d": 210.1, "w": "=EDMLISRLRJMLRORVMSRXOMMKSTPSUQMQPSLEQLUSPOSTSQIJHILNRE8"}, {"n": "In the Circle", "s": 1202, "d": 188.0, "w": "DHBJINNNMJJSOQSQTUQSUTPUQUVJ<BH>FIUNPXTUSWWQIEGKMPUVWUO;"}, {"n": "Silent Prayer", "s": 1390, "d": 184.0, "w": "DPLVMSXSSDRLSSTQOJMTSUPQSNPEJLKHJQOSOSQRPQQPNEAJJGHLJH@9"}, {"n": "Final Breath", "s": 1574, "d": 197.0, "w": "<N=LK?>@ELTLGSNRSQQXSNOMRTUTURQPVQOURQSQMAAHPTRPNSRSUUS@"}],A=$('#bgmA'),box=$('#bgm'),mini=$('#bgmMini'),W=$('#bgmW'),IC={pl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',pa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>'};
+(()=>{const $=s=>document.querySelector(s),T=[{"n": "Crimson Promise", "s": 0, "d": 153.1}, {"n": "Oblivion", "s": 153, "d": 182.0}, {"n": "The Last Thorn", "s": 335, "d": 159.0}, {"n": "Collide", "s": 494, "d": 201.0}, {"n": "Seraph’s Gate", "s": 695, "d": 138.0}, {"n": "Knight’s Lament", "s": 833, "d": 159.0}, {"n": "The Chamber", "s": 992, "d": 210.1}, {"n": "In the Circle", "s": 1202, "d": 188.0}, {"n": "Silent Prayer", "s": 1390, "d": 184.0}, {"n": "Final Breath", "s": 1574, "d": 197.0}],A=$('#bgmA'),box=$('#bgm'),mini=$('#bgmMini'),W=$('#bgmW'),IC={pl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',pa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>'};
  const f=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
- let cur=0,sh=false,lp=true,played=false,seen=true;try{const v=parseFloat(localStorage.getItem('wwm-bgm-v'));if(v>=0&&v<=1)A.volume=v;else A.volume=.5;const c=+localStorage.getItem('wwm-bgm-i');if(c>=0&&c<T.length)cur=c}catch(e){A.volume=.5}
+ let cur=0,sh=false,lp=true,played=false,seen=true;try{const v=parseFloat(localStorage.getItem('wwm-bgm-v'));A.volume=(v>=0&&v<=1)?v:.5;const c=+localStorage.getItem('wwm-bgm-i');if(c>=0&&c<T.length)cur=c}catch(e){A.volume=.5}
  $('#bgmV').value=A.volume;
- const L=$('#bgmL');T.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`<span class="pno">${String(i+1).padStart(2,'0')}</span><span class="pnm"></span><span class="pts">${f(t.s)}</span><span class="ic">${IC.pl}</span>`;b.querySelector('.pnm').textContent=t.n;b.onclick=()=>{if(i===cur&&!A.paused){A.pause();return}load(i,true)};li.append(b);L.append(li)});
- function bars(){const w=T[cur].w;W.innerHTML='';for(const ch of w){const i=document.createElement('i');i.style.height=Math.max(8,(ch.charCodeAt(0)-48)/40*100)+'%';W.append(i)}}
- function ui(){const t=T[cur];$('#bgmT').textContent=t.n;$('#bgmK').textContent='TRACK '+String(cur+1).padStart(2,'0')+' / '+T.length;$('#bgmMT').textContent=t.n;
-  L.querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('cur',i===cur);li.querySelector('.ic').innerHTML=(i===cur&&!A.paused)?IC.pa:IC.pl});
+ const L=$('#bgmL');T.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`<span class="pno">${String(i+1).padStart(2,'0')}</span><span class="pnm"></span><span class="pts">${f(t.s)}</span>`;b.querySelector('.pnm').textContent=t.n;b.onclick=()=>{if(i===cur&&!A.paused){A.pause();return}load(i,true)};li.append(b);L.append(li)});
+ $('#bgmLt').onclick=e=>{const o=L.hidden;L.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);if(o){const c=L.children[cur];if(c)L.scrollTop=c.offsetTop-L.offsetTop-40}};
+ function ui(){const t=T[cur];$('#bgmT').textContent=t.n;$('#bgmK').textContent='몰락의 왈츠 · '+String(cur+1).padStart(2,'0')+' / '+T.length;$('#bgmMT').textContent=t.n;
+  L.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('cur',i===cur));
   const on=!A.paused;box.classList.toggle('on',on);mini.classList.toggle('on',on);$('#bgmPp').innerHTML=on?IC.pa:IC.pl;$('#bgmPp').setAttribute('aria-label',on?'일시정지':'재생');$('#bgmMP').innerHTML=on?IC.pa:IC.pl;
   if('mediaSession'in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.n,artist:'몰락의 왈츠',album:'WWM.MUTUAL BGM'})}catch(e){}}
   mm()}
- function prog(){const d=A.duration||T[cur].d,c=A.currentTime||0,n=W.children.length,k=Math.round(c/d*n);[...W.children].forEach((b,i)=>b.classList.toggle('p',i<k));$('#bgmC').textContent=f(c);$('#bgmD').textContent=f(d);W.setAttribute('aria-valuenow',Math.round(c/d*100));W.setAttribute('aria-valuetext',f(c)+' / '+f(d))}
- function load(i,play){cur=(i+T.length)%T.length;A.src='assets/bgm/'+String(cur+1).padStart(2,'0')+'.mp3';try{localStorage.setItem('wwm-bgm-i',cur)}catch(e){}bars();prog();ui();if(play){played=true;A.play().catch(()=>{})}}
+ function prog(){const d=A.duration||T[cur].d,c=A.currentTime||0;$('#bgmF').style.width=Math.min(100,c/d*100)+'%';$('#bgmC').textContent=f(c);$('#bgmD').textContent='-'+f(d-c);W.setAttribute('aria-valuenow',Math.round(c/d*100));W.setAttribute('aria-valuetext',f(c)+' / '+f(d))}
+ function load(i,play){cur=(i+T.length)%T.length;A.src='assets/bgm/'+String(cur+1).padStart(2,'0')+'.mp3';try{localStorage.setItem('wwm-bgm-i',cur)}catch(e){}prog();ui();if(play){played=true;A.play().catch(()=>{})}}
  function nxt(auto){if(sh&&T.length>1){let j;do j=Math.floor(Math.random()*T.length);while(j===cur);load(j,true);return}if(auto&&!lp&&cur===T.length-1){load(0,false);return}load(cur+1,true)}
  $('#bgmPp').onclick=$('#bgmMP').onclick=()=>{if(!A.src)load(cur,true);else if(A.paused){played=true;A.play().catch(()=>{})}else A.pause()};
  $('#bgmNx').onclick=$('#bgmMN').onclick=()=>nxt(false);
@@ -1790,7 +1832,18 @@ sync();update();
  if('mediaSession'in navigator){try{navigator.mediaSession.setActionHandler('nexttrack',()=>nxt(false));navigator.mediaSession.setActionHandler('previoustrack',()=>$('#bgmPv').click())}catch(e){}}
  function mm(){const s=played&&!seen;mini.classList.toggle('show',s);mini.setAttribute('aria-hidden',!s);mini.querySelectorAll('button').forEach(b=>b.tabIndex=s?0:-1)}
  if('IntersectionObserver'in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;mm()},{threshold:0}).observe(box);
- bars();prog();ui()})();
+ /* right column: stick so its bottom stays reachable */
+ const rc=$('#rcol');const fit=()=>{if(getComputedStyle(rc).position!=='sticky'){rc.style.top='';return}rc.style.top=Math.min(12,innerHeight-rc.offsetHeight-12)+'px'};
+ if('ResizeObserver'in window)new ResizeObserver(fit).observe(rc);addEventListener('resize',fit);fit();
+ /* donate float */
+ const dn=$('#dn'),dt=$('#dnT');let op=innerWidth>=1860;try{const v=localStorage.getItem('wwm-dn');if(v!==null)op=v==='1'}catch(e){}
+ const dset=o=>{dn.classList.toggle('open',o);dt.setAttribute('aria-expanded',o)};dset(op);dt.onclick=()=>{op=!dn.classList.contains('open');dset(op);try{localStorage.setItem('wwm-dn',op?'1':'0')}catch(e){}};
+ /* autoplay: try at once; browsers that block it start on the first touch/click/key */
+ let userPaused=false;$('#bgmPp').addEventListener('click',()=>{if(!A.paused)userPaused=true});
+ const kick=e=>{if(played||userPaused)return off();if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP,#bgm .bgm-pl,#bgmNx,#bgmPv'))return off();load(cur,true);off()};
+ const evs=['pointerdown','keydown','touchstart'],off=()=>evs.forEach(t=>removeEventListener(t,kick,true));
+ prog();ui();
+ A.src='assets/bgm/'+String(cur+1).padStart(2,'0')+'.mp3';A.play().then(()=>{played=true;ui()}).catch(()=>{evs.forEach(t=>addEventListener(t,kick,{capture:true,passive:true}))})})();
 </script>
 </body>
 </html>
