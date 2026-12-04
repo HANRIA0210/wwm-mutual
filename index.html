@@ -418,10 +418,10 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 #stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #stage *{pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 /* ===== 04 GOTHIC ===== */
-.c4{--bs:#0a080b;--ink:#ece4d6;--ink2:rgba(236,228,214,.62);--gz:1;--gN:'UnifrakturMaguntia','Zen Antique','Song Myung','Noto Serif TC',serif;--gK:'Song Myung';--gKb:'Song Myung';
- --gL:'Cinzel','Shippori Mincho B1','Hahmlet','Noto Serif TC',serif;background:#0a080b;color:var(--ink);touch-action:auto;
+.c4{--bs:#0a0b0e;--ink:#e6e9ef;--ink2:rgba(230,233,239,.62);--gz:1;--gN:'UnifrakturMaguntia','Zen Antique','Song Myung','Noto Serif TC',serif;--gK:'Song Myung';--gKb:'Song Myung';
+ --gL:'Cinzel','Shippori Mincho B1','Hahmlet','Noto Serif TC',serif;background:#0a0b0e;color:var(--ink);touch-action:auto;
  font-family:'Cormorant Garamond',var(--gKb),'Shippori Mincho B1','Noto Serif TC',serif;-webkit-user-select:none;user-select:none}
-.c4.light{--bs:#dcdde1;--ink:#18121a;--ink2:rgba(24,18,26,.62);background:#dcdde1}
+.c4.light{--bs:#dcdde1;--ink:#14161c;--ink2:rgba(20,22,28,.62);background:#dcdde1}
 .c4.gf-cl{--gN:'Cinzel Decorative','Shippori Mincho B1',var(--gK),'Noto Serif TC',serif}
 .c4.gf-or{--gN:'Pirata One','Zen Antique',var(--gK),'Noto Serif TC',serif}
 .c4.gf-bl{--gN:'UnifrakturMaguntia','Zen Antique',var(--gK),'Noto Serif TC',serif}
@@ -435,8 +435,8 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .c4.lan .g4-ft{bottom:70px;left:960px;right:96px}
 .c4 .g4-col{left:104px;right:104px;bottom:100px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .c4.lan .g4-col{left:auto;right:96px;width:620px;bottom:auto;top:80px}
-.c4 .g4-ttl{position:relative;padding:8px 46px 10px;margin-bottom:10px;font-family:var(--gL);font-weight:700;font-size:28px;letter-spacing:.16em;line-height:1.15;white-space:nowrap;color:#f3ece0}
-.c4.light .g4-ttl{color:#f6efe3}
+.c4 .g4-ttl{position:relative;padding:8px 46px 10px;margin-bottom:10px;font-family:var(--gL);font-weight:700;font-size:28px;letter-spacing:.16em;line-height:1.15;white-space:nowrap;color:#f1f3f7}
+.c4.light .g4-ttl{color:#f4f6fa}
 .c4 .g4-ttl img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .c4 .g4-ttl span{position:relative}
 .c4 .g4-nm{margin:0;font-family:var(--gN);font-weight:400;font-size:150px;line-height:1.08;white-space:nowrap;color:var(--ink);letter-spacing:.01em}
@@ -1430,7 +1430,7 @@ function g4Corner(x,X,Y,sx,sy,ink,acc){x.save();x.translate(X,Y);x.scale(sx,sy);
 function g4Rib(w,h,acc,dark){const k=2,c=cv(w*k,h*k),x=c.getContext('2d');x.scale(k,k);const p=h*.42;
  const path=(i)=>{x.beginPath();x.moveTo(p+i,i);x.lineTo(w-p-i,i);x.lineTo(w-i*1.2,h/2);x.lineTo(w-p-i,h-i);x.lineTo(p+i,h-i);x.lineTo(i*1.2,h/2);x.closePath()};
  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,mixH(acc,'#000',.35));g.addColorStop(.5,mixH(acc,'#000',.55));g.addColorStop(1,mixH(acc,'#000',.72));path(0);x.fillStyle=g;x.fill();
- x.strokeStyle='rgba(255,240,220,.55)';x.lineWidth=1.2;path(5);x.stroke();x.fillStyle='rgba(255,240,220,.75)';[[p*.55,h/2],[w-p*.55,h/2]].forEach(([a,b])=>g4Dia(x,a,b,4.5,'rgba(255,240,220,.8)'));return c.toDataURL()}
+ x.strokeStyle='rgba(235,240,250,.55)';x.lineWidth=1.2;path(5);x.stroke();x.fillStyle='rgba(235,240,250,.75)';[[p*.55,h/2],[w-p*.55,h/2]].forEach(([a,b])=>g4Dia(x,a,b,4.5,'rgba(235,240,250,.8)'));return c.toDataURL()}
 let g4Grain=null;function g4GrainP(){if(g4Grain)return g4Grain;const c=cv(160,160),x=c.getContext('2d'),d=x.createImageData(160,160),R=rng(41);for(let i=0;i<d.data.length;i+=4){const v=R()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return g4Grain=c}
 function g4Rel(e){let y=0,xx=0,n=e;while(n&&n!==card4){y+=n.offsetTop;xx+=n.offsetLeft;n=n.offsetParent}return{x:xx,y,w:e.offsetWidth,h:e.offsetHeight}}
 function g4Put(x,n,cx,cy,w,rot,a,fx,fy,t){const im=g4Tint(n,t||'auto');if(!im)return;const[iw,ih]=g4Sz(im),h=w*ih/iw;x.save();x.globalAlpha=a==null?1:a;x.translate(cx,cy);if(rot)x.rotate(rot);x.scale(fx?-1:1,fy?-1:1);x.drawImage(im,-w/2,-h/2,w,h);x.restore()}
@@ -1438,9 +1438,9 @@ function g4Nine(x,im,X,Y,W,H,s,d){const[iw,ih]=g4Sz(im);const sx=[0,s,iw-s,iw],s
  for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(i===1&&j===1)continue;x.drawImage(im,sx[i],sy[j],sx[i+1]-sx[i],sy[j+1]-sy[j],dx[i],dy[j],dx[i+1]-dx[i],dy[j+1]-dy[j])}}
 function g4Star(x,cx,cy,r,col){x.save();x.fillStyle=col;x.shadowColor=col;x.shadowBlur=r*1.6;x.beginPath();x.moveTo(cx,cy-r*2.2);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r*2.2);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r*2.2);x.fill();x.restore()}
 function g4Rays(x,ox,oy,a0,a1,L,dark){const R=rng(77);x.save();x.globalCompositeOperation='screen';const k0=dark?1:.75;
- {const g=x.createRadialGradient(ox,oy,0,ox,oy,L*.42);g.addColorStop(0,`rgba(255,250,240,${.42*k0})`);g.addColorStop(.35,`rgba(255,250,240,${.14*k0})`);g.addColorStop(1,'rgba(255,250,240,0)');x.fillStyle=g;x.fillRect(ox-L,oy-L,L*2,L*2)}
+ {const g=x.createRadialGradient(ox,oy,0,ox,oy,L*.42);g.addColorStop(0,`rgba(245,248,255,${.42*k0})`);g.addColorStop(.35,`rgba(245,248,255,${.14*k0})`);g.addColorStop(1,'rgba(245,248,255,0)');x.fillStyle=g;x.fillRect(ox-L,oy-L,L*2,L*2)}
  for(let i=0;i<13;i++){const a=(a0+(a1-a0)*(i+.5)/13+(R()-.5)*6)*Math.PI/180,wd=(1.2+R()*3.2)*Math.PI/180,ln=L*(.65+R()*.4),al=(.05+R()*.08)*k0;
-  const g=x.createRadialGradient(ox,oy,0,ox,oy,ln);g.addColorStop(0,`rgba(255,252,245,${al*1.6})`);g.addColorStop(.5,`rgba(255,252,245,${al})`);g.addColorStop(1,'rgba(255,252,245,0)');
+  const g=x.createRadialGradient(ox,oy,0,ox,oy,ln);g.addColorStop(0,`rgba(245,248,255,${al*1.6})`);g.addColorStop(.5,`rgba(245,248,255,${al})`);g.addColorStop(1,'rgba(245,248,255,0)');
   x.fillStyle=g;x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+Math.cos(a-wd)*ln,oy+Math.sin(a-wd)*ln);x.lineTo(ox+Math.cos(a+wd)*ln,oy+Math.sin(a+wd)*ln);x.closePath();x.fill()}
  x.restore()}
 function g4St4(x,cx,cy,r,k){k=k||.16;x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx+r*k,cy-r*k,cx+r,cy);x.quadraticCurveTo(cx+r*k,cy+r*k,cx,cy+r);x.quadraticCurveTo(cx-r*k,cy+r*k,cx-r,cy);x.quadraticCurveTo(cx-r*k,cy-r*k,cx,cy-r);x.fill()}
@@ -1481,10 +1481,10 @@ function g4Box(x,r,dark,inkA,acc,o){const c=12,X=r.x,Y=r.y,W=r.w,H=r.h;
  if(o.curl){const s=o.curl;[[X+s*.42,Y+s*.42,0,0],[X+W-s*.42,Y+s*.42,1,0],[X+s*.42,Y+H-s*.42,0,1],[X+W-s*.42,Y+H-s*.42,1,1]].forEach(([a,b,fx,fy])=>g4Put(x,'curl',a,b,s,0,.85,fx,fy))}
  if(o.dia)[[X,Y+H/2],[X+W,Y+H/2]].forEach(([a,b])=>g4Dia(x,a,b,7,acc,inkA+'.85)',1));
  if(o.top){const im=g4Tint(o.top,'auto');if(im){const[iw,ih]=g4Sz(im),hh=o.topW*ih/iw;g4Put(x,o.top,X+W/2,Y-(o.top==='medal'?0:hh*.35),o.topW,0,.95)}}}
-const g4Base=d=>(d?S.g4BgD:S.g4BgL)||(d?'#0a080b':'#dcdde1');
+const g4Base=d=>(d?S.g4BgD:S.g4BgL)||(d?'#0a0b0e':'#dcdde1');
 let r4t=0;function render4(){if(S.design!=='gothic')return;cancelAnimationFrame(r4t);r4t=requestAnimationFrame(render4now)}
 function render4now(){const w=W(),h=H(),k=2,dark=S.theme==='dark',lan=S.ori==='lan',c=$('#g4bg'),acc=S.accent;if(c.width!==w*k||c.height!==h*k){c.width=w*k;c.height=h*k}
- const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);const base=g4Base(dark),ink=dark?'#ece4d6':'#18121a',inkA=dark?'rgba(236,228,214,':'rgba(24,18,26,';
+ const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);const base=g4Base(dark),ink=dark?'#e6e9ef':'#14161c',inkA=dark?'rgba(230,233,239,':'rgba(20,22,28,';
  const col=g4Rel($('#g4Col'));
  x.fillStyle=base;x.fillRect(0,0,w,h);
  {const cx=lan?w*.27:w*.5,cy=lan?h*.42:h*.3,g=x.createRadialGradient(cx,cy,10,cx,cy,lan?w*.42:h*.5);g.addColorStop(0,hexA(acc,dark?.42:.26));g.addColorStop(.55,hexA(acc,dark?.12:.08));g.addColorStop(1,hexA(acc,0));x.fillStyle=g;x.fillRect(0,0,w,h)}
