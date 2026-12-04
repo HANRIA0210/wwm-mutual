@@ -219,7 +219,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 #cBar{display:flex;height:64px;align-items:stretch;gap:0}
 #cBar i{background:var(--ink)}
 .lan #cBar{height:46px}
-.bcode{font-size:11px;letter-spacing:.18em;margin-top:4px;display:flex;justify-content:space-between}
+.bcode{font:700 17px/1.2 'Inter Tight','Noto Sans KR',sans-serif;letter-spacing:-.005em;margin-top:6px;display:flex;justify-content:space-between}
 .lan .bcode b{display:none}
 .bcode b{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em}
 /* deco */
@@ -540,10 +540,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .bgm-src{color:var(--mut);font-size:12px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}.bgm-src:hover{color:#fff}
 .bgm-in{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:20px;align-items:center}
 .bgm-deck{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 36px -16px rgba(0,0,0,.8)}
-.bgm-deck img{display:block;width:100%;height:auto;filter:brightness(.92) contrast(1.04)}
-.bgm-lb{position:absolute;left:38.67%;top:50.9%;width:17.9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
-.bgm-lb svg{width:100%;height:100%;display:block;animation:bgmSpin 1.8s linear infinite;animation-play-state:paused}
-.bgm.on .bgm-lb svg,.bgm-mini.on .bgm-md{animation-play-state:running}
+.bgm-deck img{display:block;filter:brightness(.92) contrast(1.04)}.bgm-deck>img:first-child{width:100%;height:auto}
+.bgm-disc{position:absolute;left:10.5%;top:13.415%;width:56.333%;aspect-ratio:1;animation:bgmSpin 1.8s linear infinite;animation-play-state:paused;will-change:transform}.bgm-disc img{display:block;width:100%;height:100%}.bgm-deck .bgm-armi{position:absolute;left:38.167%;top:50.443%;width:28.583%;height:auto;pointer-events:none;filter:brightness(.92) contrast(1.04) drop-shadow(3px 5px 4px rgba(0,0,0,.45))}
+.bgm-lb{position:absolute;left:50%;top:50%;width:31.78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.bgm-lb svg{width:100%;height:100%;display:block}
+.bgm.on .bgm-disc,.bgm-mini.on .bgm-md{animation-play-state:running}
 @keyframes bgmSpin{to{transform:rotate(360deg)}}
 .bgm-side{display:grid;gap:10px}
 .bgm{border-color:transparent!important}
@@ -594,8 +595,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .dn-q small{display:block;margin-top:5px;font-size:10.5px;color:rgba(238,241,246,.6);font-family:'Noto Sans KR',sans-serif}
 .dn:not(.open){width:118px}
 @media(max-width:1000px){.bgm-in{grid-template-columns:minmax(0,1fr)}.bgm-deck{max-width:420px;margin:0 auto;width:100%}}
-@media(max-width:900px){.dn{top:auto;bottom:76px;transform:none;right:10px}.dn:not(.open){width:104px;padding:8px}.dn-k{font-size:11px}.dn-m{font-size:11.5px}}
-@media(prefers-reduced-motion:reduce){.bgm-lb svg,.bgm-mini .bgm-md{animation:none}}
+@media(max-width:900px){.rcol{display:contents}.rcol>.prev{order:0}.form{order:1}.rcol>.bgm{order:2}
+ .dn,.dn:not(.open){position:static;transform:none;width:auto;margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:14px;padding:14px 18px}
+ .dn .dn-t{cursor:default}.dn .dn-q,.dn:not(.open) .dn-q{max-height:none;opacity:1;margin:0}}
+@media(prefers-reduced-motion:reduce){.bgm-disc,.bgm-mini .bgm-md{animation:none}}
 </style>
 </head>
 <body>
@@ -647,7 +650,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
           <div class="grp"><h5 class="M">CREATE</h5><div class="tick" id="cMk"></div></div>
           <div class="grp"><h5 class="M">CONTENT</h5><div class="tick" id="cCt"></div></div></div>
         <p id="cMemoBox" class="M gls"><span id="cMemo"></span></p>
-        <div><div id="cBar"></div><div class="bcode M"><span id="cBcode"></span><b id="cSer"></b></div></div>
+        <div><div id="cBar"></div><div class="bcode"><span id="cBcode"></span><b id="cSer"></b></div></div>
       </section>
       <div class="nm" id="nm"><div class="tt"><em></em><span id="cTitle"></span><span id="cSub" class="M"></span></div><h1 id="cName"></h1></div>
       <footer class="foot D"><b id="cHandle"></b><svg class="ch" width="62" height="22" viewBox="0 0 62 22" fill="currentColor"><path d="M0 0h8l11 11-11 11H0l11-11zM21 0h8l11 11-11 11h-8l11-11zM42 0h8l11 11-11 11h-8l11-11z"/></svg><svg viewBox="0 0 400 26" preserveAspectRatio="none"><polyline points="0,3 150,3 172,23 400,23" fill="none" stroke="currentColor" stroke-width="3"/></svg><svg class="ch" width="70" height="22" viewBox="0 0 70 22" fill="currentColor"><path d="M8 0h8L8 22H0zM26 0h8l-8 22h-8zM44 0h8l-8 22h-8zM62 0h8l-8 22h-8z"/></svg><b class="mfy">© <span class="yr">2026</span> ↘<small>Made by SEHWA</small></b></footer>
@@ -711,7 +714,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <section class="bx bgm" id="bgm" aria-label="BGM 플레이어">
  <div class="bgm-hd"><b>// MUSIC</b><a class="bgm-src" href="https://youtu.be/B-nttpswXrk?si=Q_qKbLWdC8wVAjJg" target="_blank" rel="noopener">출처 · YouTube ↗</a></div>
  <div class="bgm-in">
-  <div class="bgm-deck"><img src="assets/bgm/deck.jpg" alt="턴테이블" width="900" height="677" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><circle cx="50" cy="50" r="49" fill="#ececee"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#111" letter-spacing="1"><textPath href="#bgmRing">WWM.MUTUAL · BGM · 燕雲十六聲 ·</textPath></text><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div>
+  <div class="bgm-deck"><img src="assets/bgm/deck.jpg" alt="턴테이블" width="1200" height="902" loading="lazy"><div class="bgm-disc"><img src="assets/bgm/disc.png" alt="" width="676" height="676" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><circle cx="50" cy="50" r="49" fill="#ececee"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#111" letter-spacing="1"><textPath href="#bgmRing">WWM.MUTUAL · BGM · 燕雲十六聲 ·</textPath></text><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div><img class="bgm-armi" src="assets/bgm/arm.png" alt="" width="343" height="341" loading="lazy"></div>
   <div class="bgm-side">
    <div class="bgm-now">
     <div class="bgm-t" id="bgmT">Crimson Promise</div>
@@ -975,7 +978,7 @@ function update(){card4.style.display=S.design==='gothic'?'':'none';if(S.design=
  $('#cIdN').textContent=nm;$('#cNo').textContent=S.accent.toUpperCase();
  $('#cDkT').textContent=V('title')+' · '+nm;
  const no=S.accent.replace(/[^0-9a-z]/gi,'').toUpperCase();$('#cSer').textContent='';
- $('#cBcode').textContent=nm+'  '+S.accent.toUpperCase();
+ $('#cBcode').textContent='serial no. '+no+' ∞';
  $('#cVr').textContent='WHERE WINDS MEET — 燕雲十六聲';
  $('#cVl').textContent='';
  const ca=+S.caT||0;card.style.setProperty('--caN',ca?`${-ca}px 0 rgba(255,0,72,.8), ${ca}px 0 rgba(0,224,255,.8)`:'none');card.style.setProperty('--caX',ca?`, ${-ca/3}px 0 rgba(255,0,72,.75), ${ca/3}px 0 rgba(0,224,255,.75)`:' ');card.style.setProperty('--caS',ca?`${-ca/3}px 0 rgba(255,0,72,.75), ${ca/3}px 0 rgba(0,224,255,.75)`:'none');
@@ -1855,7 +1858,7 @@ sync();update();
  if('ResizeObserver'in window)new ResizeObserver(fit).observe(rc);addEventListener('resize',fit);fit();
  /* donate float */
  const dn=$('#dn'),dt=$('#dnT');let op=innerWidth>=1860;try{const v=localStorage.getItem('wwm-dn');if(v!==null)op=v==='1'}catch(e){}
- const dset=o=>{dn.classList.toggle('open',o);dt.setAttribute('aria-expanded',o)};dset(op);dt.onclick=()=>{op=!dn.classList.contains('open');dset(op);try{localStorage.setItem('wwm-dn',op?'1':'0')}catch(e){}};
+ const dset=o=>{dn.classList.toggle('open',o);dt.setAttribute('aria-expanded',o)};dset(op);dt.onclick=()=>{if(matchMedia('(max-width:900px)').matches)return;op=!dn.classList.contains('open');dset(op);try{localStorage.setItem('wwm-dn',op?'1':'0')}catch(e){}};
  /* autoplay: try at once; browsers that block it start on the first touch/click/key */
  let userPaused=false;$('#bgmPp').addEventListener('click',()=>{if(!A.paused)userPaused=true});
  const ask=$('#bgmAsk');const kick=e=>{ask.hidden=true;if(played||userPaused)return off();if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP,#bgm .bgm-pl,#bgmNx,#bgmPv'))return off();load(cur,true);off()};
