@@ -467,6 +467,8 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .c4 .g4-row b{flex:none;font-weight:600;color:var(--ink2);font-size:.9em;letter-spacing:.02em}
 .c4 .g4-row i{flex:1;min-width:14px;border-bottom:1.5px dotted var(--ink2);opacity:.6;transform:translateY(-4px)}
 .c4 .g4-row span{flex:0 1 auto;text-align:right;font-weight:700;word-break:keep-all}
+.c4 .g4-dd u,.c4 .g4-dd s{text-decoration:none}.c4 .g4-dd s{margin-left:.6em}
+.c4.lan .g4-row.g4-rd{align-items:center}.c4.lan .g4-row.g4-rd i{transform:none}.c4.lan .g4-dd{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}.c4.lan .g4-dd s{margin-left:0;font-size:.92em}
 .c4 .g4-memo{position:relative;width:100%;box-sizing:border-box;margin-top:calc(26px*var(--gz));padding:calc(34px*var(--gz)) 30px 0;text-align:center}
 .c4 .g4-memo b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:calc(25px*var(--gz));color:var(--ink);margin-bottom:6px}
 .c4 .g4-memo p{margin:0;font-size:calc(22px*var(--gz));font-weight:600;line-height:1.5;white-space:pre-line;word-break:keep-all}
@@ -1012,7 +1014,7 @@ function update(){card4.style.display=S.design==='gothic'?'':'none';if(S.design=
  const rows=[['문파',S.faction||'—'],['나이 · 성별',[S.age,S.gender].filter(Boolean).join(' · ')||'—'],['포지션',S.pos.join(' · ')||'—'],['플랫폼',S.plat.join(' · ')||'—'],['관계 구해요',S.rel.join(' · ')||'—']];
  const dl=$('#cRows');dl.innerHTML='';rows.forEach(([a,b])=>{dl.append(el('dt','M',a),el('dd','',b))});
  const on=new Set(S.time.flatMap(t=>HRS[t]));const tb=$('#cBarT');tb.innerHTML='';for(let i=0;i<24;i++)tb.append(el('i',on.has(i)?'on':''));
- {const e=$('#cDays'),c=getComputedStyle($('#cName')).color;e.innerHTML=DAYS.map(d=>S.days.includes(d)?`<span style="color:${S.accent};font-weight:700">${spk(true,S.accent)}${DAYL(d)}</span>`:`<span style="color:${c};opacity:.8">${spk(false,c)}${DAYL(d)}</span>`).join('&nbsp;')}
+ {const e=$('#cDays'),c=getComputedStyle($('#cName')).color;e.innerHTML=DAYS.filter(d=>S.days.includes(d)).map(d=>`<span style="color:${S.accent};font-weight:700">${spk(true,S.accent)}${DAYL(d)}</span>`).join('&nbsp;')}
  $('#cLog').textContent=V('handle');
  tick($('#cTw'),S.tweet,8);tick($('#cMk'),S.make,6);tick($('#cCt'),S.content,S.ori==='lan'?9:10);
  $('#cMemo').textContent=S.memo||'';$('#cMemoBox').style.display=S.memo?'':'none';
@@ -1282,7 +1284,7 @@ function update2(){const L=LY[S.ori];card2.className='card c2 '+S.ori+(S.theme==
  const chips=(id,a,mx)=>{const b=$('#'+id);b.innerHTML='';(a.length?a.slice(0,mx):['—']).forEach(v=>b.append(el('b','',v)));if(a.length>mx)b.append(el('b','','+'+(a.length-mx)))};
  chips('c2Tw',S.tweet,S.ori==='lan'?7:4);chips('c2Mk',S.make,S.ori==='lan'?5:4);chips('c2Ct',S.content,S.ori==='lan'?9:4);
  const on=new Set(S.time.flatMap(t=>HRS[t]));const tb=$('#c2Bar');tb.innerHTML='';for(let i=0;i<24;i++)tb.append(el('i',on.has(i)?'on':''));
- $('#c2Days').innerHTML=DAYS.map(d=>S.days.includes(d)?`<span style="color:${S.accent}">■ ${DAYL(d)}</span>`:'□ '+DAYL(d)).join('&nbsp;');
+ $('#c2Days').innerHTML=DAYS.filter(d=>S.days.includes(d)).map(d=>`<span style="color:${S.accent}">■ ${DAYL(d)}</span>`).join('&nbsp;');
  const t=V('title');const vt=$('#c2Vt');vt.innerHTML='';const tc=[...t.replace(/\s+/g,'')].slice(0,14);const fs=Math.min(40,Math.floor((L.vt[3]-56)/Math.max(1,tc.length)/1.1));vt.style.fontSize=fs+'px';tc.forEach(ch=>vt.append(el('span','',ch)));
  $('#c2Title').textContent=t;$('#c2SubN').textContent=V('sub');$('#c2Name').textContent=nm;
   $('#c2Hd').textContent=V('handle');$('#c2Code').textContent=nm+'  '+S.accent.toUpperCase();
@@ -1483,7 +1485,7 @@ function update3(){const lan=S.ori==='lan';card3.className='card c3 '+S.ori+(S.t
   const it=el('div','cr-it'),io=el('span','cr-ico');io.innerHTML=icSvg(k);const t=el('div');t.append(el('b','',lab),el('span','',val));it.append(io,t);inf.append(it)});
  [['무기',S.weap.join(' / ')||'—'],['무학',[S.main,S.subA].filter(Boolean).join(' / ')||'—'],['트윗',j(S.tweet)],['창작',j(S.make)],['선호 컨텐츠',j(S.content),'w'],['접속 시간','@time','w']].forEach(([lab,val,cl],n)=>{
   const sc=el('div','cr-sec'+(cl?' '+cl:'')),hd=el('div','cr-h');hd.append(el('i'),lab,el('em','','0'+(n+1)));const sl=el('u');sl.append(el('b'),el('b'),el('b'));hd.append(sl);const v=el('div','cr-sv');
-  if(val==='@time'){{const t=el('span','',(S.time.length>=5?'ALL':rg?pad2(rg[0])+':00 – '+pad2(rg[1])+':00':'—')+'   ');DAYS.forEach((d,i)=>{const on=S.days.includes(d),sp=el('b','',(i?' · ':'')+DAYL(d));sp.style.cssText=on?'color:'+S.accent+';font-weight:800':'opacity:.35;font-weight:600';t.append(sp)});v.append(t)}const bar=el('span','cr-bar');for(let i=0;i<24;i++)bar.append(el('i',hrs.has(i)?'on':''));v.append(bar)}else v.textContent=val;
+  if(val==='@time'){{const t=el('span','',(S.time.length>=5?'ALL':rg?pad2(rg[0])+':00 – '+pad2(rg[1])+':00':'—')+'   ');DAYS.filter(d=>S.days.includes(d)).forEach((d,i)=>{const sp=el('b','',(i?' · ':'')+DAYL(d));sp.style.cssText='color:'+S.accent+';font-weight:800';t.append(sp)});v.append(t)}const bar=el('span','cr-bar');for(let i=0;i<24;i++)bar.append(el('i',hrs.has(i)?'on':''));v.append(bar)}else v.textContent=val;
   sc.append(hd,v);inf.append(sc)});
  $('#crBubT').textContent=V('bio');
  $('#crVt').textContent=V('handle');
@@ -1828,7 +1830,7 @@ function update4(){g4Fonts();const lan=S.ori==='lan',dark=S.theme==='dark';
  const colA=[['문파',S.faction||'무소속','cross'],['나이 · 성별',[S.age,S.gender].filter(Boolean).join(' · ')||'—','glass'],['포지션',j(S.pos),'sword'],['플랫폼',j(S.plat),'candle'],['관계 구해요',j(S.rel),'heart'],['닉네임 동일',S.same==='y'?'예':'아니오','key']],
   colB=[['무기',j(S.weap),'dagger'],['무학',[S.main,S.subA].filter(Boolean).join(' / ')||'—','book'],['트윗',j(S.tweet),'crow'],['창작',j(S.make),'quill'],['접속 시간','@d','moon'],['선호 컨텐츠',j(S.content),'star']];
  [['Profile','I',colA],['Codex','II',colB]].forEach(([hd,nu,rows])=>{const c=el('div','g4-cc'),hh=el('i','g4-ch');hh.innerHTML=svg4('star')+'<small>'+nu+'</small>'+hd+'<small>'+nu+'</small>'+svg4('star');c.append(hh);rows.forEach(([k,v,ic])=>{const r=el('div','g4-row');r.insertAdjacentHTML('beforeend',svg4(ic));r.append(el('b','',k),el('i'));
-   if(v==='@d'){const dd=el('span');dd.append(document.createTextNode((S.time.length>=5?'ALL':rg?pad2(rg[0])+':00–'+pad2(rg[1])+':00':'—')+'  '));DAYS.forEach((d,i)=>{const on=S.days.includes(d),sp=el('em','',(i?' · ':'')+DAYL(d));sp.style.cssText='font-style:normal;'+(on?'color:'+(dark?S.accent:'#55565e')+';font-weight:700':'opacity:.38');dd.append(sp)});r.append(dd)}else r.append(el('span','',v));c.append(r)});inf.append(c)});
+   if(v==='@d'){r.classList.add('g4-rd');const dd=el('span','g4-dd');dd.append(el('u','',S.time.length>=5?'ALL':rg?pad2(rg[0])+':00–'+pad2(rg[1])+':00':'—'));const dw=el('s');DAYS.filter(d=>S.days.includes(d)).forEach((d,i)=>{const sp=el('em','',(i?' · ':'')+DAYL(d));sp.style.cssText='font-style:normal;color:'+(dark?S.accent:'#55565e')+';font-weight:700';dw.append(sp)});if(dw.childNodes.length)dd.append(dw);r.append(dd)}else r.append(el('span','',v));c.append(r)});inf.append(c)});
 
  const col=$('#g4Col');
  {const hl=$('#g4HL'),hr=$('#g4HR'),ttl=$('#g4Ttl'),nm=$('#g4Name'),sh=document.querySelector('.c4 .g4-sh'),bio=$('#g4BioT').parentElement;hl.prepend(ttl);hl.append(bio);hr.style.display='none';$('#g4Letter').prepend(sh)}
