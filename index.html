@@ -578,6 +578,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .bgm-mini span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;flex:1}
 .bgm-mini button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0a0b10;display:grid;place-items:center;cursor:pointer;flex:none}.bgm-mini button.g{background:none;color:#fff}
 .bgm-mini svg{width:14px;height:14px}
+.bgm-ask{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:61;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.2);color:#eef1f6;font:600 13px/1.2 'Noto Sans KR',sans-serif;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05)),rgba(18,21,30,.6);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:0 14px 36px -12px rgba(0,0,0,.8);animation:bgmAsk 2.4s ease-in-out infinite;white-space:nowrap}
+.bgm-ask[hidden]{display:none}.bgm-ask svg{width:18px;height:18px}
+@keyframes bgmAsk{50%{box-shadow:0 14px 36px -12px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.06)}}
+@media(prefers-reduced-motion:reduce){.bgm-ask{animation:none}}
 /* donate float */
 .dn{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:55;width:152px;border-radius:22px;padding:10px;color:#eef1f6;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),rgba(18,21,30,.5);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px -14px rgba(0,0,0,.8);transition:width .25s}
 .dn-t{all:unset;display:grid;gap:6px;cursor:pointer;text-align:center;width:100%;border-radius:14px}
@@ -880,6 +884,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </form>
 </main>
 <div class="bgm-mini" id="bgmMini" aria-hidden="true"><i class="bgm-md"></i><span id="bgmMT"></span><button type="button" id="bgmMP" aria-label="재생/일시정지" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg></button><button type="button" class="g" id="bgmMN" aria-label="다음 곡" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 5H19v14h-2.6zM4.5 5.2v13.6L15.4 12z" fill="currentColor"/></svg></button></div>
+<button type="button" class="bgm-ask" id="bgmAsk" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>화면을 아무 데나 누르면 BGM이 재생돼요</span></button>
 <aside class="dn" id="dn" aria-label="후원"><button type="button" class="dn-t" id="dnT" aria-expanded="false" aria-controls="dnQ"><span class="dn-k">.   ⪩ ⪨
 ૮ • ﻌ •  ྀིა  )࿔</span><span class="dn-m">개발자에게
 커피사주기</span></button><div class="dn-q" id="dnQ"><img src="assets/donate_qr.png" alt="카카오페이 후원 QR" width="360" height="360"><small>카카오페이로 스캔</small></div></aside>
@@ -1853,10 +1858,10 @@ sync();update();
  const dset=o=>{dn.classList.toggle('open',o);dt.setAttribute('aria-expanded',o)};dset(op);dt.onclick=()=>{op=!dn.classList.contains('open');dset(op);try{localStorage.setItem('wwm-dn',op?'1':'0')}catch(e){}};
  /* autoplay: try at once; browsers that block it start on the first touch/click/key */
  let userPaused=false;$('#bgmPp').addEventListener('click',()=>{if(!A.paused)userPaused=true});
- const kick=e=>{if(played||userPaused)return off();if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP,#bgm .bgm-pl,#bgmNx,#bgmPv'))return off();load(cur,true);off()};
+ const ask=$('#bgmAsk');const kick=e=>{ask.hidden=true;if(played||userPaused)return off();if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP,#bgm .bgm-pl,#bgmNx,#bgmPv'))return off();load(cur,true);off()};
  const evs=['pointerdown','keydown','touchstart'],off=()=>evs.forEach(t=>removeEventListener(t,kick,true));
  prog();ui();
- A.src='assets/bgm/'+String(cur+1).padStart(2,'0')+'.mp3';A.play().then(()=>{played=true;ui()}).catch(()=>{evs.forEach(t=>addEventListener(t,kick,{capture:true,passive:true}))})})();
+ A.src='assets/bgm/'+String(cur+1).padStart(2,'0')+'.mp3';A.play().then(()=>{played=true;ui()}).catch(()=>{ask.hidden=false;evs.forEach(t=>addEventListener(t,kick,{capture:true,passive:true}))})})();
 </script>
 </body>
 </html>
