@@ -269,7 +269,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .fn-sans #cName,.ft-sans #cTitle{font-family:'Inter Tight','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans CJK KR',sans-serif;font-weight:900;letter-spacing:-.035em}
 .ft-sans #cTitle{font-weight:800;letter-spacing:-.01em}
 .fn-black #cName,.ft-black #cTitle{font-family:'Black Han Sans','Dela Gothic One','Noto Sans SC','Noto Sans CJK KR',sans-serif;font-weight:400;letter-spacing:-.02em}
-.fn-black #cName{position:relative;top:.075em}.ft-black #cTitle{padding:6px 14px 4px}#card.lan.ft-black #cTitle{padding:5px 12px 2px}
+.fn-black #cName.bhs{position:relative;top:.075em}
 .fn-serif #cName,.ft-serif #cTitle{font-family:'Noto Serif KR','Noto Serif JP','Noto Serif SC','Noto Serif CJK KR',serif;font-weight:900;letter-spacing:-.02em}
 .foot{position:absolute;left:56px;right:56px;bottom:40px;display:flex;align-items:center;gap:22px;font-size:30px;font-weight:800;letter-spacing:-.03em}
 .lan .foot{left:48px;right:48px;bottom:30px;font-size:26px}
@@ -1020,8 +1020,8 @@ function update(){card4.style.display=S.design==='gothic'?'':'none';if(S.design=
  tick($('#cTw'),S.tweet,8);tick($('#cMk'),S.make,6);tick($('#cCt'),S.content,S.ori==='lan'?9:10);
  $('#cMemo').textContent=S.memo||'';$('#cMemoBox').style.display=S.memo?'':'none';
  const bar=$('#cBar');bar.innerHTML='';let r=hh;for(let i=0;i<48;i++){r=Math.imul(r^r>>>15,2246822507)>>>0;const b=el('i');b.style.width=(1+r%5)+'px';b.style.marginRight=(2+(r>>>4)%6)+'px';bar.append(b)}
- $('#cTitle').textContent=V('title');$('#cSub').textContent=V('sub');
- $('#cName').textContent=nm;$('#cHandle').textContent=V('handle');
+ $('#cTitle').textContent=V('title');centerPill($('#cTitle'));$('#cSub').textContent=V('sub');
+ $('#cName').textContent=nm;$('#cName').classList.toggle('bhs',/[가-힣A-Za-z0-9]/.test(nm));$('#cHandle').textContent=V('handle');
  fit();scale();glass();save()}
 /* hide the barcode block when long lists push it into the name or footer */
 function barFit(){const bw=$('#cBar').parentElement;bw.style.visibility='';if(card.style.display==='none')return;
@@ -1037,6 +1037,13 @@ function fit(){fitId();const h=$('#cName'),max=S.ori==='lan'?1010:600,pw=h.style
  barFit()}
 document.fonts&&document.fonts.addEventListener('loadingdone',fit);
 const refit=()=>{const h=$('#cName');document.fonts&&document.fonts.load(getComputedStyle(h).fontWeight+' 100px '+getComputedStyle(h).fontFamily,h.textContent).then(fit,fit);setTimeout(fit,600)};
+const _cpx=document.createElement('canvas').getContext('2d');
+function centerPill(e){if(!e)return;e.style.paddingTop=e.style.paddingBottom='';const t=e.textContent.trim();if(!t||!e.offsetParent)return;const cs=getComputedStyle(e),fs=parseFloat(cs.fontSize);
+ _cpx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const m=_cpx.measureText(t);if(!m.fontBoundingBoxAscent)return;
+ let aA=m.actualBoundingBoxAscent,aD=m.actualBoundingBoxDescent;{const cw=Math.ceil(m.width)+20,ch=Math.ceil(fs*3),by=Math.round(fs*2),cc=_cpx.canvas;cc.width=cw;cc.height=ch;_cpx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;_cpx.fillStyle='#000';_cpx.textBaseline='alphabetic';_cpx.fillText(t,10,by);const dt=_cpx.getImageData(0,0,cw,ch).data;let y0=-1,y1=-1;for(let y=0;y<ch&&y0<0;y++)for(let x=0;x<cw;x++)if(dt[(y*cw+x)*4+3]>60){y0=y;break}for(let y=ch-1;y>=0&&y1<0;y--)for(let x=0;x<cw;x++)if(dt[(y*cw+x)*4+3]>60){y1=y;break}if(y0>=0){aA=by-y0;aD=y1+1-by}}
+ const fA=m.fontBoundingBoxAscent,fD=m.fontBoundingBoxDescent,L=cs.lineHeight==='normal'?fA+fD:parseFloat(cs.lineHeight),half=(L-(fA+fD))/2,top=half+fA-aA,bot=half+fD-aD,pt=parseFloat(cs.paddingTop),pb=parseFloat(cs.paddingBottom),d=((pt+top)-(pb+bot))/2;
+ if(Math.abs(d)<.3)return;e.style.paddingTop=(pt-d)+'px';e.style.paddingBottom=(pb+d)+'px'}
+if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{if(S.design==='mono')centerPill(document.getElementById('cTitle'))});
 function scale(){const dm=document.getElementById('dim');if(dm)dm.textContent=W()+' × '+H();const k=stage.clientWidth/W();card.style.transform=`scale(${k})`;card2.style.transform=`scale(${k})`;card3.style.transform=`scale(${k})`;card4.style.transform=`scale(${k})`;stage.style.height=H()*k+'px';if(S.design==='gothic')g4UI();else if(window.stRender)stRender()}
 const ro=new ResizeObserver(scale);ro.observe(stage);
 
