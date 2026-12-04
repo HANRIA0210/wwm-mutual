@@ -1358,7 +1358,7 @@ function g4Tint(s,t){const im=g4Img(s);if(!im)return null;if(t==='auto')t=S.them
  const w=im.naturalWidth,h=im.naturalHeight,c=cv(w,h),x=c.getContext('2d');x.drawImage(im,0,0);let d;try{d=x.getImageData(0,0,w,h)}catch(e){return im}
  const g=cv(w,h),gx=g.getContext('2d');if(t==='silver'){const gr=gx.createLinearGradient(0,0,w,h);[[0,'#f6f6f8'],[.22,'#a2a2ab'],[.45,'#ffffff'],[.62,'#8a8a94'],[.82,'#d8d8de'],[1,'#9b9ba4']].forEach(([a,b])=>gr.addColorStop(a,b));gx.fillStyle=gr}else gx.fillStyle=t==='acc'?S.accent:G4TC[t];gx.fillRect(0,0,w,h);
  const q=d.data,m=gx.getImageData(0,0,w,h).data;let mx=1,mn=255,sm=0,sw=0;for(let i=0;i<q.length;i+=4)if(q[i+3]>30){const L=.299*q[i]+.587*q[i+1]+.114*q[i+2],a=q[i+3]/255;if(L>mx)mx=L;if(L<mn)mn=L;sm+=L*a;sw+=a}
- const dk=sw?sm/sw<108:false,inv=dk?t!=='black':t==='black',rg=Math.max(1,mx-mn),wb=inv&&t==='black';
+ const dk=sw?sm/sw<108:false,rg=Math.max(1,mx-mn),inv=rg>=48&&(dk?t!=='black':t==='black'),wb=inv&&t==='black';
  for(let i=0;i<q.length;i+=4){let L=(.299*q[i]+.587*q[i+1]+.114*q[i+2]);if(inv){L=1-(L-mn)/rg;L=Math.pow(Math.min(1,Math.max(0,(L-.04)/.92)),.85);if(wb)L=L*.88;}else L=L/mx;
   if(wb){q[i]=q[i+1]=q[i+2]=L*255}else{q[i]=m[i]*L;q[i+1]=m[i+1]*L;q[i+2]=m[i+2]*L}}
  x.putImageData(d,0,0);G4.tc[key]=c;return c}
