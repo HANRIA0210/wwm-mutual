@@ -418,10 +418,10 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 #stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #stage *{pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 /* ===== 04 GOTHIC ===== */
-.c4{--bs:#0a0b0e;--ink:#e6e9ef;--ink2:rgba(230,233,239,.62);--gz:1;--gN:'UnifrakturMaguntia','Zen Antique','Song Myung','Noto Serif TC',serif;--gK:'Song Myung';--gKb:'Song Myung';
+.c4{--bs:#0a0b0e;--ink:#e6e9ef;--ink2:#b2b2bb;--gz:1;--gN:'UnifrakturMaguntia','Zen Antique','Song Myung','Noto Serif TC',serif;--gK:'Song Myung';--gKb:'Song Myung';
  --gL:'Cinzel','Shippori Mincho B1','Hahmlet','Noto Serif TC',serif;background:#0a0b0e;color:var(--ink);touch-action:auto;
  font-family:'Cormorant Garamond',var(--gKb),'Shippori Mincho B1','Noto Serif TC',serif;-webkit-user-select:none;user-select:none}
-.c4.light{--bs:#dcdde1;--ink:#14161c;--ink2:rgba(20,22,28,.62);background:#dcdde1}
+.c4.light{--bs:#dcdde1;--ink:#14161c;--ink2:#565863;background:#dcdde1}
 .c4.gf-cl{--gN:'Cinzel Decorative','Shippori Mincho B1',var(--gK),'Noto Serif TC',serif}
 .c4.gf-or{--gN:'Pirata One','Zen Antique',var(--gK),'Noto Serif TC',serif}
 .c4.gf-bl{--gN:'UnifrakturMaguntia','Zen Antique',var(--gK),'Noto Serif TC',serif}
@@ -1484,7 +1484,7 @@ function g4Box(x,r,dark,inkA,acc,o){const c=12,X=r.x,Y=r.y,W=r.w,H=r.h;
 const g4Base=d=>(d?S.g4BgD:S.g4BgL)||(d?'#0a0b0e':'#dcdde1');
 let r4t=0;function render4(){if(S.design!=='gothic')return;cancelAnimationFrame(r4t);r4t=requestAnimationFrame(render4now)}
 function render4now(){const w=W(),h=H(),k=2,dark=S.theme==='dark',lan=S.ori==='lan',c=$('#g4bg'),acc=S.accent;if(c.width!==w*k||c.height!==h*k){c.width=w*k;c.height=h*k}
- const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);const base=g4Base(dark),ink=dark?'#e6e9ef':'#14161c',inkA=dark?'rgba(230,233,239,':'rgba(20,22,28,';
+ const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);const base=g4Base(dark),ink=dark?'#e6e9ef':'#14161c',inkA=dark?'rgba(190,192,202,':'rgba(40,42,52,';
  const col=g4Rel($('#g4Col'));
  x.fillStyle=base;x.fillRect(0,0,w,h);
  {const cx=lan?w*.27:w*.5,cy=lan?h*.42:h*.3,g=x.createRadialGradient(cx,cy,10,cx,cy,lan?w*.42:h*.5);g.addColorStop(0,hexA(acc,dark?.42:.26));g.addColorStop(.55,hexA(acc,dark?.12:.08));g.addColorStop(1,hexA(acc,0));x.fillStyle=g;x.fillRect(0,0,w,h)}
