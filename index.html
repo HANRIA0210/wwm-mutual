@@ -342,7 +342,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .c3{--ink:#1b1b20;--sub:#77767d;--pp:#f2f1ee;--lb:#1b1b20;--lbT:#fff;--ln2:rgba(0,0,0,.25);background:var(--fr,#141826);color:var(--ink);font-family:'Noto Sans KR','Noto Sans JP','Noto Sans SC',sans-serif}
 .c3.dark{--ink:#ecebe6;--sub:#9c9ba3;--pp:#1f2026;--lb:#ecebe6;--lbT:#17181c;--ln2:rgba(255,255,255,.3)}
 .c3 .g3f{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none}
-.c3 .cr>*{position:absolute}
+.c3 .cr{position:absolute;inset:0;z-index:1}.c3 .cr>*{position:absolute}
 .c3 .M2{font-family:'Space Mono',monospace}
 /* frame logos */
 .c3 .cr-logo{left:40px;top:26px;color:#fff;display:flex;flex-direction:column;line-height:1}
@@ -491,7 +491,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .g4ckv canvas{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}
 .g4ckc{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px}.g4ckc i{width:22px;height:22px;border-radius:5px;border:1.5px solid var(--lnS);display:inline-block}
 .g4ckc input[type=color]{width:34px;height:26px;padding:0;border:none;background:none}
-#g4ctl[hidden],#g4mctl[hidden],#g4ck[hidden],#g4none[hidden],.g4lib[hidden],.tabs button[hidden]{display:none}
+#g4ctl[hidden],#stctl[hidden],#stnone[hidden],#g4mctl[hidden],#g4ck[hidden],#g4none[hidden],.g4lib[hidden],.tabs button[hidden]{display:none}
 .tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 
 
@@ -507,6 +507,18 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .g4g-a{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .g4g-a label{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
 
+
+/* self stickers (mono / collage / racer) */
+.stL{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.stL img{position:absolute;display:block;max-width:none;transform-origin:50% 50%}
+.stui{position:absolute;inset:0;pointer-events:none;z-index:41}.stF{z-index:40}
+#stage .stOn{pointer-events:auto}#stage .stOn .stui .g4box i{pointer-events:auto}.card.stSel{touch-action:none}
+.stui .g4box{position:absolute;outline:calc(2px*var(--uk,1)) dashed #fff;box-shadow:0 0 0 calc(1px*var(--uk,1)) rgba(0,0,0,.6),inset 0 0 0 calc(1px*var(--uk,1)) rgba(0,0,0,.6)}
+.stui .g4box i{position:absolute;width:calc(26px*var(--uk,1));height:calc(26px*var(--uk,1));border-radius:50%;background:#fff;border:calc(2px*var(--uk,1)) solid #111;box-sizing:border-box;transform:translate(-50%,-50%);cursor:grab}
+.stui .g4box i.rs{right:calc(-26px*var(--uk,1));bottom:calc(-26px*var(--uk,1));transform:translate(50%,50%);background:var(--a)}
+.stui .g4box i.rm{right:calc(-26px*var(--uk,1));top:calc(-26px*var(--uk,1));transform:translate(50%,-50%);background:#111;border-color:#fff;cursor:pointer}
+.stui .g4box i.rm::before,.stui .g4box i.rm::after{content:'';position:absolute;left:50%;top:50%;width:55%;height:calc(2.4px*var(--uk,1));background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
+.stui .g4box i.rm::after{transform:translate(-50%,-50%) rotate(-45deg)}
 /* ===== glass theme ===== */
 :root{--pn:rgba(18,21,30,.42);--ln:rgba(255,255,255,.2);--lnS:rgba(255,255,255,.13);--gsh:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.02),0 20px 50px -24px rgba(0,0,0,.8);--gbg:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 60%);--blur:blur(22px) saturate(160%)}
 body{background:#07080c;background-image:none}
@@ -739,7 +751,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 <form class="form bx" id="form" autocomplete="off">
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" data-tab="card">카드 설정</button><button type="button" role="tab" data-tab="img">이미지 설정</button><button type="button" role="tab" data-tab="info">기본 정보</button><button type="button" role="tab" data-tab="pref">성향</button><button type="button" role="tab" data-tab="deco" data-dz="gothic">꾸밈</button>
+    <button type="button" role="tab" data-tab="card">카드 설정</button><button type="button" role="tab" data-tab="img">이미지 설정</button><button type="button" role="tab" data-tab="info">기본 정보</button><button type="button" role="tab" data-tab="pref">성향</button><button type="button" role="tab" data-tab="deco">꾸밈</button>
   </div>
   <div class="tp" data-tp="card">
   <fieldset><legend>카드</legend>
@@ -828,9 +840,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </div>
   <div class="tp" data-tp="deco" hidden>
   <fieldset><legend>꾸밈 요소</legend>
-    <button type="button" class="ghost" id="g4gOpen" style="margin:0 0 10px">? 꾸밈 사용법</button>
-    <p class="hint" style="margin:0 0 10px">누르면 미리보기에 추가돼요. 미리보기에서 요소를 끌어서 옮기고, 오른쪽 아래 손잡이로 크기·회전, 오른쪽 위 ×로 삭제해요.</p>
-    <div class="g4lib" id="g4lib"></div>
+    <button type="button" class="ghost" id="g4gOpen" style="margin:0 0 10px" data-dz="gothic">? 꾸밈 사용법</button>
+    <p class="hint" style="margin:0 0 10px" data-dz="mono collage profile">내 이미지를 카드에 붙일 수 있어요. 미리보기에서 이미지를 끌어서 옮기고, 오른쪽 아래 손잡이로 크기·회전, 오른쪽 위 ×로 삭제해요.</p>
+    <p class="hint" style="margin:0 0 10px" data-dz="gothic">누르면 미리보기에 추가돼요. 미리보기에서 요소를 끌어서 옮기고, 오른쪽 아래 손잡이로 크기·회전, 오른쪽 위 ×로 삭제해요.</p>
+    <div class="g4lib" id="g4lib" data-dz="gothic"></div>
     <div class="sub">내 PNG 추가</div>
     <p class="hint" style="margin:0 0 10px">배경이 투명한 PNG를 넣어 주세요. 이 브라우저 안에서만 쓰여요.</p>
     <div class="f"><div class="file"><label>PNG 고르기<input type="file" id="fG4" accept="image/png,image/webp,image/gif,image/*" multiple></label></div></div>
@@ -848,7 +861,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <div class="g4btns"><button type="button" class="ghost" id="g4kadd">꾸밈 요소로 추가</button><button type="button" class="ghost" id="g4kx">취소</button></div>
     </div>
   </fieldset>
-  <fieldset><legend>선택한 요소 <span id="g4cnt" style="opacity:.6;font-weight:400"></span></legend>
+  <fieldset data-dz="mono collage profile"><legend>선택한 이미지</legend>
+    <p class="hint" id="stnone" style="margin:0 0 10px">미리보기에서 이미지를 눌러 선택하세요.</p>
+    <div id="stctl" hidden>
+      <div class="f"><span>위치</span><div class="chips" id="sttop"><button type="button" data-v="0">글자·칸 뒤</button><button type="button" data-v="1">맨 앞</button></div></div>
+      <div class="g4btns"><button type="button" class="ghost" id="stdel">삭제</button></div>
+    </div>
+    <div class="g4btns"><button type="button" class="ghost" id="stclr">이미지 모두 지우기</button></div>
+  </fieldset>
+  <fieldset data-dz="gothic"><legend>선택한 요소 <span id="g4cnt" style="opacity:.6;font-weight:400"></span></legend>
     <p class="hint" id="g4none" style="margin:0 0 10px">미리보기에서 요소를 눌러 선택하세요.</p>
     <div id="g4ctl" hidden>
       <div class="f"><span>색</span><div class="chips" id="g4tint"></div></div>
@@ -958,7 +979,7 @@ function sync(){
  document.querySelectorAll('[data-f]').forEach(i=>{if(document.activeElement!==i)i.value=S[i.dataset.f]??'';const o=i.parentElement.querySelector('output');if(o)o.textContent=i.value});
  sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c.toLowerCase()===S.accent.toLowerCase()));$('#acc').value=S.accent;{const f=$('#fcol');if(f)f.value=S.foldCol||foldAuto()}
  document.querySelectorAll('[data-dz]').forEach(e=>e.hidden=!e.dataset.dz.split(' ').includes(S.design));document.querySelectorAll('#designs [data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.design));
- document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!e.dataset.show.split(' ').includes(S.mode));if(S.tab==='deco'&&S.design!=='gothic'){S.tab='card';typeof showTab==='function'&&showTab()}
+ document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!e.dataset.show.split(' ').includes(S.mode));
  $('#cnt').textContent=(S.memo||'').length+' / 120';document.documentElement.style.setProperty('--a',S.accent)}
 
 /* card render */
@@ -1013,7 +1034,7 @@ function fit(){fitId();const h=$('#cName'),max=S.ori==='lan'?1010:600,pw=h.style
  barFit()}
 document.fonts&&document.fonts.addEventListener('loadingdone',fit);
 const refit=()=>{const h=$('#cName');document.fonts&&document.fonts.load(getComputedStyle(h).fontWeight+' 100px '+getComputedStyle(h).fontFamily,h.textContent).then(fit,fit);setTimeout(fit,600)};
-function scale(){const dm=document.getElementById('dim');if(dm)dm.textContent=W()+' × '+H();const k=stage.clientWidth/W();card.style.transform=`scale(${k})`;card2.style.transform=`scale(${k})`;card3.style.transform=`scale(${k})`;card4.style.transform=`scale(${k})`;stage.style.height=H()*k+'px';if(S.design==='gothic')g4UI()}
+function scale(){const dm=document.getElementById('dim');if(dm)dm.textContent=W()+' × '+H();const k=stage.clientWidth/W();card.style.transform=`scale(${k})`;card2.style.transform=`scale(${k})`;card3.style.transform=`scale(${k})`;card4.style.transform=`scale(${k})`;stage.style.height=H()*k+'px';if(S.design==='gothic')g4UI();else if(window.stRender)stRender()}
 const ro=new ResizeObserver(scale);ro.observe(stage);
 
 /* grain */
@@ -1121,7 +1142,7 @@ $('#reset').onclick=()=>{const t=S.tab;S={...DEF,tab:t};g4InitL(true);RS.on=fals
 $('#spAcc').onclick=()=>{S.spCol=S.accent;sync();proc();save()};
 {const wv=$('#wave');let r=7;for(let i=0;i<46;i++){r=(r*16807)%2147483647;const b=document.createElement('i');b.style.height=(3+Math.abs(Math.sin(i/3.2))*14+r%5)+'px';wv.append(b)}}
 /* tabs */
-function showTab(){if(S.tab==='deco'&&S.design==='gothic'&&window.g4Guide)setTimeout(()=>window.g4Guide(false),60);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));document.querySelectorAll('.tp').forEach(t=>t.hidden=t.dataset.tp!==S.tab)}
+function showTab(){if(S.design!=='gothic'&&window.stRender)setTimeout(()=>window.stRender(),0);if(S.tab==='deco'&&S.design==='gothic'&&window.g4Guide)setTimeout(()=>window.g4Guide(false),60);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));document.querySelectorAll('.tp').forEach(t=>t.hidden=t.dataset.tp!==S.tab)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.tab;showTab();save()});
 showTab();
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
@@ -1269,7 +1290,7 @@ function update2(){const L=LY[S.ori];card2.className='card c2 '+S.ori+(S.theme==
 }
  render2()}
 
-$('#designs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.disabled)return;S.design=b.dataset.d;C2.key='';G4.sel=-1;if(S.tab==='deco'&&S.design!=='gothic')S.tab='card';showTab();sync();update();if(S.design==='collage')render2();racerSample()});
+$('#designs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.disabled)return;S.design=b.dataset.d;C2.key='';G4.sel=-1;showTab();sync();update();if(S.design==='collage')render2();racerSample()});
 [0,1].forEach(i=>{$('#fX'+i).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;X2[i].src=await readImg(f);S['x'+i+'X']=S['x'+i+'Y']=0;S['x'+i+'Zoom']=1;sync();procX()})});
 document.querySelectorAll('[data-rmx]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rmx;X2[i].src=null;$('#fX'+i).value='';procX()});
 document.fonts&&document.fonts.addEventListener('loadingdone',()=>{if(S.design==='collage')update2()});
@@ -1519,7 +1540,7 @@ function g4InitL(force){if(S.g4v!==13){force=true;S.g4v=13}if(force||!Array.isAr
 try{G4.ud=JSON.parse(localStorage.getItem('wwm-g4u')||'{}')||{}}catch(e){G4.ud={}}
 g4InitL(false);
 const g4Ls=()=>S.ori==='lan'?S.g4Ll:S.g4Lp;
-function g4SaveU(){const used=new Set([...S.g4Lp,...S.g4Ll].filter(L=>L.s.startsWith('u:')).map(L=>L.s.slice(2)));for(const id in G4.ud)if(!used.has(id))delete G4.ud[id];
+function g4SaveU(){const used=new Set([...S.g4Lp,...S.g4Ll,...Object.values(S.stk||{}).flat()].filter(L=>L.s.startsWith('u:')).map(L=>L.s.slice(2)));for(const id in G4.ud)if(!used.has(id))delete G4.ud[id];
  try{localStorage.setItem('wwm-g4u',JSON.stringify(G4.ud))}catch(e){}g4LibU()}
 const g4F=s=>(S.theme==='light'&&/^gframeL?$/.test(s))?s+'W':s;
 function g4Img(s0){if(s0.startsWith('spk'))return null;const s=g4F(s0);let o=G4.imgs[s];if(o)return o.ok?o.im:null;o=G4.imgs[s]={ok:false,im:new Image()};
@@ -1606,7 +1627,7 @@ function g4MInit(){const mt=$('#g4mtint');G4T.forEach(([v,l])=>{const b=el('butt
  $('#g4all').onclick=()=>{const Ls=g4Ls();if(!Ls.length)return;g4MSet(Ls.map((_,k)=>k));g4Draw();g4Panel()}}
 {const lib=$('#g4lib');G4LIB.forEach(s=>{const b=el('button');b.type='button';b.dataset.s=s;b.setAttribute('aria-label',s);const i=el('img');i.alt='';if(s.startsWith('spk')){const c=cv(96,96),cx=c.getContext('2d');g4Spark(cx,44,50,26,+s[3],'#e6e9ef',true,'#f4f6fa');i.src=c.toDataURL()}else{i.loading='lazy';i.onload=()=>{try{const c=cv(48,48),cx=c.getContext('2d');cx.drawImage(i,0,0,48,48);const q=cx.getImageData(0,0,48,48).data;let sm=0,sw=0;for(let k=0;k<q.length;k+=4){const a=q[k+3]/255;sm+=(.299*q[k]+.587*q[k+1]+.114*q[k+2])*a;sw+=a}if(sw&&sm/sw<108)b.style.background='#9a9ca6'}catch(_){}};i.src='assets/goth/'+s+'.png'}b.append(i);lib.append(b)});
  lib.addEventListener('click',e=>{const b=e.target.closest('button');if(b)g4Add(b.dataset.s)});
- $('#g4libU').addEventListener('click',e=>{const b=e.target.closest('button');if(b)g4Add(b.dataset.s)});
+ $('#g4libU').addEventListener('click',e=>{const b=e.target.closest('button');if(b)addU(b.dataset.s)});
  const tb=$('#g4tint');G4T.forEach(([v,l])=>{const b=el('button','',l);b.type='button';b.dataset.v=v;tb.append(b)});
  tb.addEventListener('click',e=>{const b=e.target.closest('button'),L=g4Ls()[G4.sel];if(!b||!L)return;L.t=b.dataset.v;g4Draw();g4Panel();save()});
  const rg=(id,f)=>$(id).addEventListener('input',e=>{const L=g4Ls()[G4.sel];if(!L)return;f(L,+e.target.value);const o=e.target.parentElement.querySelector('output');if(o)o.textContent=e.target.value;g4Draw();save()});
@@ -1618,9 +1639,9 @@ function g4MInit(){const mt=$('#g4mtint');G4T.forEach(([v,l])=>{const b=el('butt
  $('#g4clr').onclick=()=>{const Ls=g4Ls();Ls.splice(0,Ls.length);G4.sel=-1;G4.ms=[];g4Draw();g4Panel();save();g4SaveU()};
  $('#g4def').onclick=()=>{const k=S.ori==='lan'?'g4Ll':'g4Lp';S[k]=g4Def(S.ori);G4.sel=-1;G4.ms=[];g4Draw();g4Panel();save();g4SaveU()};
  $('#fG4').addEventListener('change',async e=>{const fs=[...e.target.files];for(const f of fs){try{const im=await readImg(f);const k=Math.min(1,1200/Math.max(im.width,im.height)),c=cv(im.width*k,im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-  const id=Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);G4.ud[id]=c.toDataURL('image/png');g4Add('u:'+id,'orig')}catch(_){}}e.target.value='';g4SaveU()})}
+  const id=Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);G4.ud[id]=c.toDataURL('image/png');addU('u:'+id)}catch(_){}}e.target.value='';g4SaveU()})}
 function g4AddCanvas(c){const x=c.getContext('2d'),w=c.width,h=c.height,q=x.getImageData(0,0,w,h).data;let a=w,b=h,cc=-1,d=-1;for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)if(q[(y*w+xx)*4+3]>8){if(xx<a)a=xx;if(xx>cc)cc=xx;if(y<b)b=y;if(y>d)d=y}
- if(cc<0)return false;const t=cv(cc-a+1,d-b+1);t.getContext('2d').drawImage(c,-a,-b);const id=Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);G4.ud[id]=t.toDataURL('image/png');g4Add('u:'+id,'orig');g4SaveU();return true}
+ if(cc<0)return false;const t=cv(cc-a+1,d-b+1);t.getContext('2d').drawImage(c,-a,-b);const id=Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);G4.ud[id]=t.toDataURL('image/png');addU('u:'+id);g4SaveU();return true}
 function g4CkInit(){const K={src:null,out:null};const cvs=$('#g4ckcv'),box=$('#g4ck'),kc=$('#g4kc'),kt=$('#g4kt'),kf=$('#g4kf'),ks=$('#g4ks'),fl=$('#g4kfl');
  const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),th=v=>'#'+v.map(n=>Math.round(n).toString(16).padStart(2,'0')).join('');
  function edge(){const x=K.src.getContext('2d'),w=K.src.width,h=K.src.height,q=x.getImageData(0,0,w,h).data,bk={};const add=(xx,y)=>{const i=(y*w+xx)*4;if(q[i+3]<16)return;const k=(q[i]>>4)+','+(q[i+1]>>4)+','+(q[i+2]>>4);(bk[k]=bk[k]||[0,0,0,0]);bk[k][0]+=q[i];bk[k][1]+=q[i+1];bk[k][2]+=q[i+2];bk[k][3]++};
@@ -1642,6 +1663,45 @@ function g4CkInit(){const K={src:null,out:null};const cvs=$('#g4ckcv'),box=$('#g
  $('#g4kx').onclick=()=>{K.src=K.out=null;box.hidden=true}}
 function g4LibU(){const u=$('#g4libU');u.innerHTML='';const ids=Object.keys(G4.ud);u.hidden=!ids.length;ids.forEach(id=>{const b=el('button','u');b.type='button';b.dataset.s='u:'+id;const i=el('img');i.alt='';i.src=G4.ud[id];b.append(i);u.append(b)})}
 g4LibU();g4MInit();g4CkInit();
+/* ===== self stickers for mono / collage / racer ===== */
+const ST={sel:-1,drag:null,ims:{}};
+function addU(s){if(S.design==='gothic'){g4Add(s,'orig');return}stAdd(s)}
+const stHost=()=>({mono:card,collage:card2,profile:card3})[S.design];
+const stKey=()=>S.design+'_'+S.ori;
+function stLs(){S.stk=S.stk||{};const k=stKey();if(!Array.isArray(S.stk[k]))S.stk[k]=[];S.stk[k]=S.stk[k].filter(L=>L&&G4.ud[L.s.slice(2)]);return S.stk[k]}
+function stIm(s){let o=ST.ims[s];if(!o){o=ST.ims[s]={ok:false,im:new Image()};o.im.onload=()=>{o.ok=true;stRender()};o.im.src=G4.ud[s.slice(2)]||''}return o}
+function stH(L){const o=stIm(L.s);return o.ok?L.w*o.im.naturalHeight/o.im.naturalWidth:L.w}
+function stLayers(h){let B=h.querySelector(':scope>.stB'),F=h.querySelector(':scope>.stF'),U=h.querySelector(':scope>.stui');
+ if(!B){B=el('div','stL stB');const ref={mono:'.fadeT',collage:'#z_back',profile:'.g_bg,img'}[S.design];const r=h.querySelector(':scope>'+ref.split(',')[0])||h.querySelector(':scope>img');if(r)r.after(B);else h.prepend(B)}
+ if(!F)F=el('div','stL stF');if(!U)U=el('div','stui g4ui');h.append(F,U);return[B,F,U]}
+function stRender(){const h=stHost();if(!h)return;if(ST.k!==stKey()){ST.k=stKey();ST.sel=-1}const Ls=stLs(),[B,F,U]=stLayers(h);B.innerHTML='';F.innerHTML='';
+ Ls.forEach(L=>{const o=stIm(L.s);if(!o.ok)return;const i=document.createElement('img');i.src=o.im.src;i.alt='';const hh=stH(L);i.style.cssText=`left:${L.x-L.w/2}px;top:${L.y-hh/2}px;width:${L.w}px;height:${hh}px;transform:rotate(${L.r||0}deg)`;(L.top?F:B).append(i)});
+ h.classList.toggle('stOn',Ls.length>0&&S.tab==='deco');stUI()}
+function stUI(){const h=stHost();if(!h)return;const U=h.querySelector(':scope>.stui');if(!U)return;U.innerHTML='';const L=stLs()[ST.sel];h.classList.toggle('stSel',!!L);
+ const uk=W()/Math.max(1,h.getBoundingClientRect().width);h.style.setProperty('--uk',Math.max(.6,Math.min(6,uk)).toFixed(3));
+ if(L&&S.tab==='deco'){const hh=stH(L),b=el('div','g4box');b.style.cssText=`left:${L.x-L.w/2}px;top:${L.y-hh/2}px;width:${L.w}px;height:${hh}px;transform:rotate(${L.r||0}deg)`;const rs=el('i','rs');rs.dataset.h='rs';const rm=el('i','rm');rm.dataset.h='rm';b.append(rs,rm);U.append(b)}
+ stPanel()}
+function stPanel(){const L=stLs()[ST.sel];$('#stctl').hidden=!L;$('#stnone').hidden=!!L;if(L)$('#sttop').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(L.top?1:0)))}
+function stAdd(s){const Ls=stLs(),w=W(),h=H();Ls.push({s,x:Math.round(w/2+(Math.random()-.5)*60),y:Math.round(h*.4+(Math.random()-.5)*60),w:Math.round(Math.min(360,w*.32)),r:0,top:1});ST.sel=Ls.length-1;if(S.tab!=='deco'){S.tab='deco';showTab()}stRender();save()}
+function stDel(){const Ls=stLs();if(!Ls[ST.sel])return;Ls.splice(ST.sel,1);ST.sel=-1;stRender();save();g4SaveU()}
+function stPt(h,e){const r=h.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W(),y:(e.clientY-r.top)/r.height*H()}}
+function stHit(p){const Ls=stLs();const order=Ls.map((L,i)=>i).sort((a,b)=>(Ls[b].top||0)-(Ls[a].top||0)||b-a);for(const i of order){const L=Ls[i],hh=stH(L),a=-(L.r||0)*Math.PI/180,dx=p.x-L.x,dy=p.y-L.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(lx)<=L.w/2&&Math.abs(ly)<=hh/2)return i}return-1}
+[card,card2,card3].forEach(h=>{
+ h.addEventListener('pointerdown',e=>{if(S.design==='gothic'||stHost()!==h||S.tab!=='deco'||e.button>0)return;const p=stPt(h,e),Ls=stLs(),hd=e.target.closest('[data-h]');
+  if(hd&&hd.dataset.h==='rm'){e.preventDefault();stDel();return}
+  let i=ST.sel,mode='mv';if(hd)mode='rs';else{i=stHit(p);if(i<0){if(ST.sel>=0){ST.sel=-1;stUI()}return}}
+  const was=ST.sel===i;ST.sel=i;const L=Ls[i];ST.drag={id:e.pointerId,mode,p0:p,x0:L.x,y0:L.y,w0:L.w,r0:L.r||0,d0:Math.hypot(p.x-L.x,p.y-L.y)||1,a0:Math.atan2(p.y-L.y,p.x-L.x),moved:false};
+  if(e.pointerType!=='touch'||was||mode==='rs'){e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(_){}}stUI()});
+ h.addEventListener('pointermove',e=>{const D=ST.drag;if(!D||D.id!==e.pointerId||stHost()!==h)return;const L=stLs()[ST.sel];if(!L)return;const p=stPt(h,e);
+  if(D.mode==='mv'){L.x=Math.round(D.x0+p.x-D.p0.x);L.y=Math.round(D.y0+p.y-D.p0.y)}else{L.w=Math.max(20,Math.min(W()*2.2,Math.round(D.w0*Math.hypot(p.x-L.x,p.y-L.y)/D.d0)));let r=D.r0+(Math.atan2(p.y-L.y,p.x-L.x)-D.a0)*180/Math.PI;r=((r+540)%360)-180;if(Math.abs(r)<3)r=0;L.r=Math.round(r*10)/10}
+  D.moved=true;e.preventDefault();stRender()});
+ ['pointerup','pointercancel'].forEach(t=>h.addEventListener(t,e=>{const D=ST.drag;if(!D||D.id!==e.pointerId)return;ST.drag=null;if(D.moved)save()}))});
+addEventListener('keydown',e=>{if(S.design==='gothic'||S.tab!=='deco'||ST.sel<0||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;const L=stLs()[ST.sel];if(!L)return;const st=e.shiftKey?10:2;
+ if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();stDel();return}const m={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];if(m){e.preventDefault();L.x+=m[0];L.y+=m[1];stRender();save()}if(e.key==='Escape'){ST.sel=-1;stUI()}});
+$('#sttop').addEventListener('click',e=>{const b=e.target.closest('button'),L=stLs()[ST.sel];if(!b||!L)return;L.top=+b.dataset.v;const Ls=stLs();Ls.splice(ST.sel,1);Ls.push(L);ST.sel=Ls.length-1;stRender();save()});
+$('#stdel').onclick=stDel;$('#stclr').onclick=()=>{const Ls=stLs();Ls.splice(0,Ls.length);ST.sel=-1;stRender();save();g4SaveU()};
+window.stRender=stRender;
+
 $('#g4bgc').addEventListener('input',e=>{S[S.theme==='dark'?'g4BgD':'g4BgL']=e.target.value;update()});$('#g4bgAuto').onclick=()=>{S[S.theme==='dark'?'g4BgD':'g4BgL']='';update()};
 /* card render */
 function g4Lattice(x,w,h,col,a,sz){x.save();x.strokeStyle=col;x.globalAlpha=a;x.lineWidth=1;const s=sz||64;x.beginPath();for(let i=-h;i<w+h;i+=s){x.moveTo(i,0);x.lineTo(i+h*.75,h);x.moveTo(i,0);x.lineTo(i-h*.75,h)}x.stroke();
