@@ -1335,9 +1335,9 @@ $('#rmG3').onclick=()=>{Z3.src=null;Z3.cv=null;$('#fG3').value='';render3()};
  let seen=false;try{seen=localStorage.getItem('wwm-guide')==='1'}catch(e){}if(!seen)setTimeout(open,500)}
 /* ===================== design 04 · gothic ===================== */
 const card4=$('#card4'),G4={imgs:{},tc:{},ud:{},sel:-1,drag:null};
-const G4LIB=['gframe','gframeL','dagger','rosary','lily1','lily2','skull','flace','lace1','lace2','lace3','lace4','lace5','frame','chand1','candle','lantern','medal','knot','sigil1','sigil2','sigil3','curl','leaf','flour','vine','band','lacebar','bar1','bar2','bar3','bar4','bar5','arch','baroque1','baroque2','baroque3','baroque4','chand2','chand3','chand4','sconce','crest','crown','rose','damask1','damask2','fleur1','fleur2','fleur3','lily','div1','div2','div3','div4','div5','tframe1','tframe2','tframe3','brkL','brkR','wingL','wingR','thorn','spark'];
+const G4LIB=['gframe','gframeL','dagger','rosary','lily1','lily2','skull','flace','lace1','lace2','lace3','lace4','lace5','chand1','candle','lantern','medal','knot','sigil1','sigil2','sigil3','curl','leaf','flour','vine','band','lacebar','bar1','bar2','bar3','bar4','bar5','arch','baroque1','baroque2','baroque3','baroque4','chand2','chand3','chand4','sconce','crest','crown','rose','damask1','damask2','fleur1','fleur2','fleur3','lily','div1','div2','div3','div4','div5','tframe1','tframe2','tframe3','brkL','brkR','wingL','wingR','thorn','spark'];
 const G4COL=new Set(['dagger','castle','gframe','gframeL','lily1','lily2','candle','lantern','arch','frame','baroque1','baroque2','baroque3','baroque4']);
-const G4T=[['auto','자동'],['orig','원본'],['white','화이트'],['silver','실버'],['acc','포인트'],['crimson','크림슨'],['gold','골드'],['black','블랙']];
+const G4T=[['orig','원본'],['white','화이트'],['black','블랙'],['silver','실버'],['gold','골드'],['acc','포인트']];
 const G4TC={white:'#ffffff',crimson:'#9a1026',gold:'#d2ad62',black:'#0c0a0e'};
 const G4FONT='https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Song+Myung&family=Hahmlet:wght@500;600;800&family=Grandiflora+One&family=Zen+Antique&family=Shippori+Mincho+B1:wght@600;800&family=Noto+Serif+TC:wght@600;900&display=swap';
 let g4FontOn=false;function g4Fonts(){if(g4FontOn)return;g4FontOn=true;const l=document.createElement('link');l.rel='stylesheet';l.href=G4FONT;l.onload=()=>{if(S.design==='gothic')update4()};document.head.append(l)}
@@ -1354,7 +1354,7 @@ function g4SaveU(){const used=new Set([...S.g4Lp,...S.g4Ll].filter(L=>L.s.starts
 const g4F=s=>(S.theme==='light'&&/^gframeL?$/.test(s))?s+'W':s;
 function g4Img(s0){const s=g4F(s0);let o=G4.imgs[s];if(o)return o.ok?o.im:null;o=G4.imgs[s]={ok:false,im:new Image()};
  o.im.onload=()=>{o.ok=true;render4()};o.im.src=s.startsWith('u:')?(G4.ud[s.slice(2)]||''):'assets/goth/'+s+'.png';return null}
-function g4Tint(s,t){const im=g4Img(s);if(!im)return null;if(t==='auto')t=S.theme==='light'?(s==='skull'?'white':'black'):'silver';if(!t||t==='orig')return im;const key=g4F(s)+'|'+t+'|'+(t==='acc'?S.accent:'');if(G4.tc[key])return G4.tc[key];
+function g4Tint(s,t){const im=g4Img(s);if(!im)return null;if(t==='auto')t=S.theme==='light'?'black':'white';if(!t||t==='orig')return im;const key=g4F(s)+'|'+t+'|'+(t==='acc'?S.accent:'');if(G4.tc[key])return G4.tc[key];
  const w=im.naturalWidth,h=im.naturalHeight,c=cv(w,h),x=c.getContext('2d');x.drawImage(im,0,0);let d;try{d=x.getImageData(0,0,w,h)}catch(e){return im}
  const g=cv(w,h),gx=g.getContext('2d');if(t==='silver'){const gr=gx.createLinearGradient(0,0,w,h);[[0,'#f6f6f8'],[.22,'#a2a2ab'],[.45,'#ffffff'],[.62,'#8a8a94'],[.82,'#d8d8de'],[1,'#9b9ba4']].forEach(([a,b])=>gr.addColorStop(a,b));gx.fillStyle=gr}else gx.fillStyle=t==='acc'?S.accent:G4TC[t];gx.fillRect(0,0,w,h);
  const q=d.data,m=gx.getImageData(0,0,w,h).data;let mx=1;for(let i=0;i<q.length;i+=4)if(q[i+3]>30){const L=.299*q[i]+.587*q[i+1]+.114*q[i+2];if(L>mx)mx=L}
