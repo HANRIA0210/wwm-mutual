@@ -963,7 +963,7 @@ let SPH=null;const RS={img:null,on:false,saved:null,loading:0},RPRE={mode:'color
  const i=new Image();i.onload=()=>{SPH=i;if(!P.src){P.src=i;drawPick($('#bPick'),i);proc()}racerSample()};i.src=c.toDataURL()}
 /* RACER sample character + preset (used only while no image of the user's own is loaded) */
 const GPRE={mode:'color',tint:'ink',br:0,ct:8,sat:0,hueR:0,bloom:16,caI:1,grn:14,op:1,bkOn:'off',bZoom:1,bRot:0,bX:0,bY:0},GPOS={por:{bZoom:1,bX:0,bY:70},lan:{bZoom:1,bX:-470,bY:0}};RS.imgs={};
-function racerSample(){const pre={profile:RPRE,gothic:GPRE}[S.design],want=!!pre&&!P.user,url=S.design==='gothic'?'assets/goth_'+(S.ori==='lan'?'lan':'por')+'.jpg':'assets/racer_sample.png';
+function racerSample(){const pre={profile:RPRE}[S.design],want=!!pre&&!P.user,url='assets/racer_sample.png';
  if(want&&(RS.on!==S.design||RS.url!==url)){const im=RS.imgs[url];if(!im){if(RS.loading===url)return;RS.loading=url;const i=new Image();i.onload=()=>{RS.imgs[url]=i;RS.loading=0;racerSample()};i.src=url;return}
   if(RS.on!==S.design){if(RS.on&&RS.saved)Object.assign(S,RS.saved);RS.saved={};for(const k in pre)RS.saved[k]=S[k];Object.assign(S,pre)}
   if(S.design==='gothic')Object.assign(S,GPOS[S.ori==='lan'?'lan':'por']);
@@ -1552,7 +1552,7 @@ function update4(){g4Fonts();const lan=S.ori==='lan',dark=S.theme==='dark';
  for(let i=0;i<7;i++){card4.style.setProperty('--gz',z);if(lan?col.offsetHeight<=maxH:col.offsetTop>=minTop)break;z-=.06}
  if(lan)col.style.top=Math.max(112,Math.round((H()-col.offsetHeight)/2+4))+'px';else col.style.top='';
  {const t=$('#g4Ttl');$('#g4Rib').src=g4Rib(Math.max(40,t.offsetWidth),Math.max(20,t.offsetHeight),S.accent,dark)}
- g4Panel();render4();if(RS.on==='gothic'&&!P.user&&RS.url!=='assets/goth_'+(lan?'lan':'por')+'.jpg')setTimeout(racerSample,0)}
+ g4Panel();render4();}
 document.fonts&&document.fonts.addEventListener('loadingdone',()=>{if(S.design==='gothic')update4()});
 /* export: html2canvas tiles CSS gradients and leaks a 1px seam at the layer edge, so rasterize fade layers to an image */
 function rastGrad(e){const g=getComputedStyle(e).backgroundImage;if(!/linear-gradient/.test(g))return;
