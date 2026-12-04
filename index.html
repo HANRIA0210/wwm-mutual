@@ -6,7 +6,7 @@
 <title>연운 트친소 생성기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Black+Han+Sans&family=Dela+Gothic+One&family=DotGothic16&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@700;900&family=Noto+Sans+SC:wght@700;900&family=Noto+Serif+KR:wght@500;700;900&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&family=Jua&family=M+PLUS+Rounded+1c:wght@800&family=Pacifico&family=Nanum+Gothic+Coding:wght@400;700&family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Black+Han+Sans&family=Dela+Gothic+One&family=DotGothic16&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@700;900&family=Noto+Sans+SC:wght@700;900&family=Noto+Serif+KR:wght@500;700;900&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+SC:wght@700;900&family=Jua&family=M+PLUS+Rounded+1c:wght@800&family=Pacifico&family=Nanum+Gothic+Coding:wght@400;700&family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 터미널·HUD 신상 기록 단말 — 검은 화면, 얇은 흰 선, 은은한 아이스 블루 발광.
    IDEA: 연구소 기록 단말(SUBJECT 파일) 안에서 카드를 조립한다. 패널은 둥근 모서리 프레임, 라벨은 // 로 시작.
@@ -492,6 +492,66 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
 .g4ckc input[type=color]{width:34px;height:26px;padding:0;border:none;background:none}
 #g4ctl[hidden],#g4mctl[hidden],#g4ck[hidden],#g4none[hidden],.g4lib[hidden],.tabs button[hidden]{display:none}
 .tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+
+
+.g4g{position:fixed;inset:0;z-index:70;background:rgba(3,4,6,.72);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
+.g4g[hidden]{display:none}
+.g4g-b{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#0d0e12;border:1.5px solid var(--ln);border-radius:14px;box-shadow:var(--glow);padding:22px 22px 16px}
+.g4g-b h3{margin:0 0 4px;font:700 20px/1.3 'Noto Serif KR',serif;letter-spacing:.02em}.g4g-b h3 small{display:block;font:400 11px/1.4 'Space Mono',monospace;color:var(--mut);letter-spacing:.12em;margin-bottom:6px}
+.g4g-b ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.g4g-b li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border:1px solid var(--lnS);border-radius:10px}
+.g4g-b li svg{width:44px;height:44px;color:var(--ink)}.g4g-b li b{display:block;font-size:14px;margin-bottom:2px}.g4g-b li p{margin:0;font-size:12.5px;line-height:1.6;color:#c4ccd8}
+.g4g-b kbd{font:700 11px/1 'Space Mono',monospace;border:1px solid var(--lnS);border-radius:4px;padding:2px 5px;color:var(--ink)}
+.g4g-b em{font-style:normal;color:var(--a)}
+.g4g-a{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.g4g-a label{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
+/* ===== BGM player ===== */
+.bgm{margin-top:8px;padding:0!important;background:#e4e4e6!important;color:#111;border-color:#e4e4e6!important;overflow:hidden;--pk:'Silkscreen','DotGothic16','Space Mono',monospace}
+.bgm-in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,360px);gap:28px;padding:24px 28px;align-items:center}
+.bgm-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px 0;font:700 15px/1 var(--pk);letter-spacing:.04em}
+.bgm-hd b{font-weight:700}.bgm-hd small{font:400 11px/1.3 'Space Mono',monospace;color:#555;letter-spacing:0}
+.bgm-src{color:#111;font:700 11px/1 var(--pk);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.bgm-deck{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 18px 30px -14px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.12)}
+.bgm-deck img{display:block;width:100%;height:auto}
+.bgm-lb{position:absolute;left:38.67%;top:50.9%;width:17.9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.bgm-lb svg{width:100%;height:100%;display:block;animation:bgmSpin 1.8s linear infinite;animation-play-state:paused}
+.bgm.on .bgm-lb svg,.bgm-mini.on .bgm-md{animation-play-state:running}
+@keyframes bgmSpin{to{transform:rotate(360deg)}}
+.bgm-arm{position:absolute;inset:0;pointer-events:none}
+.bgm-k{font:700 11px/1 var(--pk);color:#666;letter-spacing:.08em;margin:0 0 8px}
+.bgm-t{font:700 clamp(22px,2.6vw,34px)/1.1 var(--pk);margin:0 0 10px;letter-spacing:.01em;color:#111;min-height:1.1em}
+.bgm-tag{display:inline-block;background:#111;color:#e4e4e6;border-radius:99px;padding:3px 12px;font:700 11px/1.4 var(--pk);margin:0 0 16px}
+.bgm-row{display:flex;align-items:center;gap:12px}
+.bgm-tm{font:700 14px/1 var(--pk);min-width:46px;color:#111}.bgm-tm.r{text-align:right}
+.bgm-wv{flex:1;height:44px;display:flex;align-items:center;gap:2px;cursor:pointer;touch-action:none}
+.bgm-wv i{flex:1;background:#b4b4b8;border-radius:2px;min-height:3px}.bgm-wv i.p{background:#111}
+.bgm-ct{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:16px}
+.bgm button{font:inherit;color:#111;background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center}
+.bgm-ct button{width:40px;height:40px}.bgm-ct svg{width:24px;height:24px}
+.bgm-ct .bgm-pp{width:64px;height:64px;border-radius:50%;background:#111;color:#e4e4e6}.bgm-ct .bgm-pp svg{width:26px;height:26px}
+.bgm-ct button[aria-pressed=true]{color:#111;position:relative}.bgm-ct button[aria-pressed=true]::after{content:'';position:absolute;bottom:2px;left:50%;width:4px;height:4px;border-radius:50%;background:#111;transform:translateX(-50%)}
+.bgm-ct button[aria-pressed=false]{color:#8a8a90}
+.bgm button:focus-visible{outline:2px solid #111;outline-offset:3px;border-radius:8px}
+.bgm-vol{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:12px;font:700 10px/1 var(--pk);color:#555}
+.bgm-vol input{width:140px;height:20px}.bgm-vol input::-webkit-slider-runnable-track{background:#b4b4b8;height:3px}.bgm-vol input::-webkit-slider-thumb{background:#111;box-shadow:none;border-radius:50%;margin-top:-5.5px}.bgm-vol input::-moz-range-track{background:#b4b4b8}.bgm-vol input::-moz-range-progress{background:#111}.bgm-vol input::-moz-range-thumb{background:#111;border:0;box-shadow:none;border-radius:50%}
+.bgm-pl{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto;scrollbar-width:thin}
+.bgm-pl li button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto 34px;align-items:center;gap:10px;padding:7px 6px;border-radius:10px;text-align:left}
+.bgm-pl li button{justify-items:start}.bgm-pl li button .ic{justify-self:end}.bgm-pl li button:hover{background:rgba(0,0,0,.06)}
+.bgm-pl .pno{font:700 11px/1 var(--pk);color:#777}.bgm-pl .pnm{font:700 14px/1.2 var(--pk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bgm-pl .pts{font:400 11px/1 'Space Mono',monospace;color:#666}
+.bgm-pl .ic{width:30px;height:30px;border-radius:50%;border:2px solid #333;display:grid;place-items:center}.bgm-pl .ic svg{width:12px;height:12px}
+.bgm-pl li.cur button{background:#111;color:#e4e4e6}.bgm-pl li.cur .pno,.bgm-pl li.cur .pts{color:#aaa}.bgm-pl li.cur .ic{border-color:#e4e4e6}
+.bgm-plh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font:700 18px/1.1 var(--pk)}
+.bgm-plh small{font:400 11px/1.3 'Space Mono',monospace;color:#555}
+.bgm-mini{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;background:#e4e4e6;color:#111;border-radius:99px;padding:6px 8px 6px 6px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:min(360px,calc(100vw - 32px));transform:translateY(140%);transition:transform .3s;font:700 12px/1.2 'Silkscreen','DotGothic16',monospace}
+.bgm-mini:not(.show){visibility:hidden;transition:transform .3s,visibility 0s .3s}.bgm-mini.show{transform:none}
+.bgm-mini .bgm-md{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#ddd 0 18%,#111 19% 30%,#222 31% 40%,#111 41% 52%,#262626 53% 62%,#111 63%);animation:bgmSpin 1.8s linear infinite;animation-play-state:paused;flex:none;position:relative}
+.bgm-mini .bgm-md::after{content:'';position:absolute;left:46%;top:24%;width:8%;height:8%;background:#e4e4e6;border-radius:50%}
+.bgm-mini span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;flex:1}
+.bgm-mini button{width:34px;height:34px;border-radius:50%;border:0;background:#111;color:#e4e4e6;display:grid;place-items:center;cursor:pointer;flex:none}.bgm-mini button.g{background:none;color:#111}
+.bgm-mini svg{width:14px;height:14px}
+@media(max-width:1000px){.bgm-in{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.bgm-r{grid-column:1/-1}}
+@media(max-width:620px){.bgm-in{grid-template-columns:minmax(0,1fr);padding:18px}.bgm-l{max-width:280px;margin:0 auto;width:100%}.bgm-hd{padding:14px 18px 0}}
+@media(prefers-reduced-motion:reduce){.bgm-lb svg,.bgm-mini .bgm-md{animation:none}}
 </style>
 </head>
 <body>
@@ -695,6 +755,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
   </div>
   <div class="tp" data-tp="deco" hidden>
   <fieldset><legend>꾸밈 요소</legend>
+    <button type="button" class="ghost" id="g4gOpen" style="margin:0 0 10px">? 꾸밈 사용법</button>
     <p class="hint" style="margin:0 0 10px">누르면 미리보기에 추가돼요. 미리보기에서 요소를 끌어서 옮기고, 오른쪽 아래 손잡이로 크기·회전, 오른쪽 위 ×로 삭제해요.</p>
     <div class="g4lib" id="g4lib"></div>
     <div class="sub">내 PNG 추가</div>
@@ -722,7 +783,7 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
       <label class="rng"><span>세로 늘이기 (%)</span><input type="range" id="g4sy" min="40" max="200" step="1"><output></output></label>
       <label class="rng"><span>회전</span><input type="range" id="g4rt" min="-180" max="180" step="1"><output></output></label>
       <label class="rng"><span>불투명도</span><input type="range" id="g4op" min="0.1" max="1" step="0.01"><output></output></label>
-      <div class="g4btns"><button type="button" class="ghost" data-a="flip">좌우 반전</button><button type="button" class="ghost" data-a="ctr">가운데 정렬</button><button type="button" class="ghost" data-a="dup">복제</button><button type="button" class="ghost" data-a="fw">맨 앞으로</button><button type="button" class="ghost" data-a="bk">맨 뒤로</button><button type="button" class="ghost" data-a="top" id="g4top">위치: 글자 칸 뒤</button><button type="button" class="ghost" data-a="del">삭제</button></div>
+      <div class="g4btns"><button type="button" class="ghost" data-a="flip">좌우 반전</button><button type="button" class="ghost" data-a="ctr">가운데 정렬</button><button type="button" class="ghost" data-a="dup">복제</button><button type="button" class="ghost" data-a="fw">맨 앞으로 (글자 칸·글자 위)</button><button type="button" class="ghost" data-a="bk">맨 뒤로 (글자 칸 뒤)</button><button type="button" class="ghost" data-a="top" id="g4top">위치: 글자 칸 뒤</button><button type="button" class="ghost" data-a="del">삭제</button></div>
     </div>
     <div id="g4mctl" hidden>
       <div class="f"><span>색 (모두)</span><div class="chips" id="g4mtint"></div></div>
@@ -753,8 +814,39 @@ dd{margin:0;font-size:19px;font-weight:700;line-height:1.3}
   <button type="button" class="ghost" id="reset" style="margin-top:12px">처음 상태로</button>
 </form>
 </main>
+<section class="bx bgm" id="bgm" aria-label="BGM 플레이어">
+<div class="bgm-hd"><b>MUSIC // BGM</b><small>재생 버튼을 누르면 BGM이 나와요</small></div>
+<div class="bgm-in">
+ <div class="bgm-l"><div class="bgm-deck"><img src="assets/bgm/deck.jpg" alt="턴테이블" width="900" height="677" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-34 0a34 34 0 1 1 68 0a34 34 0 1 1-68 0"/></defs><circle cx="50" cy="50" r="49" fill="#efeff1"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Silkscreen,monospace" font-size="9.4" font-weight="700" fill="#111" letter-spacing=".6"><textPath href="#bgmRing">WWM.MUTUAL · BGM · 燕雲十六聲 ·</textPath></text><path d="M50 22l3 6h-6z" fill="#111"/><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div></div>
+ <div class="bgm-m">
+  <p class="bgm-k" id="bgmK">TRACK 01 / 10</p>
+  <h3 class="bgm-t" id="bgmT">Crimson Promise</h3>
+  <span class="bgm-tag">몰락의 왈츠</span>
+  <div class="bgm-row"><span class="bgm-tm" id="bgmC">0:00</span><div class="bgm-wv" id="bgmW" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div><span class="bgm-tm r" id="bgmD">2:33</span></div>
+  <div class="bgm-ct">
+   <button type="button" id="bgmSh" aria-pressed="false" aria-label="랜덤 재생" title="랜덤 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4 0 7 10 11 10H21M3 17h3.5c1.6 0 3-1.6 4.3-3.6M14 9.5c1-1.5 2.2-2.5 3.5-2.5H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   <button type="button" id="bgmPv" aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5L8.5 12 19 19z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg></button>
+   <button type="button" class="bgm-pp" id="bgmPp" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+   <button type="button" id="bgmNx" aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10.5 7L5 19z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg></button>
+   <button type="button" id="bgmLp" aria-pressed="true" aria-label="전체 반복" title="전체 반복"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12M16.5 3.5 19 6l-2.5 2.5M20 13v2a3 3 0 0 1-3 3H5M7.5 20.5 5 18l2.5-2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <label class="bgm-vol">VOL<input type="range" id="bgmV" min="0" max="1" step="0.01" value="0.5" aria-label="볼륨"></label>
+ </div>
+ <div class="bgm-r">
+  <div class="bgm-plh">Playlist (10)<a class="bgm-src" href="https://youtu.be/B-nttpswXrk?si=Q_qKbLWdC8wVAjJg" target="_blank" rel="noopener">출처 · YouTube ↗</a></div>
+  <ol class="bgm-pl" id="bgmL"></ol>
+ </div>
+</div>
+<audio id="bgmA" preload="none"></audio>
+</section>
+<div class="bgm-mini" id="bgmMini" aria-hidden="true"><i class="bgm-md"></i><span id="bgmMT"></span><button type="button" id="bgmMP" aria-label="재생/일시정지" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg></button><button type="button" class="g" id="bgmMN" aria-label="다음 곡" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10.5 7L5 19z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg></button></div>
 <footer class="bx foot2"><span>// WHERE WINDS MEET — MUTUAL FOLLOW GENERATOR</span><span>燕雲十六聲 ∞</span></footer>
 </div>
+<div class="g4g" id="g4g" hidden role="dialog" aria-modal="true" aria-labelledby="g4gT"><div class="g4g-b">
+<h3 id="g4gT"><small>GOTHIC // DECORATION GUIDE</small>꾸밈 요소 사용법</h3>
+<ol><li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="15" height="15" rx="2"/><rect x="24" y="5" width="15" height="15" rx="2"/><rect x="5" y="24" width="15" height="15" rx="2"/><path d="M31.5 25v13M25 31.5h13"/></svg><div><b>요소 추가</b><p>목록에서 장식을 누르면 미리보기에 들어가요.</p></div></li><li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="24" height="24" stroke-dasharray="3 3"/><circle cx="31" cy="33" r="4" fill="currentColor"/><circle cx="31" cy="9" r="4"/><path d="M29.5 7.5l3 3M32.5 7.5l-3 3M17 19l4 4m0-4l-4 4"/></svg><div><b>옮기기 · 크기 · 회전</b><p>끌어서 옮기고, 오른쪽 아래 <em>●</em> 손잡이로 크기를 바꾸거나 돌려요. 오른쪽 위 <em>×</em>는 삭제예요. <kbd>방향키</kbd>로 조금씩 옮기고 <kbd>Delete</kbd>로 지울 수 있어요.</p></div></li><li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="14" stroke-dasharray="2 2"/><rect x="22" y="20" width="16" height="14" stroke-dasharray="2 2"/><rect x="3" y="5" width="38" height="32" rx="2"/><circle cx="41" cy="37" r="3" fill="currentColor"/></svg><div><b>여러 개 한 번에</b><p><kbd>Shift</kbd>나 <kbd>Ctrl</kbd>를 누른 채 누르거나, ‘여러 개 선택’을 켜고 누르면 여러 개를 함께 골라요. 테두리 손잡이로 한꺼번에 크기를 바꾸고 돌려요.</p></div></li><li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="20" width="26" height="18" rx="2"/><path d="M10 26h14M10 31h10"/><path d="M22 5l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></svg><div><b>색 · 앞뒤 위치</b><p>색 칩으로 화이트·블랙·실버·골드·포인트 색을 입혀요. ‘위치’ 버튼으로 글자 칸 뒤 → 글자 칸 위 → 글자 위 순서로 바꾸고, ‘맨 앞으로’를 누르면 글자 칸과 글자 위로 올라와요.</p></div></li><li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="34" height="26" rx="2"/><path d="M5 27l9-9 8 8 5-5 12 12"/><circle cx="30" cy="15" r="3"/><path d="M14 38h16" stroke-dasharray="2 3"/></svg><div><b>내 이미지 넣기</b><p>투명 PNG는 ‘PNG 고르기’로 바로 넣어요. 배경이 있는 사진은 ‘배경 투명화해서 넣기’에서 지울 색을 고르면 배경을 지운 뒤 장식으로 넣을 수 있어요.</p></div></li></ol>
+<div class="g4g-a"><label><input type="checkbox" id="g4gNo"> 다시 보지 않기</label><button type="button" class="btn" id="g4gOk">알겠어요</button></div>
+</div></div>
 <div class="gd" id="gd" hidden role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="gd-hole" id="gdHole"></div>
   <div class="gd-box" id="gdBox"><div class="st" id="gdSt"></div><h3 id="gdT"></h3><div id="gdB"></div>
   <div class="gd-act"><button type="button" class="ghost" id="gdSkip">건너뛰기</button><div class="gd-dots" id="gdDots"></div><button type="button" class="btn" id="gdOk">OK</button></div></div></div>
@@ -977,7 +1069,7 @@ $('#reset').onclick=()=>{const t=S.tab;S={...DEF,tab:t};g4InitL(true);RS.on=fals
 $('#spAcc').onclick=()=>{S.spCol=S.accent;sync();proc();save()};
 {const wv=$('#wave');let r=7;for(let i=0;i<46;i++){r=(r*16807)%2147483647;const b=document.createElement('i');b.style.height=(3+Math.abs(Math.sin(i/3.2))*14+r%5)+'px';wv.append(b)}}
 /* tabs */
-function showTab(){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));document.querySelectorAll('.tp').forEach(t=>t.hidden=t.dataset.tp!==S.tab)}
+function showTab(){if(S.tab==='deco'&&S.design==='gothic'&&window.g4Guide)setTimeout(()=>window.g4Guide(false),60);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));document.querySelectorAll('.tp').forEach(t=>t.hidden=t.dataset.tp!==S.tab)}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.tab;showTab();save()});
 showTab();
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
@@ -1468,7 +1560,7 @@ function g4MInit(){const mt=$('#g4mtint');G4T.forEach(([v,l])=>{const b=el('butt
  const rg=(id,f)=>$(id).addEventListener('input',e=>{const L=g4Ls()[G4.sel];if(!L)return;f(L,+e.target.value);const o=e.target.parentElement.querySelector('output');if(o)o.textContent=e.target.value;g4Draw();save()});
  rg('#g4sz',(L,v)=>L.w=Math.round(W()*v/100));rg('#g4sy',(L,v)=>L.sy=v/100);rg('#g4rt',(L,v)=>L.r=v);rg('#g4op',(L,v)=>L.o=v);
  const act={flip:L=>L.f=L.f?0:1,dup:(L,Ls)=>{Ls.push({...L,x:L.x+30,y:L.y+30});G4.sel=Ls.length-1},
-  fw:(L,Ls)=>{Ls.splice(G4.sel,1);Ls.push(L);G4.sel=Ls.length-1},bk:(L,Ls)=>{Ls.splice(G4.sel,1);Ls.unshift(L);G4.sel=0},
+  fw:(L,Ls)=>{L.top=1;Ls.splice(G4.sel,1);Ls.push(L);G4.sel=Ls.length-1},bk:(L,Ls)=>{L.top=0;Ls.splice(G4.sel,1);Ls.unshift(L);G4.sel=0},
   top:L=>L.top=({0:2,2:1,1:0})[L.top||0],ctr:L=>{L.x=Math.round(W()/2)},del:()=>g4Del()};
  $('#g4ctl').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const Ls=g4Ls(),L=Ls[G4.sel];if(!L)return;G4.ms=[];if(b.dataset.a==='del'){g4Del();return}act[b.dataset.a](L,Ls);g4Draw();g4Panel();save()});
  $('#g4clr').onclick=()=>{const Ls=g4Ls();Ls.splice(0,Ls.length);G4.sel=-1;G4.ms=[];g4Draw();g4Panel();save();g4SaveU()};
@@ -1662,6 +1754,43 @@ $('#close').onclick=()=>$('#modal').hidden=true;
 window.__wwm={G4,update4,render4now,g4Draw,Z3,procZ3,get S(){return S},P,Q,X2,proc,procPh,procX,update,sync,place,render2now};
 sync();update();
 }
+
+
+/* gothic deco guide */
+{const $=s=>document.querySelector(s),g=$('#g4g');let shown=false;
+ window.g4Guide=force=>{if(!force){let off=false;try{off=localStorage.getItem('wwm-g4guide')==='1'}catch(e){}if(off||shown)return}shown=true;g.hidden=false;$('#g4gOk').focus()};
+ const close=()=>{g.hidden=true;if($('#g4gNo').checked)try{localStorage.setItem('wwm-g4guide','1')}catch(e){}};
+ $('#g4gOk').onclick=close;g.addEventListener('click',e=>{if(e.target===g)close()});addEventListener('keydown',e=>{if(!g.hidden&&e.key==='Escape')close()});
+ $('#g4gOpen').onclick=()=>window.g4Guide(true)}
+/* ===== BGM ===== */
+(()=>{const $=s=>document.querySelector(s),T=[{"n": "Crimson Promise", "s": 0, "d": 153.1, "w": "8;@DGJJPWPTVVVXVSQNSSTGONPORTOQPTOHPRPTTULHTTTURRRRUQPNF"}, {"n": "Oblivion", "s": 153, "d": 182.0, "w": "7AJNVTPSSRROQPTTRPOQSQQNJJMQKKONRNRWTXIEBIRRTSRTOHMNSONP"}, {"n": "The Last Thorn", "s": 335, "d": 159.0, "w": ":CDMMQUTTNLJJNRVUROOOMVRTSUPQNQQURQSRLDHDOSSSQXVSTVNQI<9"}, {"n": "Collide", "s": 494, "d": 201.0, "w": ">DGKNPSUNQPVVTVSWXTUUSTSSUWWUTVTUTTSOOOLRUVVWTWWUUQMNQRK"}, {"n": "Seraph’s Gate", "s": 695, "d": 138.0, "w": "JSSRNNRNOQSSSSTSQMOKMQWTRTTSQWSVWWOLKRRTRUWQTRXURPSFNRMF"}, {"n": "Knight’s Lament", "s": 833, "d": 159.0, "w": ";AEINJKHHJIJIHKJLJLLGLJMRNMLLIIJKMRNRPNPNLNNQXSQRJJOONQM"}, {"n": "The Chamber", "s": 992, "d": 210.1, "w": "=EDMLISRLRJMLRORVMSRXOMMKSTPSUQMQPSLEQLUSPOSTSQIJHILNRE8"}, {"n": "In the Circle", "s": 1202, "d": 188.0, "w": "DHBJINNNMJJSOQSQTUQSUTPUQUVJ<BH>FIUNPXTUSWWQIEGKMPUVWUO;"}, {"n": "Silent Prayer", "s": 1390, "d": 184.0, "w": "DPLVMSXSSDRLSSTQOJMTSUPQSNPEJLKHJQOSOSQRPQQPNEAJJGHLJH@9"}, {"n": "Final Breath", "s": 1574, "d": 197.0, "w": "<N=LK?>@ELTLGSNRSQQXSNOMRTUTURQPVQOURQSQMAAHPTRPNSRSUUS@"}],A=$('#bgmA'),box=$('#bgm'),mini=$('#bgmMini'),W=$('#bgmW'),IC={pl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',pa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>'};
+ const f=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+ let cur=0,sh=false,lp=true,played=false,seen=true;try{const v=parseFloat(localStorage.getItem('wwm-bgm-v'));if(v>=0&&v<=1)A.volume=v;else A.volume=.5;const c=+localStorage.getItem('wwm-bgm-i');if(c>=0&&c<T.length)cur=c}catch(e){A.volume=.5}
+ $('#bgmV').value=A.volume;
+ const L=$('#bgmL');T.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`<span class="pno">${String(i+1).padStart(2,'0')}</span><span class="pnm"></span><span class="pts">${f(t.s)}</span><span class="ic">${IC.pl}</span>`;b.querySelector('.pnm').textContent=t.n;b.onclick=()=>{if(i===cur&&!A.paused){A.pause();return}load(i,true)};li.append(b);L.append(li)});
+ function bars(){const w=T[cur].w;W.innerHTML='';for(const ch of w){const i=document.createElement('i');i.style.height=Math.max(8,(ch.charCodeAt(0)-48)/40*100)+'%';W.append(i)}}
+ function ui(){const t=T[cur];$('#bgmT').textContent=t.n;$('#bgmK').textContent='TRACK '+String(cur+1).padStart(2,'0')+' / '+T.length;$('#bgmMT').textContent=t.n;
+  L.querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('cur',i===cur);li.querySelector('.ic').innerHTML=(i===cur&&!A.paused)?IC.pa:IC.pl});
+  const on=!A.paused;box.classList.toggle('on',on);mini.classList.toggle('on',on);$('#bgmPp').innerHTML=on?IC.pa:IC.pl;$('#bgmPp').setAttribute('aria-label',on?'일시정지':'재생');$('#bgmMP').innerHTML=on?IC.pa:IC.pl;
+  if('mediaSession'in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.n,artist:'몰락의 왈츠',album:'WWM.MUTUAL BGM'})}catch(e){}}
+  mm()}
+ function prog(){const d=A.duration||T[cur].d,c=A.currentTime||0,n=W.children.length,k=Math.round(c/d*n);[...W.children].forEach((b,i)=>b.classList.toggle('p',i<k));$('#bgmC').textContent=f(c);$('#bgmD').textContent=f(d);W.setAttribute('aria-valuenow',Math.round(c/d*100));W.setAttribute('aria-valuetext',f(c)+' / '+f(d))}
+ function load(i,play){cur=(i+T.length)%T.length;A.src='assets/bgm/'+String(cur+1).padStart(2,'0')+'.mp3';try{localStorage.setItem('wwm-bgm-i',cur)}catch(e){}bars();prog();ui();if(play){played=true;A.play().catch(()=>{})}}
+ function nxt(auto){if(sh&&T.length>1){let j;do j=Math.floor(Math.random()*T.length);while(j===cur);load(j,true);return}if(auto&&!lp&&cur===T.length-1){load(0,false);return}load(cur+1,true)}
+ $('#bgmPp').onclick=$('#bgmMP').onclick=()=>{if(!A.src)load(cur,true);else if(A.paused){played=true;A.play().catch(()=>{})}else A.pause()};
+ $('#bgmNx').onclick=$('#bgmMN').onclick=()=>nxt(false);
+ $('#bgmPv').onclick=()=>{if(A.currentTime>3){A.currentTime=0;return}load(cur-1,!A.paused||played)};
+ $('#bgmSh').onclick=e=>{sh=!sh;e.currentTarget.setAttribute('aria-pressed',sh)};
+ $('#bgmLp').onclick=e=>{lp=!lp;e.currentTarget.setAttribute('aria-pressed',lp)};
+ $('#bgmV').addEventListener('input',e=>{A.volume=+e.target.value;try{localStorage.setItem('wwm-bgm-v',A.volume)}catch(_){}});
+ A.addEventListener('timeupdate',prog);A.addEventListener('loadedmetadata',prog);A.addEventListener('play',ui);A.addEventListener('pause',ui);A.addEventListener('ended',()=>nxt(true));
+ const seek=e=>{const r=W.getBoundingClientRect(),k=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));if(!A.src)load(cur,false);const go=()=>{A.currentTime=k*(A.duration||T[cur].d);prog()};if(A.readyState>0)go();else A.addEventListener('loadedmetadata',go,{once:true})};
+ let sk=false;W.addEventListener('pointerdown',e=>{sk=true;W.setPointerCapture(e.pointerId);seek(e)});W.addEventListener('pointermove',e=>{if(sk)seek(e)});W.addEventListener('pointerup',()=>sk=false);W.addEventListener('pointercancel',()=>sk=false);
+ W.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?5:e.key==='ArrowLeft'?-5:0;if(d&&A.src){e.preventDefault();A.currentTime=Math.max(0,A.currentTime+d)}});
+ if('mediaSession'in navigator){try{navigator.mediaSession.setActionHandler('nexttrack',()=>nxt(false));navigator.mediaSession.setActionHandler('previoustrack',()=>$('#bgmPv').click())}catch(e){}}
+ function mm(){const s=played&&!seen;mini.classList.toggle('show',s);mini.setAttribute('aria-hidden',!s);mini.querySelectorAll('button').forEach(b=>b.tabIndex=s?0:-1)}
+ if('IntersectionObserver'in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;mm()},{threshold:0}).observe(box);
+ bars();prog();ui()})();
 </script>
 </body>
 </html>
