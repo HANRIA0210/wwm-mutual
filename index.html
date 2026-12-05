@@ -582,6 +582,22 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .bgm-vol{display:flex;align-items:center;gap:8px;margin-top:10px;color:rgba(238,241,246,.6)}.bgm-vol>svg{width:16px;height:16px;flex:none}.bgm-vol input{flex:1;height:22px}
 .bgm .bgm-lt{display:flex;gap:5px;align-items:center;border-radius:99px;padding:6px 11px;font-size:12px;background:rgba(255,255,255,.08);color:#eef1f6}
 .bgm .bgm-lt svg{width:14px;height:14px}.bgm .bgm-lt[aria-expanded=true]{background:rgba(255,255,255,.9);color:#0a0b10}
+.bgm-now{padding:16px 16px 12px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 34px -18px rgba(0,0,0,.8);text-align:left}
+.bgm-top{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:stretch}
+.bgm-art{width:200px;height:200px;border-radius:10px;overflow:hidden;background:#fff;position:relative}
+.bgm-art iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bgm-meta{display:flex;flex-direction:column;min-width:0;gap:10px}
+.bgm-meta .bgm-t{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:18px;line-height:1.3}
+.bgm-meta .bgm-eq{margin:auto 0 0;height:46px}
+.bgm-opt{display:flex;align-items:center;gap:6px}
+.bgm-opt .s{width:34px;height:34px}.bgm-opt .s svg{width:18px;height:18px}.bgm-opt .s[aria-pressed=false]{color:rgba(238,241,246,.38)}.bgm-opt .s[aria-pressed=true]{color:#fff}.bgm-opt .s:hover{background:rgba(255,255,255,.1)}
+.bgm-opt .bgm-lt{margin-left:auto}
+.bgm-now>.bgm-bar{margin-top:16px}
+.bgm-ct{display:flex;align-items:center;justify-content:center;gap:34px;margin-top:6px}
+.bgm-ct button{width:48px;height:48px;background:none!important;color:#fff;box-shadow:none!important}.bgm-ct svg{width:30px;height:30px}
+.bgm-ct .bgm-pp svg{width:36px;height:36px}.bgm-ct button:hover{opacity:.75}
+.bgm-vol{display:flex;align-items:center;gap:10px;margin-top:8px;color:rgba(238,241,246,.55)}.bgm-vol>svg{width:20px;height:20px;flex:none}.bgm-vol input{flex:1;height:22px}
+@media(max-width:460px){.bgm-top{grid-template-columns:minmax(0,1fr)}.bgm-art{margin:0 auto}}
 .bgm-pl{list-style:none;margin:0;padding:4px;border-radius:14px;background:rgba(255,255,255,.04);max-height:228px;overflow:auto;scrollbar-width:thin}
 .bgm-pl[hidden]{display:none}
 .bgm-pl li button{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;justify-items:start;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;text-align:left;font:500 13px/1.3 'Inter Tight','Noto Sans KR',sans-serif}
@@ -730,20 +746,24 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <section class="bx bgm" id="bgm" aria-label="BGM 플레이어">
  <div class="bgm-hd"><b>// MUSIC</b><a class="bgm-src" href="https://youtu.be/_Z1BarbTr7E?si=rPAoM0m2ox_Kdktr" target="_blank" rel="noopener">출처 · YouTube ↗</a></div>
  <div class="bgm-in">
-  <div class="bgm-lc"><div class="bgm-deck"><img src="assets/bgm/deck.jpg" alt="턴테이블" width="1200" height="902" loading="lazy"><div class="bgm-disc"><img src="assets/bgm/disc.png" alt="" width="676" height="676" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><circle cx="50" cy="50" r="49" fill="#ececee"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#111" letter-spacing="1"><textPath href="#bgmRing">WWM.MUTUAL · BGM · 燕雲十六聲 ·</textPath></text><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div><img class="bgm-armi" src="assets/bgm/arm.png" alt="" width="145" height="120" loading="lazy"></div><div class="bgm-yt"><div id="bgmYT"></div></div></div>
+  <div class="bgm-lc"><div class="bgm-deck"><img src="assets/bgm/deck.jpg" alt="턴테이블" width="1200" height="902" loading="lazy"><div class="bgm-disc"><img src="assets/bgm/disc.png" alt="" width="676" height="676" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><circle cx="50" cy="50" r="49" fill="#ececee"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#111" letter-spacing="1"><textPath href="#bgmRing">WWM.MUTUAL · BGM · 燕雲十六聲 ·</textPath></text><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div><img class="bgm-armi" src="assets/bgm/arm.png" alt="" width="145" height="120" loading="lazy"></div></div>
   <div class="bgm-side">
    <div class="bgm-now">
-    <div class="bgm-t" id="bgmT">Crimson Promise</div>
-    <canvas class="bgm-eq" id="bgmEq" aria-hidden="true"></canvas>
-    <div class="bgm-bar" id="bgmW" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bgmF"></i></div><div class="bgm-row"><span class="bgm-tm" id="bgmC">0:00</span><span class="bgm-tm r" id="bgmD">2:33</span></div>
-    <div class="bgm-ct">
-     <button type="button" class="s" id="bgmSh" aria-pressed="true" aria-label="랜덤 재생" title="랜덤 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4 0 7 10 11 10H21M3 17h3.5c1.6 0 3-1.6 4.3-3.6M14 9.5c1-1.5 2.2-2.5 3.5-2.5H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-     <button type="button" id="bgmPv" aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.6v14H5zM19.5 5.2v13.6L8.6 12z" fill="currentColor"/></svg></button>
-     <button type="button" class="bgm-pp" id="bgmPp" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
-     <button type="button" id="bgmNx" aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 5H19v14h-2.6zM4.5 5.2v13.6L15.4 12z" fill="currentColor"/></svg></button>
-     <button type="button" class="s" id="bgmLp" aria-pressed="true" aria-label="전체 반복" title="전체 반복"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12M16.5 3.5 19 6l-2.5 2.5M20 13v2a3 3 0 0 1-3 3H5M7.5 20.5 5 18l2.5-2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="bgm-top">
+     <div class="bgm-art"><div id="bgmYT"></div></div>
+     <div class="bgm-meta">
+      <div class="bgm-t" id="bgmT">천인천면 千人千面</div>
+      <canvas class="bgm-eq" id="bgmEq" aria-hidden="true"></canvas>
+      <div class="bgm-opt"><button type="button" class="s" id="bgmSh" aria-pressed="true" aria-label="랜덤 재생" title="랜덤 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4 0 7 10 11 10H21M3 17h3.5c1.6 0 3-1.6 4.3-3.6M14 9.5c1-1.5 2.2-2.5 3.5-2.5H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="s" id="bgmLp" aria-pressed="true" aria-label="전체 반복" title="전체 반복"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12M16.5 3.5 19 6l-2.5 2.5M20 13v2a3 3 0 0 1-3 3H5M7.5 20.5 5 18l2.5-2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="bgm-lt" id="bgmLt" aria-expanded="false" aria-controls="bgmL" title="재생 목록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>목록</span></button></div>
+     </div>
     </div>
-    <div class="bgm-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><input type="range" id="bgmV" min="0" max="1" step="0.01" value="0.5" aria-label="볼륨"><button type="button" class="bgm-lt" id="bgmLt" aria-expanded="false" aria-controls="bgmL" title="재생 목록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>목록</span></button></div>
+    <div class="bgm-bar" id="bgmW" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bgmF"></i></div><div class="bgm-row"><span class="bgm-tm" id="bgmC">0:00</span><span class="bgm-tm r" id="bgmD">-0:00</span></div>
+    <div class="bgm-ct">
+     <button type="button" id="bgmPv" aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 6.5v11L3.5 12zM20.5 6.5v11L12.5 12z" fill="currentColor"/></svg></button>
+     <button type="button" class="bgm-pp" id="bgmPp" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+     <button type="button" id="bgmNx" aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 6.5v11l8-5.5zM3.5 6.5v11l8-5.5z" fill="currentColor"/></svg></button>
+    </div>
+    <div class="bgm-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3.5L13 5.5v13l-4.5-4H5z" fill="currentColor"/></svg><input type="range" id="bgmV" min="0" max="1" step="0.01" value="0.5" aria-label="볼륨"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h3.5L11 5.5v13l-4.5-4H3z" fill="currentColor"/><path d="M14.5 9a4 4 0 0 1 0 6M17 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
    </div>
    <ol class="bgm-pl" id="bgmL" hidden></ol>
   </div>
@@ -1897,7 +1917,7 @@ sync();update();
  function ui(){const t=T[cur];$('#bgmT').textContent=t.n;$('#bgmMT').textContent=t.n;
   L.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('cur',i===cur));
   const on=isOn();box.classList.toggle('on',on);mini.classList.toggle('on',on);$('#bgmPp').innerHTML=on?IC.pa:IC.pl;$('#bgmPp').setAttribute('aria-label',on?'일시정지':'재생');$('#bgmMP').innerHTML=on?IC.pa:IC.pl;mm()}
- function prog(){const t=ready&&P.getCurrentTime?P.getCurrentTime():T[cur].s,s0=T[cur].s,d=Math.max(1,endOf(cur)-s0),c=Math.min(d,Math.max(0,t-s0));$('#bgmF').style.width=(c/d*100)+'%';$('#bgmC').textContent=f(c);$('#bgmD').textContent=f(d);W.setAttribute('aria-valuenow',Math.round(c/d*100));W.setAttribute('aria-valuetext',f(c)+' / '+f(d))}
+ function prog(){const t=ready&&P.getCurrentTime?P.getCurrentTime():T[cur].s,s0=T[cur].s,d=Math.max(1,endOf(cur)-s0),c=Math.min(d,Math.max(0,t-s0));$('#bgmF').style.width=(c/d*100)+'%';$('#bgmC').textContent=f(c);$('#bgmD').textContent='-'+f(d-c);W.setAttribute('aria-valuenow',Math.round(c/d*100));W.setAttribute('aria-valuetext',f(c)+' / '+f(d))}
  function go(i,noplay){cur=(i+T.length)%T.length;jump=Date.now();if(ready){P.seekTo(T[cur].s,true);if(!noplay){played=true;P.playVideo()}}prog();ui()}
  const rnd=()=>{let j;do j=Math.floor(Math.random()*T.length);while(T.length>1&&j===cur);return j};
  function nxt(auto){if(sh){go(rnd());return}if(auto&&!lp&&cur===T.length-1){P&&P.pauseVideo();return}go(cur+1)}
