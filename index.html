@@ -562,7 +562,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .bgm-lb svg{width:100%;height:100%;display:block}
 .bgm.on .bgm-disc,.bgm-mini.on .bgm-md{animation-play-state:running}
 @keyframes bgmSpin{to{transform:rotate(360deg)}}
-.bgm-side{display:grid;gap:10px}
+.bgm-side{display:grid;gap:10px}.bgm-lc{display:grid;gap:10px;align-self:start}.bgm-yt{position:relative;height:200px;border-radius:14px;overflow:hidden;background:#000}.bgm-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bgm{border-color:transparent!important}
 .bgm-now{padding:4px 6px 2px;text-align:left}
 .bgm-t{font:700 19px/1.3 'Inter Tight','Noto Sans KR',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -728,9 +728,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <div class="stat"><span></span><span id="msg" role="status">READY<span class="blink">_</span></span></div>
 </section>
 <section class="bx bgm" id="bgm" aria-label="BGM 플레이어">
- <div class="bgm-hd"><b>// MUSIC</b><a class="bgm-src" href="https://youtu.be/B-nttpswXrk?si=Q_qKbLWdC8wVAjJg" target="_blank" rel="noopener">출처 · YouTube ↗</a></div>
+ <div class="bgm-hd"><b>// MUSIC</b><a class="bgm-src" href="https://youtu.be/_Z1BarbTr7E?si=rPAoM0m2ox_Kdktr" target="_blank" rel="noopener">출처 · YouTube ↗</a></div>
  <div class="bgm-in">
-  <div class="bgm-deck"><img src="assets/bgm/deck.jpg" alt="턴테이블" width="1200" height="902" loading="lazy"><div class="bgm-disc"><img src="assets/bgm/disc.png" alt="" width="676" height="676" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><circle cx="50" cy="50" r="49" fill="#ececee"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#111" letter-spacing="1"><textPath href="#bgmRing">WWM.MUTUAL · BGM · 燕雲十六聲 ·</textPath></text><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div><img class="bgm-armi" src="assets/bgm/arm.png" alt="" width="145" height="120" loading="lazy"></div>
+  <div class="bgm-lc"><div class="bgm-deck"><img src="assets/bgm/deck.jpg" alt="턴테이블" width="1200" height="902" loading="lazy"><div class="bgm-disc"><img src="assets/bgm/disc.png" alt="" width="676" height="676" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><circle cx="50" cy="50" r="49" fill="#ececee"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#111" letter-spacing="1"><textPath href="#bgmRing">WWM.MUTUAL · BGM · 燕雲十六聲 ·</textPath></text><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div><img class="bgm-armi" src="assets/bgm/arm.png" alt="" width="145" height="120" loading="lazy"></div><div class="bgm-yt"><div id="bgmYT"></div></div></div>
   <div class="bgm-side">
    <div class="bgm-now">
     <div class="bgm-t" id="bgmT">Crimson Promise</div>
@@ -748,7 +748,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
    <ol class="bgm-pl" id="bgmL" hidden></ol>
   </div>
  </div>
- <audio id="bgmA" preload="none"></audio>
+ 
 </section>
 </div>
 
@@ -1884,43 +1884,42 @@ sync();update();
  const close=()=>{g.hidden=true;if($('#g4gNo').checked)try{localStorage.setItem('wwm-g4guide','1')}catch(e){}};
  $('#g4gOk').onclick=close;g.addEventListener('click',e=>{if(e.target===g)close()});addEventListener('keydown',e=>{if(!g.hidden&&e.key==='Escape')close()});
  $('#g4gOpen').onclick=()=>window.g4Guide(true)}
-/* ===== BGM ===== */
-(()=>{const $=s=>document.querySelector(s),T=[{"n": "Crimson Promise", "s": 0, "d": 153.1}, {"n": "Oblivion", "s": 153, "d": 182.0}, {"n": "The Last Thorn", "s": 335, "d": 159.0}, {"n": "Collide", "s": 494, "d": 201.0}, {"n": "Seraph’s Gate", "s": 695, "d": 138.0}, {"n": "Knight’s Lament", "s": 833, "d": 159.0}, {"n": "The Chamber", "s": 992, "d": 210.1}, {"n": "In the Circle", "s": 1202, "d": 188.0}, {"n": "Silent Prayer", "s": 1390, "d": 184.0}, {"n": "Final Breath", "s": 1574, "d": 197.0}],A=$('#bgmA'),box=$('#bgm'),mini=$('#bgmMini'),W=$('#bgmW'),IC={pl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',pa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>'};
- const f=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
- let cur=0,sh=true,lp=true,played=false,seen=true;try{const v=parseFloat(localStorage.getItem('wwm-bgm-v'));A.volume=(v>=0&&v<=1)?v:.5;}catch(e){A.volume=.5}cur=Math.floor(Math.random()*T.length);
- $('#bgmV').value=A.volume;
- const L=$('#bgmL');T.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`<span class="pno">${String(i+1).padStart(2,'0')}</span><span class="pnm"></span><span class="pts">${f(t.s)}</span>`;b.querySelector('.pnm').textContent=t.n;b.onclick=()=>{if(i===cur&&!A.paused){A.pause();return}load(i,true)};li.append(b);L.append(li)});
+/* ===== BGM (YouTube) ===== */
+(()=>{const $=s=>document.querySelector(s),VID='_Z1BarbTr7E',T=[{"n": "천인천면 千人千面", "s": 0}, {"n": "검시장미 剑试蔷薇", "s": 264}, {"n": "시광 時光", "s": 448}, {"n": "수사장봉(구화백주) 水榭藏锋(九华白昼)", "s": 696}, {"n": "취음천산(구화야만) 醉饮千山(九华夜晚)", "s": 1086}, {"n": "강남풍경(강남백주) 江南风景(江南白昼)", "s": 1414}, {"n": "민월구성 闽越旧城", "s": 1674}, {"n": "구중춘색 九重春色", "s": 1892}, {"n": "Encounter with the Tian Xiang", "s": 2237}, {"n": "Tian Xiang Valley", "s": 2298}, {"n": "수석호화인 (견문주제) 少年游·谁惜护花人 (见闻主题)", "s": 2443}, {"n": "일견종정 一见钟情", "s": 2485}, {"n": "심견지인 心见之人", "s": 2560}, {"n": "명옥야조 明玉夜照", "s": 2712}, {"n": "엽락무성 叶落无声", "s": 2844}, {"n": "세외지시 世外之诗", "s": 2958}, {"n": "맥상상봉 陌上相逢", "s": 3134}, {"n": "천하유정 天下有情", "s": 3258}, {"n": "금풍옥로 金风玉露", "s": 3400}, {"n": "홍엽만천 红叶漫天", "s": 3512}, {"n": "천면도 沧海·天冕岛", "s": 3628}, {"n": "협객도 沧海·侠客岛", "s": 3700}, {"n": "천루도 낮", "s": 3770}, {"n": "천루도 밤", "s": 3928}, {"n": "환세상 听音·幻世相", "s": 4086}, {"n": "대조기 倚花·待潮起", "s": 4219}, {"n": "도원재망 桃源在望", "s": 4348}, {"n": "번화지연 繁花之年", "s": 4527}, {"n": "적야지현 寂夜之玄", "s": 4793}, {"n": "접련 · 천애몽 蝶恋·天涯梦", "s": 4919}, {"n": "운래간화 云来看花", "s": 5078}, {"n": "풍아지음 风雅之吟", "s": 5217}, {"n": "어적지무 驭笛之舞", "s": 5432}, {"n": "무기양적 雾起扬笛", "s": 5628}, {"n": "흑운지폭 黑云之瀑", "s": 5751}, {"n": "취산여운 聚散如云", "s": 5898}, {"n": "경천지루 倾天之泪", "s": 6040}, {"n": "신도 - 귀향 归乡", "s": 6170}, {"n": "정해침주 静海沉舟", "s": 6298}, {"n": "취화종주 醉花宗主", "s": 6416}, {"n": "풍백우첩 风伯雨妾", "s": 6565}, {"n": "The Deckhand's Tale", "s": 6685}, {"n": "Upon a Gray Horizon", "s": 6758}, {"n": "만만소생 曼曼箫笙", "s": 6830}, {"n": "A Warm Breeze", "s": 7061}, {"n": "몽회백로하", "s": 7157}, {"n": "Winter Cold", "s": 7219}, {"n": "환화지수 幻花之树", "s": 7293}, {"n": "등몽회환 等梦回还", "s": 7493}, {"n": "낭적천애 浪迹天涯", "s": 7775}, {"n": "Tea Shop Meeting", "s": 7929}, {"n": "The Beach After Dark", "s": 8059}, {"n": "풍월전면 风月缠绵", "s": 8231}, {"n": "고인불산 故人不散", "s": 8432}, {"n": "월조천애 月照天涯", "s": 8575}, {"n": "천리청광 千里清光", "s": 8721}, {"n": "심여환해 心如幻海", "s": 8822}, {"n": "사귀지념 思归之念", "s": 9072}, {"n": "Yin Ma Oasis", "s": 9278}, {"n": "Midnight Rendezvous", "s": 9418}, {"n": "아심이허 我心已许", "s": 9535}, {"n": "성해난명 星海鸾鸣", "s": 9624}, {"n": "수명옥철 水明玉彻", "s": 9757}, {"n": "성월벽침 星月璧沉", "s": 9916}, {"n": "신함화성 身陷花城", "s": 10049}],box=$('#bgm'),mini=$('#bgmMini'),W=$('#bgmW'),IC={pl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',pa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>'};
+ const f=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
+ let P=null,ready=false,cur=Math.floor(Math.random()*T.length),sh=true,lp=true,played=false,seen=true,state=-1,jump=0,vol=.5,dur=0;
+ try{const v=parseFloat(localStorage.getItem('wwm-bgm-v'));if(v>=0&&v<=1)vol=v}catch(e){}$('#bgmV').value=vol;
+ const isOn=()=>state===1||state===3;
+ const endOf=i=>i+1<T.length?T[i+1].s:(dur||T[i].s+180);
+ const idxAt=t=>{let i=0;for(let k=0;k<T.length;k++)if(t>=T[k].s-.25)i=k;return i};
+ const L=$('#bgmL');T.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`<span class="pno">${String(i+1).padStart(2,'0')}</span><span class="pnm"></span><span class="pts">${f(t.s)}</span>`;b.querySelector('.pnm').textContent=t.n;b.onclick=()=>{if(i===cur&&isOn()){P&&P.pauseVideo();return}go(i)};li.append(b);L.append(li)});
  $('#bgmLt').onclick=e=>{const o=L.hidden;L.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);if(o){const c=L.children[cur];if(c)L.scrollTop=c.offsetTop-L.offsetTop-40}};
  function ui(){const t=T[cur];$('#bgmT').textContent=t.n;$('#bgmMT').textContent=t.n;
   L.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('cur',i===cur));
-  const on=!A.paused;box.classList.toggle('on',on);mini.classList.toggle('on',on);$('#bgmPp').innerHTML=on?IC.pa:IC.pl;$('#bgmPp').setAttribute('aria-label',on?'일시정지':'재생');$('#bgmMP').innerHTML=on?IC.pa:IC.pl;
-  if('mediaSession'in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.n,artist:'몰락의 왈츠',album:'WWM.MUTUAL BGM'})}catch(e){}}
-  mm()}
- function prog(){const d=A.duration||T[cur].d,c=A.currentTime||0;$('#bgmF').style.width=Math.min(100,c/d*100)+'%';$('#bgmC').textContent=f(c);$('#bgmD').textContent=f(d);W.setAttribute('aria-valuenow',Math.round(c/d*100));W.setAttribute('aria-valuetext',f(c)+' / '+f(d))}
- function load(i,play){cur=(i+T.length)%T.length;A.src='assets/bgm/'+String(cur+1).padStart(2,'0')+'.mp3';try{localStorage.setItem('wwm-bgm-i',cur)}catch(e){}prog();ui();if(play){played=true;A.play().catch(()=>{})}}
- function nxt(auto){if(sh&&T.length>1){let j;do j=Math.floor(Math.random()*T.length);while(j===cur);load(j,true);return}if(auto&&!lp&&cur===T.length-1){load(0,false);return}load(cur+1,true)}
- $('#bgmPp').onclick=$('#bgmMP').onclick=()=>{if(!A.src)load(cur,true);else if(A.paused){played=true;A.play().catch(()=>{})}else A.pause()};
+  const on=isOn();box.classList.toggle('on',on);mini.classList.toggle('on',on);$('#bgmPp').innerHTML=on?IC.pa:IC.pl;$('#bgmPp').setAttribute('aria-label',on?'일시정지':'재생');$('#bgmMP').innerHTML=on?IC.pa:IC.pl;mm()}
+ function prog(){const t=ready&&P.getCurrentTime?P.getCurrentTime():T[cur].s,s0=T[cur].s,d=Math.max(1,endOf(cur)-s0),c=Math.min(d,Math.max(0,t-s0));$('#bgmF').style.width=(c/d*100)+'%';$('#bgmC').textContent=f(c);$('#bgmD').textContent=f(d);W.setAttribute('aria-valuenow',Math.round(c/d*100));W.setAttribute('aria-valuetext',f(c)+' / '+f(d))}
+ function go(i,noplay){cur=(i+T.length)%T.length;jump=Date.now();if(ready){P.seekTo(T[cur].s,true);if(!noplay){played=true;P.playVideo()}}prog();ui()}
+ const rnd=()=>{let j;do j=Math.floor(Math.random()*T.length);while(T.length>1&&j===cur);return j};
+ function nxt(auto){if(sh){go(rnd());return}if(auto&&!lp&&cur===T.length-1){P&&P.pauseVideo();return}go(cur+1)}
+ $('#bgmPp').onclick=$('#bgmMP').onclick=()=>{if(!ready)return;if(isOn())P.pauseVideo();else{played=true;if(state===-1||state===5)go(cur);else P.playVideo()}};
  $('#bgmNx').onclick=$('#bgmMN').onclick=()=>nxt(false);
- $('#bgmPv').onclick=()=>{if(A.currentTime>3){A.currentTime=0;return}load(cur-1,!A.paused||played)};
+ $('#bgmPv').onclick=()=>{const t=ready?P.getCurrentTime():0;if(t-T[cur].s>3){go(cur,!isOn());return}go(cur-1,!isOn()&&!played)};
  $('#bgmSh').onclick=e=>{sh=!sh;e.currentTarget.setAttribute('aria-pressed',sh)};
  $('#bgmLp').onclick=e=>{lp=!lp;e.currentTarget.setAttribute('aria-pressed',lp)};
- $('#bgmV').addEventListener('input',e=>{A.volume=+e.target.value;try{localStorage.setItem('wwm-bgm-v',A.volume)}catch(_){}});
- A.addEventListener('timeupdate',prog);A.addEventListener('loadedmetadata',prog);A.addEventListener('play',ui);A.addEventListener('pause',ui);A.addEventListener('ended',()=>nxt(true));
- const seek=e=>{const r=W.getBoundingClientRect(),k=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));if(!A.src)load(cur,false);const go=()=>{A.currentTime=k*(A.duration||T[cur].d);prog()};if(A.readyState>0)go();else A.addEventListener('loadedmetadata',go,{once:true})};
+ $('#bgmV').addEventListener('input',e=>{vol=+e.target.value;if(ready)P.setVolume(Math.round(vol*100));try{localStorage.setItem('wwm-bgm-v',vol)}catch(_){}});
+ const seek=e=>{if(!ready)return;const r=W.getBoundingClientRect(),k=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),s0=T[cur].s;jump=Date.now();P.seekTo(s0+k*(endOf(cur)-s0-.5),true);prog()};
  let sk=false;W.addEventListener('pointerdown',e=>{sk=true;W.setPointerCapture(e.pointerId);seek(e)});W.addEventListener('pointermove',e=>{if(sk)seek(e)});W.addEventListener('pointerup',()=>sk=false);W.addEventListener('pointercancel',()=>sk=false);
- W.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?5:e.key==='ArrowLeft'?-5:0;if(d&&A.src){e.preventDefault();A.currentTime=Math.max(0,A.currentTime+d)}});
- if('mediaSession'in navigator){try{navigator.mediaSession.setActionHandler('nexttrack',()=>nxt(false));navigator.mediaSession.setActionHandler('previoustrack',()=>$('#bgmPv').click())}catch(e){}}
+ W.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?5:e.key==='ArrowLeft'?-5:0;if(d&&ready){e.preventDefault();jump=Date.now();P.seekTo(Math.max(T[cur].s,P.getCurrentTime()+d),true)}});
  function mm(){const s=played&&!seen;mini.classList.toggle('show',s);mini.setAttribute('aria-hidden',!s);mini.querySelectorAll('button').forEach(b=>b.tabIndex=s?0:-1)}
  if('IntersectionObserver'in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;mm()},{threshold:0}).observe(box);
+ /* follow the video clock: title changes by timeline; shuffle jumps at each track boundary */
+ setInterval(()=>{if(!ready||!P.getCurrentTime)return;if(!dur&&P.getDuration)dur=P.getDuration()||0;const t=P.getCurrentTime(),i=idxAt(t);
+  if(i!==cur){if(isOn()&&Date.now()-jump>1500&&i===cur+1&&sh){go(rnd());return}cur=i;ui()}prog()},300);
 
- /* equalizer */
- const EQ=$('#bgmEq'),ex=EQ.getContext('2d'),NB=32,lv=new Float32Array(NB).fill(.12),pk=new Float32Array(NB).fill(60);let LP=60;let AC=null,AN=null,fd=null;
- function audioGraph(){if(AC){if(AC.state==='suspended')AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)();const src=AC.createMediaElementSource(A);AN=AC.createAnalyser();AN.fftSize=256;AN.smoothingTimeConstant=.72;AN.minDecibels=-110;AN.maxDecibels=-25;src.connect(AN);AN.connect(AC.destination);fd=new Uint8Array(AN.frequencyBinCount)}catch(e){AC=null;AN=null}}
- ['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,()=>{if(!A.paused||played)audioGraph()},{capture:true,passive:true}));
- A.addEventListener('play',()=>{if(navigator.userActivation&&navigator.userActivation.hasBeenActive)audioGraph()});
+ /* equalizer (YouTube audio can't be analysed: animated pattern while playing) */
+ const EQ=$('#bgmEq'),ex=EQ.getContext('2d'),NB=32,lv=new Float32Array(NB).fill(.12);
  let t0=0;function eqDraw(ts){requestAnimationFrame(eqDraw);if(ts-t0<33)return;t0=ts;const r=EQ.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(EQ.width!==w||EQ.height!==h){EQ.width=w;EQ.height=h}
-  const on=!A.paused,live=on&&AN&&AC&&AC.state==='running';let LD=0;if(live){AN.getByteFrequencyData(fd);let sm=0;for(let k=0;k<48;k++)sm+=fd[k];sm/=48;LP=Math.max(LP*.997,sm,30);LD=Math.min(1,Math.pow(sm/LP,1.5))}
-  for(let i=0;i<NB;i++){let v;if(live){const a=Math.floor(Math.pow(i/NB,1.45)*fd.length*.36),b=Math.max(a+1,Math.floor(Math.pow((i+1)/NB,1.45)*fd.length*.36));let m=0;for(let k=a;k<b;k++)m=Math.max(m,fd[k]);pk[i]=Math.max(pk[i]*.994,m,6);const bn=Math.pow(m/pk[i],1.4),pt=.35+.65*Math.abs(Math.sin(ts/230+i*.9)*Math.cos(ts/370+i*.41));v=.1+.9*LD*(.5*pt+.5*bn)}else if(on){v=.25+.5*Math.abs(Math.sin(ts/260+i*.9)*Math.cos(ts/410+i*.37))}else v=.12+.1*Math.abs(Math.sin(i*1.7));lv[i]+=(Math.min(1,v)-lv[i])*(live?.55:.25)}
+  const on=isOn();for(let i=0;i<NB;i++){let v;if(on){const a=Math.abs(Math.sin(ts/260+i*.9)*Math.cos(ts/410+i*.37)),b=Math.abs(Math.sin(ts/170+i*1.7));v=.18+.62*a+.2*b*Math.abs(Math.sin(ts/900))}else v=.12+.1*Math.abs(Math.sin(i*1.7));lv[i]+=(Math.min(1,v)-lv[i])*.25}
   ex.clearRect(0,0,w,h);const gap=w/NB,bw=Math.max(2,gap*.42);ex.fillStyle='rgba(255,255,255,.92)';
   for(let i=0;i<NB;i++){const bh=Math.max(bw,lv[i]*h*.94),x=i*gap+(gap-bw)/2,y=(h-bh)/2;ex.beginPath();ex.roundRect?ex.roundRect(x,y,bw,bh,bw/2):ex.rect(x,y,bw,bh);ex.fill()}}
  requestAnimationFrame(eqDraw);
@@ -1930,12 +1929,16 @@ sync();update();
  /* donate float */
  const dn=$('#dn'),dt=$('#dnT');let op=innerWidth>=1860;try{const v=localStorage.getItem('wwm-dn');if(v!==null)op=v==='1'}catch(e){}
  const dset=o=>{dn.classList.toggle('open',o);dt.setAttribute('aria-expanded',o)};dset(op);dt.onclick=()=>{if(matchMedia('(max-width:900px)').matches)return;op=!dn.classList.contains('open');dset(op);try{localStorage.setItem('wwm-dn',op?'1':'0')}catch(e){}};
- /* autoplay: try at once; browsers that block it start on the first touch/click/key */
- let userPaused=false;$('#bgmPp').addEventListener('click',()=>{if(!A.paused)userPaused=true});
- const ask=$('#bgmAsk');const kick=e=>{ask.hidden=true;if(played||userPaused)return off();if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP,#bgm .bgm-pl,#bgmNx,#bgmPv'))return off();load(cur,true);off()};
- const evs=['pointerdown','keydown','touchstart'],off=()=>evs.forEach(t=>removeEventListener(t,kick,true));
- prog();ui();
- A.src='assets/bgm/'+String(cur+1).padStart(2,'0')+'.mp3';A.play().then(()=>{played=true;ui()}).catch(()=>{ask.hidden=false;evs.forEach(t=>addEventListener(t,kick,{capture:true,passive:true}))})})();
+
+ /* autoplay: try at once; when the browser blocks sound, start on the first touch/click/key */
+ const ask=$('#bgmAsk'),evs=['pointerdown','keydown','touchstart'],off=()=>evs.forEach(t=>removeEventListener(t,kick,true));
+ function kick(e){ask.hidden=true;off();if(played||!ready)return;if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP,#bgm .bgm-pl,#bgmNx,#bgmPv,#bgmYT'))return;played=true;P.playVideo()}
+ function onReady(){ready=true;P.setVolume(Math.round(vol*100));dur=P.getDuration()||0;prog();ui();P.playVideo();
+  setTimeout(()=>{if(!isOn()&&!played){ask.hidden=false;evs.forEach(t=>addEventListener(t,kick,{capture:true,passive:true}))}else if(isOn())played=true;mm()},1800)}
+ function onState(e){state=e.data;if(state===1){played=true;ask.hidden=true;off()}if(state===0){if(lp)go(sh?rnd():0);}ui()}
+ function mk(){P=new YT.Player('bgmYT',{videoId:VID,host:'https://www.youtube-nocookie.com',playerVars:{start:T[cur].s,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3},events:{onReady,onStateChange:onState}})}
+ if(window.YT&&YT.Player)mk();else{const pv=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{pv&&pv();mk()};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.append(sc)}
+ prog();ui()})();
 </script>
 </body>
 </html>
